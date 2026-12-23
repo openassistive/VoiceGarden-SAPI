@@ -527,9 +527,14 @@ void CTTSEngine::SynthesizeOnWorkerImpl(const std::wstring& text, bool useSsml, 
         if (at >= text.size())
             break;
 
-        // Plain text is cut at sentence ends. Markup goes whole: a cut could
-        // fall inside a tag, and a document is one request to a provider.
-        const size_t end = useSsml ? text.size() : SynthesisPipeline::FindPieceEnd(text, at);
+        // Plain text is cut at sentence ends. The first piece of a voice whose
+        // pieces are kept until they are complete is cut shorter still, at its
+        // first clause end: the first sound waits for that piece alone, and the
+        // rest is made while it plays. Markup goes whole: a cut could fall
+        // inside a tag, and a document is one request to a provider.
+        const size_t end = useSsml ? text.size()
+            : (first && m_holdFromStart ? SynthesisPipeline::FindFirstPieceEnd(text, at)
+                                        : SynthesisPipeline::FindPieceEnd(text, at));
 
         m_piece = SynthesisPipeline::PieceAssembler();
         m_pieceStart = at;

@@ -132,6 +132,83 @@ namespace
 	}
 
 
+	void TestFirstPiece()
+	{
+		using SynthesisPipeline::FindFirstPieceEnd;
+		using SynthesisPipeline::FindPieceEnd;
+		using SynthesisPipeline::IsClauseEnd;
+
+		const std::wstring sentence = L"This is the first sentence a voice speaks, and it is about fifteen words long.";
+		const size_t comma = sentence.find(L',');
+		Check(FindFirstPieceEnd(sentence, 0) == comma + 1, "a long first sentence is cut after its first clause", Quoted(sentence, 0, FindFirstPieceEnd(sentence, 0)));
+		Check(FindPieceEnd(sentence, 0) == sentence.size(), "and is one piece without the rule, as before");
+
+		const std::wstring late = L"When we got home, after a long day out, we made some tea, and talked until the light went.";
+		const size_t second = late.find(L',', late.find(L',') + 1);
+		Check(FindFirstPieceEnd(late, 0) == second + 1, "a clause with too little to it is passed over for the next", Quoted(late, 0, FindFirstPieceEnd(late, 0)));
+
+		const std::wstring none = L"The quick brown fox jumps over the lazy dog again and again.";
+		Check(FindFirstPieceEnd(none, 0) == none.size(), "a first sentence with no clause end is one piece");
+
+		const std::wstring shortText = L"I would like a drink.";
+		Check(FindFirstPieceEnd(shortText, 0) == shortText.size(), "a short first sentence is not cut");
+
+		const std::wstring grouped = L"Yes. I think that would be fine, thanks, but not until tomorrow morning.";
+		Check(FindPieceEnd(grouped, 0) == grouped.size() && FindFirstPieceEnd(grouped, 0) == grouped.find(L',') + 1,
+			"a first sentence grouped with short ones is cut within the group", Quoted(grouped, 0, FindFirstPieceEnd(grouped, 0)));
+
+		const std::wstring number = L"The total came to 1,000 dollars, which was more than planned.";
+		const size_t inNumber = number.find(L','), afterDollars = number.find(L',', inNumber + 1);
+		Check(!IsClauseEnd(number, inNumber + 1), "the comma of a number is not a clause end", Quoted(number, 0, inNumber + 1));
+		Check(FindFirstPieceEnd(number, 0) == afterDollars + 1, "so the first piece ends at the clause after it", Quoted(number, 0, FindFirstPieceEnd(number, 0)));
+
+		const std::wstring quoted = L"\u201CWell, I never expected that,\u201D she said, and sat down slowly.";
+		Check(FindFirstPieceEnd(quoted, 0) == quoted.find(L'\u201D') + 1, "a closing quote after the comma belongs to the first piece", Quoted(quoted, 0, FindFirstPieceEnd(quoted, 0)));
+
+		const std::wstring littleLeft = L"Well, I think that is quite enough now, thanks.";
+		Check(FindFirstPieceEnd(littleLeft, 0) == littleLeft.size(), "nothing is cut off when too little would be left to follow");
+
+		// A script written without spaces: its clause marks need no space after them, and a
+		// clause there says more with fewer characters, so the first one is passed over.
+		const std::wstring clause = L"\u6211\u4EEC\u4E00\u8D77\u53BB\u516C\u56ED\u6563\u6B65\u7136\u540E\u56DE\u5BB6\u5403\u996D";   // 15 characters
+		std::wstring cjk;
+		for (int i = 0; i < 4; ++i)
+			cjk += clause + (i < 3 ? std::wstring(L"\uFF0C") : std::wstring(L"\u3002"));
+		Check(IsClauseEnd(cjk, 16) && FindFirstPieceEnd(cjk, 0) == 32, "a clause mark of a script without spaces ends a clause, and the cut comes at the second", std::to_string(FindFirstPieceEnd(cjk, 0)));
+
+		const std::wstring indented = L"  " + sentence;
+		Check(FindFirstPieceEnd(indented, 2) == 2 + comma + 1, "the cut is counted from where the piece starts, as the adapter passes it");
+
+		// Over a long text, as the adapter walks it: the first piece ends at a clause, and
+		// the pieces after it are the pieces there always were, in order, to the end.
+		std::wstring longText;
+		for (int i = 0; i < 60; ++i)
+			longText += L"The garden had gone quiet by the time the last visitors left, and the only sound was water moving through the old stone channel. ";
+		const size_t first = FindFirstPieceEnd(longText, 0);
+		Check(first == longText.find(L',') + 1, "the first piece of a long text ends after its first clause", Quoted(longText, 0, first));
+		Check(first >= SynthesisPipeline::kFirstPieceMinChars && FindPieceEnd(longText, 0) - first >= SynthesisPipeline::kFirstPieceRestChars,
+			"and both it and what follows have something to them", std::to_string(first) + " of " + std::to_string(FindPieceEnd(longText, 0)));
+		bool inOrder = true, onSentences = true, shorter = true;
+		size_t at = first, last = 0;
+		while (at < longText.size())
+		{
+			while (at < longText.size() && SynthesisPipeline::IsSpace(longText[at]))
+				++at;
+			if (at >= longText.size())
+				break;
+			const size_t end = FindPieceEnd(longText, at);
+			inOrder = inOrder && end > at && at >= last;
+			onSentences = onSentences && SynthesisPipeline::IsSentenceEnd(longText, end);
+			at = end;
+			last = end;
+		}
+		Check(inOrder, "the pieces after the first are in order without overlap");
+		Check(onSentences, "and every one of them ends at a sentence end");
+		for (const wchar_t* text : { sentence.c_str(), late.c_str(), none.c_str(), shortText.c_str(), grouped.c_str(), quoted.c_str(), littleLeft.c_str() })
+			shorter = shorter && FindFirstPieceEnd(text, 0) <= FindPieceEnd(text, 0);
+		Check(shorter, "the first piece is never longer than the piece it comes from");
+	}
+
 	SPEVENT WordEvent(ULONG offset)
 	{
 		SPEVENT ev{};
@@ -361,6 +438,7 @@ int main()
 {
 	TestSentenceEnds();
 	TestPieces();
+	TestFirstPiece();
 	TestAssembler();
 	TestQueue();
 	std::printf("%s: %d failure(s)\n", g_failures == 0 ? "PASS" : "FAIL", g_failures);
