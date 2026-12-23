@@ -51,6 +51,34 @@ Registry-backed tokens (HKLM or HKCU) work correctly because System.Speech can r
 
 **Key insight:** Always promote SherpaOnnx voices to HKLM (via SherpaOnnxConfig's "Install for Admin Apps" or `promote-hklm` CLI) for System.Speech compatibility.
 
+### 5. What a Voice Is Called, and Where
+
+**A voice token has two names**, and an application shows whichever of them it reads:
+
+| | Sherpa voice installed by the app | Local or cloned voice |
+|---|---|---|
+| its *description* — the token's default value, what SAPI's `GetDescription` returns | `Piper Thorsten medium int8 (German)` | `Phonon 31m (English)` |
+| its `Attributes\Name` | `Piper Thorsten medium int8 (German)` — the model's id before v0.9.2 | `Phonon 31m (English)` |
+
+- **`System.Speech` (Grid3)** lists a voice by, and selects it by, `Attributes\Name`: `VoiceInfo.Name`, the argument of `SelectVoice`.
+- An application that asks SAPI for a token's **description** shows the first.
+- Since v0.9.2 both are the voice's name, as they always were for a local or cloned voice. An application that had chosen a Sherpa voice by its model id does not find it under that name once the voice is installed again, and needs it chosen again. A voice not installed again keeps the name it had.
+
+The description is made by `VoiceGarden.UI/Services/VoiceNames.cs` from the catalogue as a whole, so that no two voices share a name. The app also leaves every catalogue name in `%LOCALAPPDATA%\VoiceGardenSAPIAdapter\voice-names.json`. The C++ VoiceTokenEnumerator reads a voice's name from that file — again when the file has been written since — so a voice that is only downloaded, and listed by the enumerator, goes by the same name as the same voice installed. A model the file does not have is named from its folder, as before: `Sherpa VITS En-US coqui bg cv`.
+
+Before v0.9.2 a Sherpa voice's description was `Sherpa <model id>`. A voice installed by an earlier release keeps that until it is installed again.
+
+To see both names of every voice SAPI serves, read-only:
+
+```powershell
+$voice = New-Object -ComObject SAPI.SpVoice
+$tokens = $voice.GetVoices()
+for ($i = 0; $i -lt $tokens.Count; $i++) {
+    $t = $tokens.Item($i)
+    "{0}  description '{1}'  Attributes\Name '{2}'" -f ($t.Id -replace '^.*\\Tokens\\', ''), $t.GetDescription(), $t.GetAttribute("Name")
+}
+```
+
 ## Diagnostic Steps
 
 ### Step 1: Check the C++ adapter log
@@ -114,6 +142,8 @@ if ($dupes) { Write-Host "Duplicate IDs found!" }
 ## Related Files
 
 - `VoiceGardenSAPIAdapter/VoiceTokenEnumerator.cpp` — SherpaOnnx voice enumeration + HKLM dedup check
+- `SherpaOnnx/SherpaOnnxModels.cpp` — finds a voice's name in `voice-names.json` (`TryGetSpokenName`)
+- `VoiceGarden.UI/Services/VoiceNames.cs` — the name a speech application shows for an offline voice, and the names file
 - `SherpaOnnxConfig/MainForm.cs` — `PromoteModelTokenToHklm()` writes HKLM tokens
 - `scripts/build-release-local.ps1` — Prevents .NET adapter DLL overwrite
 - `.github/workflows/msbuild.yml` — CI equivalent of the build script fix

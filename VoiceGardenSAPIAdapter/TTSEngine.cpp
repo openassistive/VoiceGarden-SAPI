@@ -527,13 +527,19 @@ void CTTSEngine::SynthesizeOnWorkerImpl(const std::wstring& text, bool useSsml, 
         if (at >= text.size())
             break;
 
-        // Plain text is cut at sentence ends. Markup goes whole: a cut could
+        // Plain text is cut at sentence ends. The first piece of a voice that
+        // gives a piece only once it has made it is cut shorter still, at its
+        // first clause end: the first sound waits for that piece alone, and
+        // the rest is made while it plays. Markup goes whole: a cut could
         // fall inside a tag, and a document is one request to a provider.
-        const size_t end = useSsml ? text.size() : SynthesisPipeline::FindPieceEnd(text, at);
+        const size_t end = useSsml ? text.size()
+            : (first && (m_holdFromStart || m_wholePieces) ? SynthesisPipeline::FindFirstPieceEnd(text, at)
+                                                           : SynthesisPipeline::FindPieceEnd(text, at));
 
         m_piece = SynthesisPipeline::PieceAssembler();
         m_pieceStart = at;
         m_boundarySearchPos = at;
+        m_firstAudioTick = m_lastAudioTick = 0;
         // The first sentence goes as soon as there is a cushion to play, so
         // that speech starts early; a later one is kept until it is complete,
         // so that its word events can be placed in step — and so is the first
@@ -571,6 +577,19 @@ void CTTSEngine::SynthesizeOnWorkerImpl(const std::wstring& text, bool useSsml, 
         {
             m_holdFromStart = true;
             LogInfo("Speak: this voice hands its word events over after a sentence is complete; sentences are kept until they are");
+        }
+
+        // Does this voice hand a piece over only once it has made it? Its
+        // first piece of all shows it: enough audio to tell, and all of it
+        // handed over at once. The first sound waits for the whole of such
+        // a piece, so from the next utterance on the first piece is cut
+        // short. A voice that hands audio over as it makes it is left alone.
+        if (first && !m_wholePieces && SynthesisPipeline::HandedInOneGo(
+                static_cast<double>(m_firstAudioTick), static_cast<double>(m_lastAudioTick),
+                static_cast<double>(madeBytes), m_bytesPerSecond))
+        {
+            m_wholePieces = true;
+            LogInfo("Speak: this voice hands a piece over only once it has made it; its first piece is cut short from now on");
         }
 
         if (!spoken)
@@ -1340,6 +1359,10 @@ bool CTTSEngine::InitRustTtsVoice(ISpDataKey* pConfigKey)
     m_rustTts->SetOnAudio([this](const uint8_t* data, uint32_t len) {
         if (m_stopRequested || len == 0)
             return;
+        const ULONGLONG now = GetTickCount64();
+        if (m_firstAudioTick == 0)
+            m_firstAudioTick = now;
+        m_lastAudioTick = now;
         m_piece.AddAudio(data, len);
         // A piece is held until it is complete, so that its word events can be
         // placed in step with it — except one meant to stream (the first piece

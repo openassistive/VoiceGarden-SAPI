@@ -146,6 +146,13 @@ public static class QuickStartCatalog
     }
 
     /// <summary>
+    /// A name for a voice the catalogue leaves unnamed. The rule is
+    /// <see cref="VoiceNames.NameFromId"/>, which the names an application
+    /// shows are made by too.
+    /// </summary>
+    public static string NameFromId(string id) => VoiceNames.NameFromId(id);
+
+    /// <summary>
     /// Every language that has a voice the quick start can install, and every
     /// language a cloud service that needs a key is known to list — those are
     /// listed with the service named, so the user knows where to go for them.

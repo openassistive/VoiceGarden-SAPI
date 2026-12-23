@@ -3,6 +3,7 @@
 #include <cctype>
 #include <fstream>
 #include <map>
+#include <mutex>
 #include <regex>
 #include <set>
 #include <shlobj.h>
@@ -336,6 +337,87 @@ std::vector<std::wstring> Models::GetDefaultModelPaths()
     }
 
     return paths;
+}
+
+namespace {
+// The file the VoiceGarden app leaves its voices' names in, in the folder it
+// keeps the models' folder in; empty where there is none.
+std::filesystem::path SpokenNamesPath()
+{
+    const std::wstring preferredRootName = AppDataLayout::ResolveInstallFolderNameNearModule((HMODULE)&__ImageBase);
+    wchar_t localAppPath[MAX_PATH];
+    if (FAILED(SHGetFolderPathW(nullptr, CSIDL_LOCAL_APPDATA, nullptr, 0, localAppPath))) {
+        return {};
+    }
+    for (const auto& rootName : AppDataLayout::CandidateRootNames(preferredRootName)) {
+        std::filesystem::path path = std::filesystem::path(localAppPath) / rootName / L"voice-names.json";
+        if (std::filesystem::exists(path)) {
+            return path;
+        }
+    }
+    return {};
+}
+
+// {"version":1,"names":{"<model id>":"<name>"}}. Only what is well formed is taken.
+void ReadSpokenNames(const std::filesystem::path& path, std::map<std::string, std::string>& names)
+{
+    std::ifstream in(path);
+    if (!in.is_open()) {
+        return;
+    }
+    std::stringstream buffer;
+    buffer << in.rdbuf();
+    const nlohmann::json json = nlohmann::json::parse(buffer.str());
+    if (!json.contains("names") || !json["names"].is_object()) {
+        return;
+    }
+    for (auto it = json["names"].begin(); it != json["names"].end(); ++it) {
+        if (it.value().is_string()) {
+            names[it.key()] = it.value().get<std::string>();
+        }
+    }
+}
+}  // namespace
+
+bool Models::TryGetSpokenName(const std::string& modelName, std::string& name)
+{
+    // Read again only when the file has been written since it was last read:
+    // it changes only when the app runs, and a speech application asks for
+    // its voices often. This runs in whatever application is listing
+    // voices, so nothing here is allowed out: a voice the file does not
+    // name is named as it was.
+    static std::mutex guard;
+    static bool read = false;
+    static std::filesystem::file_time_type stamp{};
+    static std::map<std::string, std::string> names;
+
+    std::lock_guard<std::mutex> locked(guard);
+    try {
+        const std::filesystem::path path = SpokenNamesPath();
+        const std::filesystem::file_time_type written =
+            path.empty() ? std::filesystem::file_time_type{} : std::filesystem::last_write_time(path);
+        if (!read || written != stamp) {
+            std::map<std::string, std::string> fresh;
+            if (!path.empty()) {
+                ReadSpokenNames(path, fresh);
+            }
+            names.swap(fresh);
+            stamp = written;
+            read = true;
+        }
+    } catch (...) {
+        // Could not be read just now: it is not remembered as read, so it is tried again.
+        names.clear();
+        read = false;
+        return false;
+    }
+
+    const auto found = names.find(modelName);
+    if (found == names.end() || found->second.empty()) {
+        return false;
+    }
+    name = found->second;
+    return true;
 }
 
 std::vector<VoiceInfo> Models::LoadFromConfigJson(

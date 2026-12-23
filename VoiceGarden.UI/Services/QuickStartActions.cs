@@ -154,12 +154,17 @@ public sealed class QuickStartActions : IQuickStartActions
             var match = System.Text.RegularExpressions.Regex.Match(model.Id, @"^mms_[a-z]{3}-(script|dialect)_(.+)$");
             return match.Success ? $"MMS ({ReadableName(match.Groups[2].Value)} {match.Groups[1].Value})" : "MMS";
         }
+        // The voice's own name, as a speech app will show it: the catalogue's, without the
+        // words that say how its file is made; where it gives none, what is left of the id.
+        var called = VoiceNames.Of(model.Id, model.Name, "").Own;
+        if (called.Length == 0) called = ReadableName(QuickStartCatalog.NameFromId(model.Id));
+
         // The services' names as the app has them: what the Engines tab calls
         // them, and what the credential settings call them should the runtime
         // not say.
         var services = _engines.AllEngines.Select(engine => engine.DisplayName)
             .Concat(EngineDefinition.DiscoverAll().Select(engine => engine.DisplayName));
-        return QuickStartCatalog.VoiceTitle(ReadableName(model.Name), family, services);
+        return QuickStartCatalog.VoiceTitle(called, family, services);
     }
 
     private static IEnumerable<OfflineVoice> FromLocalEngine(LocalEngineService.LocalEngine engine, Dictionary<string, string> promoted)

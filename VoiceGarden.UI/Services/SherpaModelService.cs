@@ -21,6 +21,14 @@ public class SherpaModelService
         "VoiceGardenSAPIAdapter", "models");
 
     /// <summary>
+    /// Where the speech adapter reads a voice's name from: beside the
+    /// models' folder, in the folder it already looks in.
+    /// </summary>
+    private static readonly string NamesFilePath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "VoiceGardenSAPIAdapter", "voice-names.json");
+
+    /// <summary>
     /// Serialises every archive download/extract/cleanup: the Voices tab can
     /// rescan (TryExtractArchives) while a download is writing the same
     /// archive, and two writers on one file throw sharing violations.
@@ -109,6 +117,14 @@ public class SherpaModelService
         /// where the SAPI adapter reads it to choose its audio format.
         /// </summary>
         public int? SampleRate { get; set; }
+
+        /// <summary>
+        /// The name an application shows for this voice, as
+        /// <see cref="VoiceNames.Spoken"/> makes it: "Piper Thorsten (German)".
+        /// Empty where the catalogue does not know the model, and so has
+        /// nothing to name it by.
+        /// </summary>
+        public string SpokenName { get; set; } = "";
     }
 
     private static readonly object CatalogLock = new();
@@ -117,7 +133,12 @@ public class SherpaModelService
     public static Task<List<CatalogModel>> LoadCatalogAsync() => Task.Run(() =>
     {
         lock (CatalogLock)
-            return catalog ??= ReadRuntimeCatalog();
+        {
+            if (catalog != null) return catalog;
+            catalog = ReadRuntimeCatalog();
+            LeaveNamesForTheAdapter(catalog);
+            return catalog;
+        }
     });
 
     private static List<CatalogModel> ReadRuntimeCatalog()
@@ -502,9 +523,9 @@ public class SherpaModelService
 
     /// <summary>
     /// Fill Gender/Quality/Language/SampleRate on installed models from the
-    /// catalog the speech runtime carries (single load), so promotion can
-    /// write them into the SAPI token. Models missing from the catalog keep
-    /// the defaults.
+    /// catalog the speech runtime carries (single load), and make the name an
+    /// application shows for each, so promotion can write them into the SAPI
+    /// token. Models missing from the catalog keep the defaults.
     /// </summary>
     private static void EnrichWithCatalog(List<InstalledModel> models)
     {
@@ -512,6 +533,8 @@ public class SherpaModelService
         {
             var catalog = LoadCatalogAsync().GetAwaiter().GetResult()
                 .ToDictionary(c => c.Id, StringComparer.OrdinalIgnoreCase);
+            var spoken = SpokenNames(catalog.Values);
+
             foreach (var model in models)
             {
                 if (!catalog.TryGetValue(model.Id, out var cat)) continue;
@@ -520,6 +543,7 @@ public class SherpaModelService
                 model.Language = cat.Language?.FirstOrDefault()?.LangCode
                     ?? cat.Language?.FirstOrDefault()?.LanguageName ?? "";
                 model.SampleRate = cat.SampleRate;
+                model.SpokenName = spoken.GetValueOrDefault(model.Id, "");
             }
         }
         catch
@@ -527,6 +551,98 @@ public class SherpaModelService
             // Catalog unavailable — promote without gender/quality metadata.
         }
     }
+
+    /// <summary>
+    /// The name an application shows for each voice of the catalogue. The
+    /// names are made from the whole catalogue: a voice is told from its
+    /// siblings by the words that say how their files are made, and who its
+    /// siblings are only the catalogue knows — so a name depends on the
+    /// voice alone, not on what else is installed, nor in which order.
+    /// </summary>
+    private static Dictionary<string, string> SpokenNames(IEnumerable<CatalogModel> catalog)
+    {
+        var names = catalog
+            .Select(c => VoiceNames.Of(c.Id, c.Name, EnglishLanguageName(c), RegionName(c)))
+            .ToList();
+        var toldApartBy = VoiceNames.ToldApartBy(names);
+        return names.ToDictionary(
+            name => name.Id,
+            name => VoiceNames.Spoken(name, toldApartBy.GetValueOrDefault(name.Id)),
+            StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Leave the names of the catalogue's voices in <see cref="NamesFilePath"/>
+    /// for the speech adapter. It lists a voice that is downloaded and not
+    /// yet installed of its own accord, and has nothing to name it by but
+    /// its folder: it called one "Sherpa VITS En-US piper en US amy low".
+    /// From the file it shows the name the app gives the voice it installs,
+    /// and the name does not change at the moment of installing.
+    /// </summary>
+    /// <remarks>
+    /// The file is replaced whole, so a reader has the old names or the new,
+    /// never half of each. Where it cannot be written the adapter names
+    /// voices as it always did; nothing else depends on it.
+    /// </remarks>
+    private static void LeaveNamesForTheAdapter(List<CatalogModel> catalog)
+    {
+        try
+        {
+            var json = VoiceNames.AsNamesFile(SpokenNames(catalog));
+            if (File.Exists(NamesFilePath) && File.ReadAllText(NamesFilePath) == json) return;
+            var part = NamesFilePath + ".part";
+            File.WriteAllText(part, json);
+            File.Move(part, NamesFilePath, overwrite: true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            System.Diagnostics.Debug.WriteLine($"Could not leave the voices' names for the adapter: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// A model's language as the catalogue names it, in English: "German",
+    /// "Northern Kurdish". The catalogue's own name comes first, since it
+    /// knows languages the platform does not; where it has none, the
+    /// platform's; where neither has, nothing.
+    /// </summary>
+    private static string EnglishLanguageName(CatalogModel cat)
+    {
+        var first = cat.Language?.FirstOrDefault();
+        var named = first?.LanguageName?.Trim() ?? "";
+        if (named.Length > 0 && !string.Equals(named, "Unknown", StringComparison.OrdinalIgnoreCase)) return named;
+        var key = LanguageKey.Of(first?.LangCode);
+        return key == null ? "" : LanguageKey.EnglishName(key);
+    }
+
+    /// <summary>
+    /// Where a model's voice is from, as its id says: "GB" in
+    /// "piper-en_GB-miro" is the United Kingdom. The code itself where the
+    /// platform has no name for it, and nothing where the id names no region.
+    /// </summary>
+    private static string RegionName(CatalogModel cat)
+    {
+        var code = VoiceNames.RegionOf(cat.Id);
+        if (code.Length == 0) return "";
+        try { return new System.Globalization.RegionInfo(code).EnglishName; }
+        catch (ArgumentException) { return code; }
+    }
+
+    /// <summary>
+    /// What an application shows for the voice: "Piper Thorsten medium int8
+    /// (German)". Where the catalogue could not name the model, its id, as before.
+    /// </summary>
+    private static string FriendlyName(InstalledModel model) =>
+        model.SpokenName.Length > 0 ? model.SpokenName : $"Sherpa {model.Id}";
+
+    /// <summary>
+    /// What goes in the voice's <c>Attributes\Name</c>, the field an
+    /// application lists a voice by and selects it by. The name the voice
+    /// is shown by; an alias of the voice carries it too, as it carried the
+    /// id. Where the catalogue could not name the model, the id, as before.
+    /// </summary>
+    private static string SelectableName(InstalledModel model) =>
+        VoiceNames.SelectedBy(model.Id, model.SpokenName);
 
     /// <summary>
     /// Scan the local models directory for installed models.
@@ -1251,13 +1367,13 @@ public class SherpaModelService
             lines.Add($"[-HKEY_LOCAL_MACHINE\\{OneCoreTokensRoot}\\Sherpa-{model.Id}{alias.suffix}]");
         }
 
-        AppendSherpaTokenToReg(lines, model, $"Sherpa-{model.Id}", $"Sherpa {model.Id}",
+        AppendSherpaTokenToReg(lines, model, $"Sherpa-{model.Id}", FriendlyName(model),
             locale, langId, aliasMarker: null);
 
         foreach (var alias in SapiAliasSettings.AliasesFor(model.Language))
         {
             AppendSherpaTokenToReg(lines, model, $"Sherpa-{model.Id}{alias.suffix}",
-                $"Sherpa {model.Id} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
+                $"{FriendlyName(model)} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
         }
     }
 
@@ -1268,7 +1384,7 @@ public class SherpaModelService
 
         // Main token key
         lines.Add($"[{tokenPath}]");
-        lines.Add($"@=\"{friendlyName}\"");
+        lines.Add($"@=\"{SherpaTokenValues.RegString(friendlyName)}\"");
         lines.Add($"\"CLSID\"=\"{TtsEngineClsid}\"");
         if (aliasMarker != null)
             lines.Add($"\"{SapiLanguage.AliasMarkerValue}\"=\"{aliasMarker}\"");
@@ -1279,7 +1395,7 @@ public class SherpaModelService
 
         // Attributes subkey
         lines.Add($"[{tokenPath}\\Attributes]");
-        lines.Add($"\"Name\"=\"{model.Id}\"");
+        lines.Add($"\"Name\"=\"{SherpaTokenValues.RegString(SelectableName(model))}\"");
         lines.Add($"\"Gender\"=\"{model.Gender}\"");
         lines.Add("\"Age\"=\"Adult\"");
         lines.Add($"\"Language\"=\"{langId}\"");
@@ -1292,12 +1408,12 @@ public class SherpaModelService
         // Also register in Speech_OneCore for Chrome/Edge support
         var oneCorePath = $@"HKEY_LOCAL_MACHINE\{OneCoreTokensRoot}\{tokenName}";
         lines.Add($"[{oneCorePath}]");
-        lines.Add($"@=\"{friendlyName}\"");
+        lines.Add($"@=\"{SherpaTokenValues.RegString(friendlyName)}\"");
         lines.Add($"\"CLSID\"=\"{TtsEngineClsid}\"");
         lines.Add($"[{oneCorePath}\\VoiceGardenConfig]");
         lines.AddRange(SherpaTokenValues.RegLines(TokenModel(model)));
         lines.Add($"[{oneCorePath}\\Attributes]");
-        lines.Add($"\"Name\"=\"{model.Id}\"");
+        lines.Add($"\"Name\"=\"{SherpaTokenValues.RegString(SelectableName(model))}\"");
         lines.Add($"\"Gender\"=\"{model.Gender}\"");
         lines.Add("\"Age\"=\"Adult\"");
         lines.Add($"\"Language\"=\"{langId}\"");
@@ -1374,17 +1490,17 @@ public class SherpaModelService
         foreach (var alias in SapiAliasSettings.AliasesFor(model.Language))
             DeleteSherpaTokenPair($"Sherpa-{model.Id}{alias.suffix}");
 
-        WriteSherpaToken(SapiTokensRoot, model, $"Sherpa-{model.Id}", $"Sherpa {model.Id}",
+        WriteSherpaToken(SapiTokensRoot, model, $"Sherpa-{model.Id}", FriendlyName(model),
             locale, langId, aliasMarker: null);
-        WriteSherpaToken(OneCoreTokensRoot, model, $"Sherpa-{model.Id}", $"Sherpa {model.Id}",
+        WriteSherpaToken(OneCoreTokensRoot, model, $"Sherpa-{model.Id}", FriendlyName(model),
             locale, langId, aliasMarker: null);
 
         foreach (var alias in SapiAliasSettings.AliasesFor(model.Language))
         {
             WriteSherpaToken(SapiTokensRoot, model, $"Sherpa-{model.Id}{alias.suffix}",
-                $"Sherpa {model.Id} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
+                $"{FriendlyName(model)} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
             WriteSherpaToken(OneCoreTokensRoot, model, $"Sherpa-{model.Id}{alias.suffix}",
-                $"Sherpa {model.Id} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
+                $"{FriendlyName(model)} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
         }
     }
 
@@ -1409,7 +1525,7 @@ public class SherpaModelService
             config.DeleteValue(SherpaTokenValues.SampleRateName, throwOnMissingValue: false);
 
         using var attrs = key.CreateSubKey("Attributes", writable: true);
-        attrs.SetValue("Name", model.Id, Microsoft.Win32.RegistryValueKind.String);
+        attrs.SetValue("Name", SelectableName(model), Microsoft.Win32.RegistryValueKind.String);
         attrs.SetValue("Gender", model.Gender, Microsoft.Win32.RegistryValueKind.String);
         attrs.SetValue("Age", "Adult", Microsoft.Win32.RegistryValueKind.String);
         attrs.SetValue("Language", langId, Microsoft.Win32.RegistryValueKind.String);

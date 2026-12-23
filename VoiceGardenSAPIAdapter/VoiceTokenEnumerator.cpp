@@ -405,7 +405,21 @@ static std::shared_ptr<DataKeyData> MakeSherpaVoiceToken(
             break;
     }
 
+    // What an application shows for the voice, and what it lists the voice
+    // by and selects it by, its Attributes\Name. The VoiceGarden app names
+    // the voices it installs from its catalogue — "Piper Amy low
+    // (English)" — and leaves every name beside the models, so a voice that
+    // is only downloaded goes by the same name here, and by the same name
+    // still at the moment it is installed. A model the app has not
+    // catalogued is named from its folder, as it always was.
     std::wstring friendlyName = L"Sherpa " + typePrefix + displayName;
+    std::wstring selectableName = displayName;
+    std::string spoken;
+    if (SherpaOnnx::Models::TryGetSpokenName(model.name, spoken))
+    {
+        friendlyName = UTF8ToWString(spoken);
+        selectableName = friendlyName;
+    }
 
     // Create registry key name: Sherpa-model-name
     std::wstring regName = L"Sherpa-" + UTF8ToWString(model.name);
@@ -508,7 +522,7 @@ static std::shared_ptr<DataKeyData> MakeSherpaVoiceToken(
             { L"Attributes", {
                 .path = regName + L"\\Attributes",
                 .values = {
-                    { L"Name", std::move(displayName) },
+                    { L"Name", std::move(selectableName) },
                     { L"Gender", std::move(gender) },
                     { L"Age", L"Adult" },
                     { L"Language", std::move(languageIds) },

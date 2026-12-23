@@ -140,6 +140,14 @@ private: // Member variables
 	// too, as later ones always are). Learned from the first sentence that
 	// showed it; voices that hand events over in step keep their quick start.
 	bool m_holdFromStart = false;
+	// This voice handed its first piece of all over at once, once it had
+	// made it (SynthesisPipeline::HandedInOneGo): its first sound waits for
+	// the whole of its first piece, which is cut short from the next
+	// utterance on. Learned from that piece; a voice that hands audio over
+	// as it makes it keeps its whole first sentence.
+	bool m_wholePieces = false;
+	// When the piece in hand first and last handed audio over.
+	ULONGLONG m_firstAudioTick = 0, m_lastAudioTick = 0;
 
 	// Of the audio SAPI asked the engine to render (the format passed to Speak).
 	double m_bytesPerSecond = 24000.0 * 2;

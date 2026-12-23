@@ -49,6 +49,17 @@ namespace SynthesisPipeline
 	constexpr size_t kMinPieceChars = 80;
 	constexpr size_t kMaxPieceChars = 400;
 
+	// The first piece of an utterance, for a voice that hands a piece over
+	// only once it has made it (CTTSEngine::SynthesizeOnWorker, and
+	// HandedInOneGo below): the first sound waits for that piece and for
+	// nothing else, so it ends at the first place a sentence or a clause
+	// ends — a comma, a dash — once it has kFirstPieceMinChars to it and
+	// leaves kFirstPieceRestChars to follow. A clause with less to it is
+	// not worth a piece of its own. Phonon makes six words in 0.7 s where
+	// it makes fifteen in 2 s.
+	constexpr size_t kFirstPieceMinChars = 20;
+	constexpr size_t kFirstPieceRestChars = 20;
+
 	// Audio kept ready before the first write: the cushion the speaker has
 	// when the next piece takes longer than its predecessor took to make.
 	constexpr double kPrebufferSeconds = 1.0;
@@ -169,6 +180,69 @@ namespace SynthesisPipeline
 			end = next;
 		}
 		return end;
+	}
+
+	// A mark that ends a clause. A semicolon and a colon end a sentence already.
+	inline bool IsClauseMark(wchar_t c)
+	{
+		return c == L',' || c == L'\u2014' || c == L'\u2013'          // — –
+			|| c == L'\uFF0C' || c == L'\u3001';                     // ， 、
+	}
+
+	// Whether a clause ends at `end` (the index just after its last
+	// character, closing quotes included in the clause): a clause mark with
+	// a space or the end of the text after it, so not the comma of a
+	// number. The marks of scripts written without spaces need no space.
+	inline bool IsClauseEnd(std::wstring_view text, size_t end)
+	{
+		if (end == 0 || end > text.size())
+			return false;
+		size_t j = end;
+		while (j > 0 && IsClosingPunct(text[j - 1]))
+			--j;
+		if (j == 0 || !IsClauseMark(text[j - 1]))
+			return false;
+		if (text[j - 1] == L'\uFF0C' || text[j - 1] == L'\u3001')
+			return true;
+		return end == text.size() || IsSpace(text[end]);
+	}
+
+	// Where the first piece of an utterance ends, for a voice whose pieces
+	// are kept until they are complete: where FindPieceEnd would end it, or
+	// at the first sentence end or clause end within it that leaves both
+	// parts something to be. Counted in characters, which for scripts
+	// written without spaces makes the cut rarer: a clause there says more
+	// with fewer.
+	inline size_t FindFirstPieceEnd(std::wstring_view text, size_t start)
+	{
+		const size_t end = FindPieceEnd(text, start);
+		for (size_t i = start + kFirstPieceMinChars; i + kFirstPieceRestChars <= end; ++i)
+			if (IsSentenceEnd(text, i) || IsClauseEnd(text, i))
+				return i;
+		return end;
+	}
+
+	// How long after the first chunk the last may come for a piece to count
+	// as handed over at once. An engine that makes a piece whole before it
+	// hands any of it over replays its chunks within a few milliseconds.
+	constexpr double kHandedInOneGoMs = 100.0;
+
+	// Whether a piece's audio was handed over at once — the voice made the
+	// piece before it handed any of it over — from the moments its first and
+	// its last chunk arrived and how much audio there was. The last chunk
+	// came within kHandedInOneGoMs of the first, or within a fifth of the
+	// time the first took: a run of chunks at the end of a long making is
+	// still a piece handed over once made, where a voice that hands audio
+	// over as it makes it starts early and finishes late. Nothing is to be
+	// told from a piece with less than a second of audio: any engine hands
+	// that over quickly. Such a voice's first sound waits for the whole of
+	// its first piece, which is cut short from then on (CTTSEngine).
+	inline bool HandedInOneGo(double firstAudioMs, double lastAudioMs, double bytes, double bytesPerSecond)
+	{
+		if (firstAudioMs <= 0.0 || lastAudioMs < firstAudioMs || bytesPerSecond <= 0.0 || bytes < bytesPerSecond)
+			return false;
+		const double spread = lastAudioMs - firstAudioMs;
+		return spread <= kHandedInOneGoMs || spread * 5.0 <= firstAudioMs;
 	}
 
 	// ------------------------------------------------------------------

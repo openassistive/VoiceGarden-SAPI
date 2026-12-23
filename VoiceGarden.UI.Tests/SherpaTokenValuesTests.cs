@@ -66,6 +66,26 @@ public class SherpaTokenValuesTests
         Assert.Contains("\"SherpaOnnxModelPath\"=\"C:\\\\models\\\\piper-en_US-amy-low\\\\en_US-amy-low.onnx\"", lines);
     }
 
+    [Fact]
+    public void ANameIsWrittenAsARegFileReadsItBack()
+    {
+        // A voice's name is the catalogue's to give: a quote or a backslash in one must not end the value.
+        Assert.Equal("Piper Thorsten medium int8 (German)", SherpaTokenValues.RegString("Piper Thorsten medium int8 (German)"));
+        Assert.Equal("Say \\\"hi\\\"", SherpaTokenValues.RegString("Say \"hi\""));
+        Assert.Equal("C:\\\\voices\\\\amy", SherpaTokenValues.RegString(@"C:\voices\amy"));
+    }
+
+    [Fact]
+    public void ALineBreakInANameDoesNotEndTheLinesValue()
+    {
+        // The file is imported as administrator: what follows a break must not be read as an entry.
+        var written = SherpaTokenValues.RegString("Amy\r\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Victim]\r\n@=\"pwned\"");
+
+        Assert.DoesNotContain("\r", written);
+        Assert.DoesNotContain("\n", written);
+        Assert.Equal("Amy[HKEY_LOCAL_MACHINE\\\\SOFTWARE\\\\Victim]@=\\\"pwned\\\"", written);
+    }
+
     // (0 is "unknown" and records nothing: NoSampleRateIsRecordedWhenTheCatalogStatesNone.)
     [Theory]
     [InlineData(1, "00000001")]

@@ -489,12 +489,25 @@ Write-Host ""
 if ($BuildSetup) {
     Write-Host "[Step 8/8] Building MSI and setup.exe..." -ForegroundColor Cyan
     # Version the MSI so Windows Installer actually replaces files on
-    # upgrade — a repeated version is treated as a no-op. Default is
-    # date-based (0.<yy>.<mmdd>); pass -InstallerVersion to override
-    # (e.g. for same-day rebuilds).
+    # upgrade: a repeated version is treated as a no-op. Default is
+    # date-based, with room for more than one build in a day: 0.<yy>.<mmdd><n>,
+    # where n counts that day's builds from 0. Windows Installer compares the
+    # last field as one number, so a date with a digit appended by hand on one
+    # day (0.26.1218x) stands above every plain date after it (0.26.1223), and
+    # that build will not install: the room has to be in the scheme. The count
+    # is kept beside the installer. Pass -InstallerVersion to override.
     if ([string]::IsNullOrWhiteSpace($InstallerVersion)) {
         $now = Get-Date
-        $InstallerVersion = "0.{0}.{1}" -f $now.ToString("yy"), ([int]$now.ToString("MMdd"))
+        $today = $now.ToString("yyyy-MM-dd")
+        $stampPath = Join-Path $RepoRoot "installer-output\.builds-today"
+        $buildsToday = 0
+        if (Test-Path $stampPath) {
+            $stamp = @((Get-Content $stampPath -Raw) -split '\s+' | Where-Object { $_ })
+            if ($stamp.Count -ge 2 -and $stamp[0] -eq $today) { $buildsToday = [int]$stamp[1] + 1 }
+        }
+        $InstallerVersion = "0.{0}.{1}{2}" -f $now.ToString("yy"), $now.ToString("MMdd"), $buildsToday
+        New-Item -ItemType Directory -Force -Path (Split-Path $stampPath) | Out-Null
+        Set-Content -Path $stampPath -Value "$today $buildsToday"
     }
     Write-Host "  Installer version: $InstallerVersion" -ForegroundColor DarkGray
     # CI calls build-setup.ps1 without -BrandingFile; only pass it when a
