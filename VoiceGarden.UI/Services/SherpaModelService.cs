@@ -1325,7 +1325,7 @@ public class SherpaModelService
 
         // Main token key
         lines.Add($"[{tokenPath}]");
-        lines.Add($"@=\"{friendlyName}\"");
+        lines.Add($"@=\"{SherpaTokenValues.RegString(friendlyName)}\"");
         lines.Add($"\"CLSID\"=\"{TtsEngineClsid}\"");
         if (aliasMarker != null)
             lines.Add($"\"{SapiLanguage.AliasMarkerValue}\"=\"{aliasMarker}\"");
@@ -1349,7 +1349,7 @@ public class SherpaModelService
         // Also register in Speech_OneCore for Chrome/Edge support
         var oneCorePath = $@"HKEY_LOCAL_MACHINE\{OneCoreTokensRoot}\{tokenName}";
         lines.Add($"[{oneCorePath}]");
-        lines.Add($"@=\"{friendlyName}\"");
+        lines.Add($"@=\"{SherpaTokenValues.RegString(friendlyName)}\"");
         lines.Add($"\"CLSID\"=\"{TtsEngineClsid}\"");
         lines.Add($"[{oneCorePath}\\VoiceGardenConfig]");
         lines.AddRange(SherpaTokenValues.RegLines(TokenModel(model)));

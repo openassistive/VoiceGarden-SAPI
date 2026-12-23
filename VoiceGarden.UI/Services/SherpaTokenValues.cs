@@ -52,6 +52,19 @@ public static class SherpaTokenValues
     /// <summary>The same values, as lines of a .reg file.</summary>
     public static List<string> RegLines(Model model) => Config(model).Select(RegLine).ToList();
 
+    /// <summary>
+    /// A string as a .reg file writes it. A backslash is doubled and a quote
+    /// is escaped; and a control character is left out, a line break above
+    /// all: a value's line must not be ended from within, since the file is
+    /// imported as administrator and what follows would be read as entries
+    /// of its own. A voice's name is the catalogue's to give, and so is not
+    /// ours to trust.
+    /// </summary>
+    public static string RegString(string value) =>
+        new string(value.Where(c => !char.IsControl(c)).ToArray())
+            .Replace("\\", "\\\\")
+            .Replace("\"", "\\\"");
+
     private static void AddFile(List<(string Name, object Value, RegistryValueKind Kind)> values, string name, string? path)
     {
         if (path != null) values.Add((name, path, RegistryValueKind.String));
@@ -60,7 +73,6 @@ public static class SherpaTokenValues
     private static string RegLine((string Name, object Value, RegistryValueKind Kind) value) => value.Kind switch
     {
         RegistryValueKind.DWord => "\"" + value.Name + "\"=dword:" + Convert.ToUInt32(value.Value).ToString("X8"),
-        // .reg files escape a backslash by doubling it.
-        _ => "\"" + value.Name + "\"=\"" + ((string)value.Value).Replace("\\", "\\\\") + "\"",
+        _ => "\"" + value.Name + "\"=\"" + RegString((string)value.Value) + "\"",
     };
 }

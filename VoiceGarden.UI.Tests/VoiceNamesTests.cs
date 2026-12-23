@@ -8,6 +8,12 @@ public class VoiceNamesTests
     private static string SpokenOf(string id, string catalogueName, string language, string region = "") =>
         VoiceNames.Spoken(VoiceNames.Of(id, catalogueName, language, region));
 
+    private static List<string> SpokenAll(params VoiceName[] voices)
+    {
+        var told = VoiceNames.ToldApartBy(voices);
+        return voices.Select(voice => VoiceNames.Spoken(voice, told[voice.Id])).ToList();
+    }
+
     [Fact]
     public void A_voice_is_called_by_its_family_its_own_name_and_its_language()
     {
@@ -24,6 +30,94 @@ public class VoiceNamesTests
     }
 
     [Fact]
+    public void The_catalogues_name_is_the_voices_own_name()
+    {
+        // Where the catalogue says more than the id does, that is the name.
+        Assert.Equal("VITS A friendly name (English)", SpokenOf("vits-en-some_dataset", "A friendly name", "English"));
+        Assert.Equal("Willwade Mms tts multilingual models onnx (Multilingual)", SpokenOf("willwade-mms-patched", "mms-tts-multilingual-models-onnx", "Multilingual"));
+    }
+
+    [Fact]
+    public void File_words_left_in_a_catalogue_name_are_not_said_as_part_of_the_name()
+    {
+        // A catalogue's name is its model's id's tail made readable, in all but a handful of cases;
+        // where it is not, it is the tail with a file word left in, which would be said twice over.
+        Assert.Equal("Mimic3 Rapunzelina (Greek)", SpokenOf("mimic3-el_GR-rapunzelina_low", "rapunzelina_low", "Greek"));
+        Assert.Equal("Piper Haaniye (Persian)", SpokenOf("piper-fa-haaniye_low", "haaniye_low", "Persian"));
+    }
+
+    [Fact]
+    public void A_version_written_small_says_how_the_file_is_made_and_is_no_name()
+    {
+        Assert.Equal("Kokoro (English)", SpokenOf("kokoro-en-v0_19", "v0_19", "English"));
+        Assert.Equal("Nano (English)", SpokenOf("nano-en-v0_8", "v0_8", "English"));
+        Assert.Equal("Micro (English)", SpokenOf("micro-en-v0_8", "v0_8", "English"));
+        // A file word is a file word however the name joins it: "micro v2" is Micro, version 2.
+        Assert.Equal("Inflect Micro (English)", SpokenOf("inflect-en-micro-v2", "micro v2", "English"));
+        Assert.Equal("Inflect Micro v1 (English)", VoiceNames.Spoken(
+            VoiceNames.Of("inflect-en-micro-v1", "micro v1", "English"),
+            VoiceNames.ToldApartBy(new[]
+            {
+                VoiceNames.Of("inflect-en-micro-v1", "micro v1", "English"),
+                VoiceNames.Of("inflect-en-micro-v2", "micro v2", "English"),
+            })["inflect-en-micro-v1"]));
+    }
+
+    [Fact]
+    public void What_kind_of_file_it_is_the_id_alone_says()
+    {
+        // The catalogue names "nano-en-v0_8-int8" for its version only; the int8 is in the id.
+        var voice = VoiceNames.Of("nano-en-v0_8-int8", "v0_8", "English");
+        Assert.Equal("int8", voice.Precision);
+        Assert.Equal("v0 8", voice.Version);
+
+        var names = SpokenAll(voice, VoiceNames.Of("nano-en-v0_8", "v0_8", "English"));
+        Assert.Contains("Nano int8 (English)", names);
+        Assert.Contains("Nano (English)", names);
+    }
+
+    [Fact]
+    public void A_version_written_large_is_part_of_a_name()
+    {
+        Assert.Equal("Piper SA miro V2 (Arabic)", SpokenOf("piper-ar_JO-SA_miro_V2-high", "SA_miro_V2", "Arabic"));
+    }
+
+    [Fact]
+    public void Where_an_id_is_of_another_shape_the_catalogues_name_is_the_voices()
+    {
+        Assert.Equal("Willwade Fleet alan (English)", SpokenOf("willwade-student-fleet-alan", "fleet-alan", "English"));
+    }
+
+    [Fact]
+    public void A_catalogue_name_that_is_a_voice_id_with_its_language_in_front_is_read_as_one()
+    {
+        // The catalogue names these for the Piper voice they are: "en_GB-alan-medium".
+        Assert.Equal("Willwade Alan (English)", SpokenOf("willwade-patched-en_GB-alan-medium", "en_GB-alan-medium", "English"));
+        Assert.Equal("Willwade Bu tts (Welsh)", SpokenOf("willwade-patched-cy_GB-bu_tts-medium", "cy_GB-bu_tts-medium", "Welsh"));
+
+        // And its file words are the file's, brought back only where they tell.
+        var names = SpokenAll(
+            VoiceNames.Of("willwade-patched-en_GB-alan-medium", "en_GB-alan-medium", "English"),
+            VoiceNames.Of("willwade-patched-en_GB-alan-low", "en_GB-alan-low", "English"));
+        Assert.Contains("Willwade Alan medium (English)", names);
+        Assert.Contains("Willwade Alan low (English)", names);
+    }
+
+    [Fact]
+    public void A_catalogue_name_made_of_nothing_but_file_words_is_no_name()
+    {
+        Assert.Equal("Kokoro (Chinese)", SpokenOf("kokoro-zh_en-int8", "int8", "Chinese"));
+    }
+
+    [Fact]
+    public void The_family_is_said_once()
+    {
+        Assert.Equal("Vctk (English)", SpokenOf("vctk-en-vctk", "vctk", "English"));
+        Assert.Equal("Melo tts (English)", SpokenOf("melo-en-melo-tts", "melo-tts", "English"));
+        Assert.Equal("Ljspeech (English)", SpokenOf("ljs-en-ljspeech", "ljspeech", "English"));
+    }
+
+    [Fact]
     public void An_mms_voice_is_its_family_and_its_language_with_its_script_where_it_has_one()
     {
         Assert.Equal("MMS (Urdu)", SpokenOf("mms_urd", "Urdu", "Urdu"));
@@ -31,18 +125,33 @@ public class VoiceNamesTests
     }
 
     [Fact]
-    public void A_version_is_no_name()
+    public void Brackets_inside_a_language_or_regions_name_do_not_make_brackets_inside_brackets()
     {
-        Assert.Equal("Kokoro (English)", SpokenOf("kokoro-en-v0_19", "v0_19", "English"));
+        Assert.Equal("MMS (Malay, individual language)", SpokenOf("mms_zlm", "Malay (individual language)", "Malay (individual language)"));
+        Assert.Equal("MMS (Awa, Papua New Guinea)", SpokenOf("mms_awb", "Awa (Papua New Guinea)", "Awa (Papua New Guinea)"));
+        Assert.Equal("MMS (X, Y, Z)", SpokenOf("mms_xxx", "X (Y (Z))", "X (Y (Z))"));
+
+        var voices = new[]
+        {
+            VoiceNames.Of("vits-ln_CD-foo-medium", "foo", "Lingala", "Congo (DRC)"),
+            VoiceNames.Of("vits-ln_CG-foo-medium", "foo", "Lingala", "Congo"),
+        };
+        var names = SpokenAll(voices);
+        Assert.Equal("VITS Foo medium (Lingala, Congo, DRC)", names[0]);
+        Assert.Equal("VITS Foo medium (Lingala, Congo)", names[1]);
     }
 
     [Fact]
-    public void With_nothing_to_go_on_a_voice_is_still_called_something()
+    public void A_voice_left_with_nothing_of_its_own_is_called_by_its_family()
     {
-        // The last word of an id is the voice's own, never a word that says how its file is made.
-        Assert.Equal("Piper Low", SpokenOf("piper-zz-low", "", ""));
         // And a language the name does not know is left out, not shown as a blank.
-        Assert.DoesNotContain("(", SpokenOf("piper-zz-low", "", ""));
+        Assert.Equal("Piper", SpokenOf("piper-zz-low", "", ""));
+    }
+
+    [Fact]
+    public void A_name_for_an_id_that_is_all_file_words_is_still_something_for_the_quick_start_to_show()
+    {
+        Assert.Equal("low", VoiceNames.NameFromId("piper-zz-low"));
     }
 
     [Fact]
@@ -52,6 +161,11 @@ public class VoiceNamesTests
         Assert.Equal("Zen", voice.Own);
         Assert.Equal("x_low", voice.Quality);
         Assert.Equal("int8", voice.Precision);
+
+        var versioned = VoiceNames.Of("piper-ab_CD-zen-v0_19-int8", "Zen", "");
+        Assert.Equal("Zen", versioned.Own);
+        Assert.Equal("v0 19", versioned.Version);
+        Assert.Equal("int8", versioned.Precision);
     }
 
     [Fact]
@@ -81,8 +195,7 @@ public class VoiceNamesTests
             VoiceNames.Of("piper-en_US-amy-medium-int8", "Amy", "English"),
         };
 
-        var told = VoiceNames.ToldApartBy(voices);
-        var names = voices.Select(voice => VoiceNames.Spoken(voice, told[voice.Id])).ToList();
+        var names = SpokenAll(voices);
 
         Assert.Contains("Piper Thorsten low (German)", names);
         Assert.Contains("Piper Thorsten low int8 (German)", names);
@@ -93,6 +206,17 @@ public class VoiceNamesTests
         Assert.Contains("Piper Thorsten (German)", names); // the file that has no quality word
         Assert.Contains("Piper Amy (English)", names);      // no sibling: just herself
         Assert.Equal(names.Count, names.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+    }
+
+    [Fact]
+    public void Where_only_a_version_tells_two_files_apart_it_is_brought_back()
+    {
+        var names = SpokenAll(
+            VoiceNames.Of("inflect-en-micro-v1", "micro", "English"),
+            VoiceNames.Of("inflect-en-micro-v2", "micro", "English"));
+
+        Assert.Equal("Inflect Micro v1 (English)", names[0]);
+        Assert.Equal("Inflect Micro v2 (English)", names[1]);
     }
 
     [Fact]
@@ -107,32 +231,13 @@ public class VoiceNamesTests
             VoiceNames.Of("piper-es_ES-glados-medium", "glados", "Spanish", "Spain"),
         };
 
-        var told = VoiceNames.ToldApartBy(voices);
-        var names = voices.Select(voice => VoiceNames.Spoken(voice, told[voice.Id])).ToList();
+        var names = voices.Select(voice => VoiceNames.Spoken(voice, VoiceNames.ToldApartBy(voices)[voice.Id])).ToList();
 
         Assert.Contains("Piper Miro high (English, United Kingdom)", names);
         Assert.Contains("Piper Miro high (English, United States)", names);
         Assert.Contains("Piper Glados medium (Spanish)", names);
         Assert.Contains("Piper Glados medium (Spanish, Spain)", names);
         Assert.Equal(names.Count, names.Distinct(StringComparer.OrdinalIgnoreCase).Count());
-    }
-
-    [Fact]
-    public void And_where_nothing_settles_it_the_id_is_given()
-    {
-        // Two spellings of one voice in the catalogue.
-        var voices = new[]
-        {
-            VoiceNames.Of("piper-en_GB-southern_english_female-medium", "southern_english_female", "English", "United Kingdom"),
-            VoiceNames.Of("piper-en_GB-southern_english_female_medium", "southern_english_female", "English", "United Kingdom"),
-        };
-
-        var told = VoiceNames.ToldApartBy(voices);
-        var names = voices.Select(voice => VoiceNames.Spoken(voice, told[voice.Id])).ToList();
-
-        Assert.Contains("Piper Southern english female medium (English, United Kingdom) [piper-en_GB-southern_english_female-medium]", names);
-        Assert.Contains("Piper Southern english female medium (English, United Kingdom) [piper-en_GB-southern_english_female_medium]", names);
-        Assert.Equal(2, names.Distinct(StringComparer.OrdinalIgnoreCase).Count());
     }
 
     [Fact]
@@ -149,8 +254,7 @@ public class VoiceNamesTests
             VoiceNames.Of("piper-en_GB-southern_english_female_medium", "southern_english_female_medium", "English"),
         };
 
-        var told = VoiceNames.ToldApartBy(voices);
-        var names = voices.Select(voice => VoiceNames.Spoken(voice, told[voice.Id])).ToList();
+        var names = SpokenAll(voices);
 
         Assert.Equal(3, names.Distinct(StringComparer.OrdinalIgnoreCase).Count());
         Assert.Equal("Piper Southern english female low (English)", names[0]);
