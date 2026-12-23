@@ -109,6 +109,14 @@ public class SherpaModelService
         /// where the SAPI adapter reads it to choose its audio format.
         /// </summary>
         public int? SampleRate { get; set; }
+
+        /// <summary>
+        /// The name an application shows for this voice, as
+        /// <see cref="VoiceNames.Spoken"/> makes it: "Piper Thorsten (German)".
+        /// Empty where the catalogue does not know the model, and so has
+        /// nothing to name it by.
+        /// </summary>
+        public string SpokenName { get; set; } = "";
     }
 
     private static readonly object CatalogLock = new();
@@ -502,9 +510,9 @@ public class SherpaModelService
 
     /// <summary>
     /// Fill Gender/Quality/Language/SampleRate on installed models from the
-    /// catalog the speech runtime carries (single load), so promotion can
-    /// write them into the SAPI token. Models missing from the catalog keep
-    /// the defaults.
+    /// catalog the speech runtime carries (single load), and make the name an
+    /// application shows for each, so promotion can write them into the SAPI
+    /// token. Models missing from the catalog keep the defaults.
     /// </summary>
     private static void EnrichWithCatalog(List<InstalledModel> models)
     {
@@ -512,6 +520,19 @@ public class SherpaModelService
         {
             var catalog = LoadCatalogAsync().GetAwaiter().GetResult()
                 .ToDictionary(c => c.Id, StringComparer.OrdinalIgnoreCase);
+
+            // The name is made from the whole catalogue: a voice is told from
+            // its siblings by the words that say how their files are made, and
+            // who its siblings are only the catalogue knows.
+            var names = catalog.Values
+                .Select(c => VoiceNames.Of(c.Id, c.Name, EnglishLanguageName(c), RegionName(c)))
+                .ToList();
+            var toldApartBy = VoiceNames.ToldApartBy(names);
+            var spoken = names.ToDictionary(
+                name => name.Id,
+                name => VoiceNames.Spoken(name, toldApartBy.GetValueOrDefault(name.Id)),
+                StringComparer.OrdinalIgnoreCase);
+
             foreach (var model in models)
             {
                 if (!catalog.TryGetValue(model.Id, out var cat)) continue;
@@ -520,6 +541,7 @@ public class SherpaModelService
                 model.Language = cat.Language?.FirstOrDefault()?.LangCode
                     ?? cat.Language?.FirstOrDefault()?.LanguageName ?? "";
                 model.SampleRate = cat.SampleRate;
+                model.SpokenName = spoken.GetValueOrDefault(model.Id, "");
             }
         }
         catch
@@ -527,6 +549,41 @@ public class SherpaModelService
             // Catalog unavailable — promote without gender/quality metadata.
         }
     }
+
+    /// <summary>
+    /// A model's language as the catalogue names it, in English: "German",
+    /// "Northern Kurdish". The catalogue's own name comes first, since it
+    /// knows languages the platform does not; where it has none, the
+    /// platform's; where neither has, nothing.
+    /// </summary>
+    private static string EnglishLanguageName(CatalogModel cat)
+    {
+        var first = cat.Language?.FirstOrDefault();
+        var named = first?.LanguageName?.Trim() ?? "";
+        if (named.Length > 0 && !string.Equals(named, "Unknown", StringComparison.OrdinalIgnoreCase)) return named;
+        var key = LanguageKey.Of(first?.LangCode);
+        return key == null ? "" : LanguageKey.EnglishName(key);
+    }
+
+    /// <summary>
+    /// Where a model's voice is from, as its id says: "GB" in
+    /// "piper-en_GB-miro" is the United Kingdom. The code itself where the
+    /// platform has no name for it, and nothing where the id names no region.
+    /// </summary>
+    private static string RegionName(CatalogModel cat)
+    {
+        var code = VoiceNames.RegionOf(cat.Id);
+        if (code.Length == 0) return "";
+        try { return new System.Globalization.RegionInfo(code).EnglishName; }
+        catch (ArgumentException) { return code; }
+    }
+
+    /// <summary>
+    /// What an application shows for the voice: "Piper Thorsten (German)".
+    /// Where the catalogue could not name the model, its id, as before.
+    /// </summary>
+    private static string FriendlyName(InstalledModel model) =>
+        model.SpokenName.Length > 0 ? model.SpokenName : $"Sherpa {model.Id}";
 
     /// <summary>
     /// Scan the local models directory for installed models.
@@ -1251,13 +1308,13 @@ public class SherpaModelService
             lines.Add($"[-HKEY_LOCAL_MACHINE\\{OneCoreTokensRoot}\\Sherpa-{model.Id}{alias.suffix}]");
         }
 
-        AppendSherpaTokenToReg(lines, model, $"Sherpa-{model.Id}", $"Sherpa {model.Id}",
+        AppendSherpaTokenToReg(lines, model, $"Sherpa-{model.Id}", FriendlyName(model),
             locale, langId, aliasMarker: null);
 
         foreach (var alias in SapiAliasSettings.AliasesFor(model.Language))
         {
             AppendSherpaTokenToReg(lines, model, $"Sherpa-{model.Id}{alias.suffix}",
-                $"Sherpa {model.Id} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
+                $"{FriendlyName(model)} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
         }
     }
 
@@ -1374,17 +1431,17 @@ public class SherpaModelService
         foreach (var alias in SapiAliasSettings.AliasesFor(model.Language))
             DeleteSherpaTokenPair($"Sherpa-{model.Id}{alias.suffix}");
 
-        WriteSherpaToken(SapiTokensRoot, model, $"Sherpa-{model.Id}", $"Sherpa {model.Id}",
+        WriteSherpaToken(SapiTokensRoot, model, $"Sherpa-{model.Id}", FriendlyName(model),
             locale, langId, aliasMarker: null);
-        WriteSherpaToken(OneCoreTokensRoot, model, $"Sherpa-{model.Id}", $"Sherpa {model.Id}",
+        WriteSherpaToken(OneCoreTokensRoot, model, $"Sherpa-{model.Id}", FriendlyName(model),
             locale, langId, aliasMarker: null);
 
         foreach (var alias in SapiAliasSettings.AliasesFor(model.Language))
         {
             WriteSherpaToken(SapiTokensRoot, model, $"Sherpa-{model.Id}{alias.suffix}",
-                $"Sherpa {model.Id} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
+                $"{FriendlyName(model)} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
             WriteSherpaToken(OneCoreTokensRoot, model, $"Sherpa-{model.Id}{alias.suffix}",
-                $"Sherpa {model.Id} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
+                $"{FriendlyName(model)} ({alias.marker} alias)", alias.locale, alias.langId, alias.marker);
         }
     }
 
