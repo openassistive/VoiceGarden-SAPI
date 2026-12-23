@@ -209,6 +209,40 @@ namespace
 		Check(shorter, "the first piece is never longer than the piece it comes from");
 	}
 
+	void TestHandedInOneGo()
+	{
+		using SynthesisPipeline::HandedInOneGo;
+		const double second = 48000.0;   // bytes of one second of 24 kHz 16-bit audio
+		const double five = 5.0 * second;
+		// As measured through the runtime's 1.21.8: a sentence of fifteen words, and
+		// the moment its first and its last chunk arrived, in milliseconds.
+		struct Measured { const char* voice; double first, last; bool atOnce; };
+		const Measured measured[] = {
+			{"Phonon 31m, in one burst", 2247, 2248, true},
+			{"Phonon 31m, again", 2984, 2984, true},
+			{"Piper Amy low", 420, 420, true},
+			{"Piper Amy low, again", 536, 536, true},
+			{"MMS English, its chunks in a run at the end of a long making", 5328, 5429, true},
+			{"MMS English, again", 4445, 4561, true},
+			{"MMS English, a slower run", 7158, 7624, true},
+			{"Coqui Ljspeech", 4803, 4803, true},
+			{"Kokoro v0_19, handed over as it was made", 3571, 6093, false},
+			{"Kokoro v0_19, again", 3845, 7374, false},
+			{"Kokoro v0_19, on a busier machine", 6342, 11653, false},
+			{"Pocket tts, handed over as it was made", 2625, 3574, false},
+			{"Pocket tts, again", 2441, 3280, false},
+		};
+		for (const Measured& m : measured)
+			Check(HandedInOneGo(m.first, m.last, five, second) == m.atOnce,
+				m.atOnce ? "a piece handed over once made is known for one" : "a piece handed over as it was made is known for one", m.voice);
+
+		// Nothing is to be told from too little audio, nor from a clock that never started or went backwards.
+		Check(!HandedInOneGo(500, 500, 0.9 * second, second), "a piece with less than a second of audio tells nothing");
+		Check(!HandedInOneGo(0, 500, five, second) && !HandedInOneGo(900, 800, five, second), "nor a piece whose clock never started or went backwards");
+		Check(HandedInOneGo(50, 50, second, second), "a second of audio handed over at once is one handed over at once");
+		Check(!HandedInOneGo(100, 1100, second, second), "a second of audio handed over as it was made is not");
+	}
+
 	SPEVENT WordEvent(ULONG offset)
 	{
 		SPEVENT ev{};
@@ -439,6 +473,7 @@ int main()
 	TestSentenceEnds();
 	TestPieces();
 	TestFirstPiece();
+	TestHandedInOneGo();
 	TestAssembler();
 	TestQueue();
 	std::printf("%s: %d failure(s)\n", g_failures == 0 ? "PASS" : "FAIL", g_failures);

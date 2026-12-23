@@ -49,13 +49,14 @@ namespace SynthesisPipeline
 	constexpr size_t kMinPieceChars = 80;
 	constexpr size_t kMaxPieceChars = 400;
 
-	// The first piece of an utterance, for a voice whose pieces are kept
-	// until they are complete (CTTSEngine::SynthesizeOnWorker): the first
-	// sound waits for that piece and for nothing else, so it ends at the
-	// first place a sentence or a clause ends — a comma, a dash — once it
-	// has kFirstPieceMinChars to it and leaves kFirstPieceRestChars to
-	// follow. A clause with less to it is not worth a piece of its own.
-	// Phonon makes six words in 0.7 s where it makes fifteen in 2 s.
+	// The first piece of an utterance, for a voice that hands a piece over
+	// only once it has made it (CTTSEngine::SynthesizeOnWorker, and
+	// HandedInOneGo below): the first sound waits for that piece and for
+	// nothing else, so it ends at the first place a sentence or a clause
+	// ends — a comma, a dash — once it has kFirstPieceMinChars to it and
+	// leaves kFirstPieceRestChars to follow. A clause with less to it is
+	// not worth a piece of its own. Phonon makes six words in 0.7 s where
+	// it makes fifteen in 2 s.
 	constexpr size_t kFirstPieceMinChars = 20;
 	constexpr size_t kFirstPieceRestChars = 20;
 
@@ -219,6 +220,29 @@ namespace SynthesisPipeline
 			if (IsSentenceEnd(text, i) || IsClauseEnd(text, i))
 				return i;
 		return end;
+	}
+
+	// How long after the first chunk the last may come for a piece to count
+	// as handed over at once. An engine that makes a piece whole before it
+	// hands any of it over replays its chunks within a few milliseconds.
+	constexpr double kHandedInOneGoMs = 100.0;
+
+	// Whether a piece's audio was handed over at once — the voice made the
+	// piece before it handed any of it over — from the moments its first and
+	// its last chunk arrived and how much audio there was. The last chunk
+	// came within kHandedInOneGoMs of the first, or within a fifth of the
+	// time the first took: a run of chunks at the end of a long making is
+	// still a piece handed over once made, where a voice that hands audio
+	// over as it makes it starts early and finishes late. Nothing is to be
+	// told from a piece with less than a second of audio: any engine hands
+	// that over quickly. Such a voice's first sound waits for the whole of
+	// its first piece, which is cut short from then on (CTTSEngine).
+	inline bool HandedInOneGo(double firstAudioMs, double lastAudioMs, double bytes, double bytesPerSecond)
+	{
+		if (firstAudioMs <= 0.0 || lastAudioMs < firstAudioMs || bytesPerSecond <= 0.0 || bytes < bytesPerSecond)
+			return false;
+		const double spread = lastAudioMs - firstAudioMs;
+		return spread <= kHandedInOneGoMs || spread * 5.0 <= firstAudioMs;
 	}
 
 	// ------------------------------------------------------------------
