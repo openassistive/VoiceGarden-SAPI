@@ -2,10 +2,10 @@
 
 ## What's New in v0.9.2
 
-The speech runtime is 1.21.8. It puts right how soon a Phonon voice starts speaking, which v0.9.0 and v0.9.1 had wrong; five more offline voices are checked and install straight; and every voice in the quick start has a name. One thing is worse, for Vietnamese, and is said below. It contains everything in v0.9.1 as well.
+The speech runtime is 1.21.8. Five more offline voices are checked and install straight, and every voice has a name, in the quick start and in your speech app. One thing is worse, for Vietnamese, and is said below; and one thing is no better, for Phonon, and is said below too. It contains everything in v0.9.1 as well.
 
 ### Phonon's First Sound
-- **A Phonon voice starts speaking sooner again.** From the speech runtime's 1.21.5 to 1.21.7, which v0.9.0 and v0.9.1 carried, a Phonon voice made nothing heard until it had made the whole of what it was given: as soon as word events were asked for, and VoiceGarden asks for them, the runtime held a sentence's audio back whole. Its 1.21.8, carried here, streams again. Phonon is the quick start's recommended English voice, so this met every first-run English user. This is the runtime's account of it; it has not been timed here
+- **A Phonon voice still says nothing until it has made its sentence.** From the speech runtime's 1.21.5, a Phonon voice holds a sentence's audio back whole whenever word events are asked for, and VoiceGarden asks for them, so that an application which highlights each word as it is spoken gets its word events in step with the audio. Its 1.21.8, carried here, lets an application ask for the audio as it is made instead, with the word events after it ([AACTools/rust-tts-wrapper#213](https://github.com/AACTools/rust-tts-wrapper/issues/213)). VoiceGarden does not ask for that: to an application that highlights words it is what v0.8.0 had, word events that come at the end of the audio instead of in step with it, which is what [#198](https://github.com/AACTools/rust-tts-wrapper/issues/198) was about. So a Phonon voice's first sound is no sooner than in v0.9.1. A Piper voice is the quicker offline choice: it gives its audio as it is made and its word events in step with it
 
 ### Voices
 - **Five more offline voices are checked by the runtime, and install straight:** the Coqui voices for Bulgarian, Estonian, Irish, Lithuanian and Maltese. They need no pronunciation data, and the runtime had labelled them as though they did. The Bulgarian one is heard working here, with 1.6 s of speech from a nine-word sentence
