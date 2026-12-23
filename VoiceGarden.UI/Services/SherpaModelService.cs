@@ -21,6 +21,14 @@ public class SherpaModelService
         "VoiceGardenSAPIAdapter", "models");
 
     /// <summary>
+    /// Where the speech adapter reads a voice's name from: beside the
+    /// models' folder, in the folder it already looks in.
+    /// </summary>
+    private static readonly string NamesFilePath = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "VoiceGardenSAPIAdapter", "voice-names.json");
+
+    /// <summary>
     /// Serialises every archive download/extract/cleanup: the Voices tab can
     /// rescan (TryExtractArchives) while a download is writing the same
     /// archive, and two writers on one file throw sharing violations.
@@ -125,7 +133,12 @@ public class SherpaModelService
     public static Task<List<CatalogModel>> LoadCatalogAsync() => Task.Run(() =>
     {
         lock (CatalogLock)
-            return catalog ??= ReadRuntimeCatalog();
+        {
+            if (catalog != null) return catalog;
+            catalog = ReadRuntimeCatalog();
+            LeaveNamesForTheAdapter(catalog);
+            return catalog;
+        }
     });
 
     private static List<CatalogModel> ReadRuntimeCatalog()
@@ -520,18 +533,7 @@ public class SherpaModelService
         {
             var catalog = LoadCatalogAsync().GetAwaiter().GetResult()
                 .ToDictionary(c => c.Id, StringComparer.OrdinalIgnoreCase);
-
-            // The name is made from the whole catalogue: a voice is told from
-            // its siblings by the words that say how their files are made, and
-            // who its siblings are only the catalogue knows.
-            var names = catalog.Values
-                .Select(c => VoiceNames.Of(c.Id, c.Name, EnglishLanguageName(c), RegionName(c)))
-                .ToList();
-            var toldApartBy = VoiceNames.ToldApartBy(names);
-            var spoken = names.ToDictionary(
-                name => name.Id,
-                name => VoiceNames.Spoken(name, toldApartBy.GetValueOrDefault(name.Id)),
-                StringComparer.OrdinalIgnoreCase);
+            var spoken = SpokenNames(catalog.Values);
 
             foreach (var model in models)
             {
@@ -547,6 +549,54 @@ public class SherpaModelService
         catch
         {
             // Catalog unavailable — promote without gender/quality metadata.
+        }
+    }
+
+    /// <summary>
+    /// The name an application shows for each voice of the catalogue. The
+    /// names are made from the whole catalogue: a voice is told from its
+    /// siblings by the words that say how their files are made, and who its
+    /// siblings are only the catalogue knows — so a name depends on the
+    /// voice alone, not on what else is installed, nor in which order.
+    /// </summary>
+    private static Dictionary<string, string> SpokenNames(IEnumerable<CatalogModel> catalog)
+    {
+        var names = catalog
+            .Select(c => VoiceNames.Of(c.Id, c.Name, EnglishLanguageName(c), RegionName(c)))
+            .ToList();
+        var toldApartBy = VoiceNames.ToldApartBy(names);
+        return names.ToDictionary(
+            name => name.Id,
+            name => VoiceNames.Spoken(name, toldApartBy.GetValueOrDefault(name.Id)),
+            StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Leave the names of the catalogue's voices in <see cref="NamesFilePath"/>
+    /// for the speech adapter. It lists a voice that is downloaded and not
+    /// yet installed of its own accord, and has nothing to name it by but
+    /// its folder: it called one "Sherpa VITS En-US piper en US amy low".
+    /// From the file it shows the name the app gives the voice it installs,
+    /// and the name does not change at the moment of installing.
+    /// </summary>
+    /// <remarks>
+    /// The file is replaced whole, so a reader has the old names or the new,
+    /// never half of each. Where it cannot be written the adapter names
+    /// voices as it always did; nothing else depends on it.
+    /// </remarks>
+    private static void LeaveNamesForTheAdapter(List<CatalogModel> catalog)
+    {
+        try
+        {
+            var json = VoiceNames.AsNamesFile(SpokenNames(catalog));
+            if (File.Exists(NamesFilePath) && File.ReadAllText(NamesFilePath) == json) return;
+            var part = NamesFilePath + ".part";
+            File.WriteAllText(part, json);
+            File.Move(part, NamesFilePath, overwrite: true);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            System.Diagnostics.Debug.WriteLine($"Could not leave the voices' names for the adapter: {ex.Message}");
         }
     }
 

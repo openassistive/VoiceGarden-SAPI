@@ -1,3 +1,5 @@
+using System.Text.Encodings.Web;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 
 namespace VoiceGarden.UI.Services;
@@ -233,6 +235,31 @@ public static class VoiceNames
 
     private static string Join(string first, string second) =>
         string.Join(' ', new[] { first, second }.Where(part => part.Length > 0));
+
+    // A file a person may open: "Türkiye" is not written \u00fcrkiye, and the
+    // names are not HTML.
+    private static readonly JsonSerializerOptions NamesFileOptions = new()
+    {
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+    };
+
+    private sealed record NamesFile(int Version, SortedDictionary<string, string> Names);
+
+    /// <summary>
+    /// The names of voices by model id, as the file the speech adapter reads
+    /// them from: <c>{"version":1,"names":{"piper-en_US-amy-low":"Piper Amy
+    /// low (English)"}}</c>, by id in order. The adapter lists a voice that
+    /// is downloaded and not yet installed of its own accord, and has
+    /// nothing to name it by but its folder; from the file it shows the
+    /// name the app gives the voice it installs.
+    /// </summary>
+    public static string AsNamesFile(IEnumerable<KeyValuePair<string, string>> names)
+    {
+        var sorted = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        foreach (var (id, name) in names) sorted[id] = name;
+        return JsonSerializer.Serialize(new NamesFile(Version: 1, Names: sorted), NamesFileOptions);
+    }
 
     // "Malay (individual language)" is said "Malay, individual language", and
     // "Congo (DRC)" "Congo, DRC": the name already sits in brackets, and

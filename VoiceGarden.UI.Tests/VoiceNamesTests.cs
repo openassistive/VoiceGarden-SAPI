@@ -1,3 +1,4 @@
+using System.Text.Json;
 using VoiceGarden.UI.Services;
 using Xunit;
 
@@ -115,6 +116,30 @@ public class VoiceNamesTests
         Assert.Equal("Vctk (English)", SpokenOf("vctk-en-vctk", "vctk", "English"));
         Assert.Equal("Melo tts (English)", SpokenOf("melo-en-melo-tts", "melo-tts", "English"));
         Assert.Equal("Ljspeech (English)", SpokenOf("ljs-en-ljspeech", "ljspeech", "English"));
+    }
+
+    [Fact]
+    public void The_names_file_is_what_the_adapter_reads()
+    {
+        var json = VoiceNames.AsNamesFile(new Dictionary<string, string>
+        {
+            ["piper-tr_TR-foo-medium"] = "Piper Foo (Türkiye)",
+            ["piper-en_US-amy-low"] = "Piper Amy low (English)",
+            ["coqui-bg-cv"] = "Coqui Cv (Bulgarian)",
+        });
+
+        using var document = JsonDocument.Parse(json);
+        Assert.Equal(1, document.RootElement.GetProperty("version").GetInt32());
+        var names = document.RootElement.GetProperty("names");
+        Assert.Equal(JsonValueKind.Object, names.ValueKind);
+        Assert.Equal("Piper Amy low (English)", names.GetProperty("piper-en_US-amy-low").GetString());
+        Assert.Equal("Coqui Cv (Bulgarian)", names.GetProperty("coqui-bg-cv").GetString());
+        // A name is text, not an escape sequence.
+        Assert.Contains("Piper Foo (Türkiye)", json);
+        // By id in order, so the file is the same however the catalogue was read.
+        Assert.Equal(
+            new[] { "coqui-bg-cv", "piper-en_US-amy-low", "piper-tr_TR-foo-medium" },
+            names.EnumerateObject().Select(property => property.Name));
     }
 
     [Fact]

@@ -72,6 +72,11 @@ public:
     // Get default model directories to search
     static std::vector<std::wstring> GetDefaultModelPaths();
 
+    // The name the VoiceGarden app shows for a model, which it leaves in
+    // voice-names.json beside the models' folder; UTF-8. False where it left
+    // no such file, or none for this model.
+    static bool TryGetSpokenName(const std::string& modelName, std::string& name);
+
     // Load voice configuration from engines_config.json
     static std::vector<VoiceInfo> LoadFromConfigJson(
         const std::wstring& configPath);

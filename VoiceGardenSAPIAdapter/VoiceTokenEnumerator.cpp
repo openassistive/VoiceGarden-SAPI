@@ -350,26 +350,6 @@ static std::shared_ptr<DataKeyData> MakeAzureVoiceToken(
     });
 }
 
-// A language's name in English, as Windows knows it: "de-DE" is "German".
-// Only the language part is asked for: "de-DE,cen" and "de_DE" are German too.
-static std::wstring EnglishLanguageName(const std::wstring& locale)
-{
-    std::wstring name = locale;
-    const size_t delim = name.find_first_of(L",; ");
-    if (delim != std::wstring::npos)
-        name.resize(delim);
-    std::replace(name.begin(), name.end(), L'_', L'-');
-    if (name.empty())
-        return {};
-
-    wchar_t buffer[LOCALE_NAME_MAX_LENGTH] = {};
-    // The return value counts the terminating null.
-    const int written = GetLocaleInfoEx(name.c_str(), LOCALE_SENGLISHLANGUAGENAME, buffer, LOCALE_NAME_MAX_LENGTH);
-    if (written <= 1)
-        return {};
-    return std::wstring(buffer, static_cast<size_t>(written - 1));
-}
-
 // Create a SAPI voice token for a SherpaOnnx model
 static std::shared_ptr<DataKeyData> MakeSherpaVoiceToken(
     const SherpaOnnx::VoiceInfo& model)
@@ -425,14 +405,15 @@ static std::shared_ptr<DataKeyData> MakeSherpaVoiceToken(
             break;
     }
 
-    // The name an application shows for the voice, as the VoiceGarden app
-    // names the voices it installs: the family, the voice, and its language.
-    std::wstring friendlyName = typePrefix + displayName;
-    std::wstring languageName = EnglishLanguageName(language);
-    if (!languageName.empty())
-    {
-        friendlyName += L" (" + languageName + L")";
-    }
+    // What an application shows for the voice. The VoiceGarden app names the
+    // voices it installs from its catalogue — "Piper Amy low (English)" —
+    // and leaves every name beside the models, so a voice that is only
+    // downloaded goes by the same name here. A model the app has not
+    // catalogued is named from its folder, as it always was.
+    std::wstring friendlyName = L"Sherpa " + typePrefix + displayName;
+    std::string spoken;
+    if (SherpaOnnx::Models::TryGetSpokenName(model.name, spoken))
+        friendlyName = UTF8ToWString(spoken);
 
     // Create registry key name: Sherpa-model-name
     std::wstring regName = L"Sherpa-" + UTF8ToWString(model.name);
