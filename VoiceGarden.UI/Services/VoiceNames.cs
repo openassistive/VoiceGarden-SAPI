@@ -29,8 +29,10 @@ public sealed record ToldApart(string Words, bool ByRegion, string Id)
 /// <summary>
 /// The names a voice goes by. An offline voice is called "Piper Thorsten
 /// medium int8 (German)": the family it belongs to, its own name, and its
-/// language. The token's name, and the id an application selects a voice by,
-/// are not names in this sense and are never touched.
+/// language. It is its description, and — since System.Speech lists a
+/// voice by it and selects by it — its <c>Attributes\Name</c> too. The
+/// token's own name, "Sherpa-&lt;id&gt;", is not a name in this sense and
+/// is never touched.
 /// </summary>
 public static class VoiceNames
 {
@@ -232,6 +234,18 @@ public static class VoiceNames
         if (apart.Id.Length > 0) name.Append(" [").Append(apart.Id).Append(']');
         return name.ToString();
     }
+
+    /// <summary>
+    /// What goes in a voice's <c>Attributes\Name</c>: the field an
+    /// application lists a voice by and selects it by, as System.Speech —
+    /// Grid 3 among its users — does. It is the name the voice is shown by,
+    /// which is unique over the catalogue, as selecting needs; where the
+    /// catalogue could not name the voice, its id, as it always was.
+    /// </summary>
+    /// <param name="id">The model's id.</param>
+    /// <param name="spokenName">The name from <see cref="Spoken"/>; empty where there is none.</param>
+    public static string SelectedBy(string id, string spokenName) =>
+        spokenName.Length > 0 ? spokenName : id;
 
     private static string Join(string first, string second) =>
         string.Join(' ', new[] { first, second }.Where(part => part.Length > 0));

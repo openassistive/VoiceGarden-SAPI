@@ -629,11 +629,20 @@ public class SherpaModelService
     }
 
     /// <summary>
-    /// What an application shows for the voice: "Piper Thorsten (German)".
-    /// Where the catalogue could not name the model, its id, as before.
+    /// What an application shows for the voice: "Piper Thorsten medium int8
+    /// (German)". Where the catalogue could not name the model, its id, as before.
     /// </summary>
     private static string FriendlyName(InstalledModel model) =>
         model.SpokenName.Length > 0 ? model.SpokenName : $"Sherpa {model.Id}";
+
+    /// <summary>
+    /// What goes in the voice's <c>Attributes\Name</c>, the field an
+    /// application lists a voice by and selects it by. The name the voice
+    /// is shown by; an alias of the voice carries it too, as it carried the
+    /// id. Where the catalogue could not name the model, the id, as before.
+    /// </summary>
+    private static string SelectableName(InstalledModel model) =>
+        VoiceNames.SelectedBy(model.Id, model.SpokenName);
 
     /// <summary>
     /// Scan the local models directory for installed models.
@@ -1386,7 +1395,7 @@ public class SherpaModelService
 
         // Attributes subkey
         lines.Add($"[{tokenPath}\\Attributes]");
-        lines.Add($"\"Name\"=\"{model.Id}\"");
+        lines.Add($"\"Name\"=\"{SherpaTokenValues.RegString(SelectableName(model))}\"");
         lines.Add($"\"Gender\"=\"{model.Gender}\"");
         lines.Add("\"Age\"=\"Adult\"");
         lines.Add($"\"Language\"=\"{langId}\"");
@@ -1404,7 +1413,7 @@ public class SherpaModelService
         lines.Add($"[{oneCorePath}\\VoiceGardenConfig]");
         lines.AddRange(SherpaTokenValues.RegLines(TokenModel(model)));
         lines.Add($"[{oneCorePath}\\Attributes]");
-        lines.Add($"\"Name\"=\"{model.Id}\"");
+        lines.Add($"\"Name\"=\"{SherpaTokenValues.RegString(SelectableName(model))}\"");
         lines.Add($"\"Gender\"=\"{model.Gender}\"");
         lines.Add("\"Age\"=\"Adult\"");
         lines.Add($"\"Language\"=\"{langId}\"");
@@ -1516,7 +1525,7 @@ public class SherpaModelService
             config.DeleteValue(SherpaTokenValues.SampleRateName, throwOnMissingValue: false);
 
         using var attrs = key.CreateSubKey("Attributes", writable: true);
-        attrs.SetValue("Name", model.Id, Microsoft.Win32.RegistryValueKind.String);
+        attrs.SetValue("Name", SelectableName(model), Microsoft.Win32.RegistryValueKind.String);
         attrs.SetValue("Gender", model.Gender, Microsoft.Win32.RegistryValueKind.String);
         attrs.SetValue("Age", "Adult", Microsoft.Win32.RegistryValueKind.String);
         attrs.SetValue("Language", langId, Microsoft.Win32.RegistryValueKind.String);

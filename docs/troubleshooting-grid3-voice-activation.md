@@ -58,10 +58,11 @@ Registry-backed tokens (HKLM or HKCU) work correctly because System.Speech can r
 | | Sherpa voice installed by the app | Local or cloned voice |
 |---|---|---|
 | its *description* — the token's default value, what SAPI's `GetDescription` returns | `Piper Thorsten medium int8 (German)` | `Phonon 31m (English)` |
-| its `Attributes\Name` | the model's id: `piper-de_DE-thorsten-medium-int8` | `Phonon 31m (English)` |
+| its `Attributes\Name` | `Piper Thorsten medium int8 (German)` — the model's id before v0.9.2 | `Phonon 31m (English)` |
 
 - **`System.Speech` (Grid3)** lists a voice by, and selects it by, `Attributes\Name`: `VoiceInfo.Name`, the argument of `SelectVoice`.
 - An application that asks SAPI for a token's **description** shows the first.
+- Since v0.9.2 both are the voice's name, as they always were for a local or cloned voice. An application that had chosen a Sherpa voice by its model id does not find it under that name once the voice is installed again, and needs it chosen again. A voice not installed again keeps the name it had.
 
 The description is made by `VoiceGarden.UI/Services/VoiceNames.cs` from the catalogue as a whole, so that no two voices share a name. The app also leaves every catalogue name in `%LOCALAPPDATA%\VoiceGardenSAPIAdapter\voice-names.json`. The C++ VoiceTokenEnumerator reads a voice's name from that file — again when the file has been written since — so a voice that is only downloaded, and listed by the enumerator, goes by the same name as the same voice installed. A model the file does not have is named from its folder, as before: `Sherpa VITS En-US coqui bg cv`.
 

@@ -119,6 +119,32 @@ public class VoiceNamesTests
     }
 
     [Fact]
+    public void What_an_application_selects_a_voice_by_is_its_name_where_it_has_one()
+    {
+        // Attributes\Name, which System.Speech lists a voice by and selects by.
+        Assert.Equal("Piper Amy low (English)", VoiceNames.SelectedBy("piper-en_US-amy-low", "Piper Amy low (English)"));
+        // Where the catalogue could not name the model: its id, as it always was — not "Sherpa <id>".
+        Assert.Equal("some-uncatalogued-model", VoiceNames.SelectedBy("some-uncatalogued-model", ""));
+    }
+
+    [Fact]
+    public void Two_voices_are_never_selected_by_one_name()
+    {
+        var voices = new[]
+        {
+            VoiceNames.Of("piper-en_GB-miro-high", "Miro", "English", "United Kingdom"),
+            VoiceNames.Of("piper-en_US-miro-high", "Miro", "English", "United States"),
+            VoiceNames.Of("piper-en_US-miro-high-int8", "Miro", "English", "United States"),
+            VoiceNames.Of("coqui-bg-cv", "", "Bulgarian"),
+        };
+        var told = VoiceNames.ToldApartBy(voices);
+
+        var selectable = voices.Select(voice => VoiceNames.SelectedBy(voice.Id, VoiceNames.Spoken(voice, told[voice.Id]))).ToList();
+
+        Assert.Equal(voices.Length, selectable.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+    }
+
+    [Fact]
     public void The_names_file_is_what_the_adapter_reads()
     {
         var json = VoiceNames.AsNamesFile(new Dictionary<string, string>
