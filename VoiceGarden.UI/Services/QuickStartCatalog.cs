@@ -145,6 +145,29 @@ public static class QuickStartCatalog
             : called;
     }
 
+    // Words at the end of an id that only say how a file is made: its
+    // precision, or its quality tier.
+    private static readonly HashSet<string> FileWords = new(StringComparer.OrdinalIgnoreCase)
+        { "int8", "fp16", "f32", "low", "medium", "high" };
+
+    /// <summary>
+    /// A name for a voice the catalogue leaves unnamed, as it does those it
+    /// once named for the data they were trained on, leaving the id to tell
+    /// them apart. What is left of the id, without its family, its language
+    /// and the words that only say how a file is made, is a name of sorts:
+    /// "coqui-de-css10" is "css10", "coqui-en-ljspeech-neon" is
+    /// "ljspeech neon", "mimic3-af_ZA-google-low" is "google". That can
+    /// still be a service's name; <see cref="VoiceTitle"/> has that.
+    /// </summary>
+    public static string NameFromId(string id)
+    {
+        var match = System.Text.RegularExpressions.Regex.Match(id, @"^[a-z0-9]+-[a-z]{2,3}(?:_[A-Za-z]{2,4})?-(?<rest>.+)$");
+        if (!match.Success) return id;
+        var words = match.Groups["rest"].Value.Split('-', '_').ToList();
+        while (words.Count > 1 && FileWords.Contains(words[^1])) words.RemoveAt(words.Count - 1);
+        return string.Join(' ', words);
+    }
+
     /// <summary>
     /// Every language that has a voice the quick start can install, and every
     /// language a cloud service that needs a key is known to list — those are

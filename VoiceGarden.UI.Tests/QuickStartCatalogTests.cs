@@ -538,6 +538,22 @@ public class QuickStartCatalogTests
     }
 
     [Fact]
+    public void A_voice_the_catalogue_leaves_unnamed_is_called_by_what_is_left_of_its_id()
+    {
+        Assert.Equal("css10", QuickStartCatalog.NameFromId("coqui-de-css10"));
+        Assert.Equal("ljspeech neon", QuickStartCatalog.NameFromId("coqui-en-ljspeech-neon"));
+        Assert.Equal("custom female", QuickStartCatalog.NameFromId("coqui-bn-custom_female"));
+        // A language written with its script, "zh_en", is still the language part of the id.
+        Assert.Equal("multi lang", QuickStartCatalog.NameFromId("kokoro-zh_en-multi-lang"));
+        // The words that only say how a file is made go: the same speaker in two files is one voice.
+        Assert.Equal("google", QuickStartCatalog.NameFromId("mimic3-af_ZA-google-low"));
+        Assert.Equal("google", QuickStartCatalog.NameFromId("piper-ne_NP-google-medium-int8"));
+        // But something is always left, and an id of another shape is its own name.
+        Assert.Equal("low", QuickStartCatalog.NameFromId("coqui-zz-low"));
+        Assert.Equal("coqui", QuickStartCatalog.NameFromId("coqui"));
+    }
+
+    [Fact]
     public void Spelling_the_language_another_way_still_finds_its_voices()
     {
         var offline = new[] { Piper("piper-de_DE-thorsten-medium-int8", "de", "Male") };
