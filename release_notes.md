@@ -1,5 +1,17 @@
 # Release Notes
 
+## What's New in v0.9.2
+
+The speech runtime is 1.21.8. It puts right how soon a Phonon voice starts speaking, which v0.9.0 and v0.9.1 had wrong; five more offline voices are checked and install straight; and every voice in the quick start has a name. One thing is worse, for Vietnamese, and is said below. It contains everything in v0.9.1 as well.
+
+### Phonon's First Sound
+- **A Phonon voice starts speaking sooner again.** From the speech runtime's 1.21.5 to 1.21.7, which v0.9.0 and v0.9.1 carried, a Phonon voice made nothing heard until it had made the whole of what it was given: as soon as word events were asked for, and VoiceGarden asks for them, the runtime held a sentence's audio back whole. Its 1.21.8, carried here, streams again. Phonon is the quick start's recommended English voice, so this met every first-run English user. This is the runtime's account of it; it has not been timed here
+
+### Voices
+- **Five more offline voices are checked by the runtime, and install straight:** the Coqui voices for Bulgarian, Estonian, Irish, Lithuanian and Maltese. They need no pronunciation data, and the runtime had labelled them as though they did. The Bulgarian one is heard working here, with 1.6 s of speech from a nine-word sentence
+- **Every voice has a name.** The runtime's catalogue had named 45 voices for the data they were trained on, eight of them "google". It now leaves those unnamed, and expects the name to be found elsewhere. A voice with no name is called by what is left of its id: "Css10", "Ljspeech neon", and, as in v0.9.1, "Mimic3 (Google)". Nineteen other names were mended where they come from
+- **Vietnamese offline voices do not install in this release.** The runtime now labels ten Vietnamese voices as having pronunciation data published, so the quick start offers three of them as unverified. It has no data to give any of them, and each download ends with "The speech runtime could not provide the pronunciation data this voice needs". In v0.9.1 they were not offered. Microsoft's Edge voices for Vietnamese work. It is with the runtime's authors ([AACTools/rust-tts-wrapper#215](https://github.com/AACTools/rust-tts-wrapper/issues/215))
+
 ## What's New in v0.9.1
 
 Kurdish and Tswana voices can be installed, each said to be unverified; every MMS voice says how large a download it is; and the speech runtime is 1.21.7. It contains everything in v0.9.0 and v0.8.0 as well.
