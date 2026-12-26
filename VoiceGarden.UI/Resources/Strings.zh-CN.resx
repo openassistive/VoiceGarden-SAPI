@@ -57,7 +57,7 @@
     <value>适配器安装</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>先进的</value>
+    <value>高级</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>全部</value>
@@ -958,7 +958,7 @@
     <value>此计算机上未安装 VoiceGarden 适配器，因此无法使用语音。运行 setup.exe 进行安装，然后返回此处。</value>
   </data>
   <data name="QuickStartAdapterFailed" xml:space="preserve">
-    <value>VoiceGarden 无法在 Windows 中注册。打开“先进的”选项卡以在那里注册。</value>
+    <value>VoiceGarden 无法在 Windows 中注册。打开“高级”选项卡以在那里注册。</value>
   </data>
   <data name="QuickStartVoiceGone" xml:space="preserve">
     <value>不再提供那个声音。</value>

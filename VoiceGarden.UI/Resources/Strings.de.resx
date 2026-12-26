@@ -57,7 +57,7 @@
     <value>Adapterinstallation</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>Fortschrittlich</value>
+    <value>Erweitert</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Alle</value>
@@ -958,7 +958,7 @@
     <value>Der VoiceGarden-Adapter ist auf diesem Computer nicht installiert, daher konnte keine Stimme verwendet werden. Führen Sie setup.exe aus, um es zu installieren, und kehren Sie dann hierher zurück.</value>
   </data>
   <data name="QuickStartAdapterFailed" xml:space="preserve">
-    <value>VoiceGarden konnte nicht bei Windows registriert werden. Öffnen Sie die Registerkarte „Fortschrittlich“, um es dort zu registrieren.</value>
+    <value>VoiceGarden konnte nicht bei Windows registriert werden. Öffnen Sie die Registerkarte „Erweitert“, um es dort zu registrieren.</value>
   </data>
   <data name="QuickStartVoiceGone" xml:space="preserve">
     <value>Diese Stimme wird nicht mehr angeboten.</value>

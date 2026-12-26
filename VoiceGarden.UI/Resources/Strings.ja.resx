@@ -57,7 +57,7 @@
     <value>アダプターの取り付け</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>高度な</value>
+    <value>詳細設定</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>全て</value>
@@ -958,7 +958,7 @@
     <value>このコンピューターに VoiceGarden アダプターがインストールされていないため、音声を使用できませんでした。setup.exe を実行してインストールしてから、ここに戻ってください。</value>
   </data>
   <data name="QuickStartAdapterFailed" xml:space="preserve">
-    <value>VoiceGarden を Windows に登録できませんでした。 [高度な] タブを開いて、そこに登録します。</value>
+    <value>VoiceGarden を Windows に登録できませんでした。 [詳細設定] タブを開いて、そこに登録します。</value>
   </data>
   <data name="QuickStartVoiceGone" xml:space="preserve">
     <value>その声はもう提供されません。</value>

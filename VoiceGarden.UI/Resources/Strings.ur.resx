@@ -57,7 +57,7 @@
     <value>اڈاپٹر کی تنصیب</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>اعلی درجے کی</value>
+    <value>ایڈوانسڈ</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>تمام</value>
@@ -219,7 +219,7 @@
     <value>پیش نظارہ آواز</value>
   </data>
   <data name="PrivacyChangeAnytime" xml:space="preserve">
-    <value>آپ اسے کسی بھی وقت سیٹنگز → ایڈوانس میں تبدیل کر سکتے ہیں۔</value>
+    <value>آپ اسے کسی بھی وقت سیٹنگز → ایڈوانسڈ میں تبدیل کر سکتے ہیں۔</value>
   </data>
   <data name="PrivacyIntro" xml:space="preserve">
     <value>وائس گارڈن رضاکاروں کے ذریعہ بنایا گیا ایک مفت، اوپن سورس پروجیکٹ ہے۔ یہ سمجھنے میں ہماری مدد کرنے کے لیے کہ کون سے TTS انجن سب سے زیادہ استعمال ہوتے ہیں، کیڑے کی نشاندہی کریں، اور ترقی کو ترجیح دیں، ہم گمنام استعمال کے تجزیات جمع کرنا چاہیں گے۔</value>
@@ -958,7 +958,7 @@ API کیز یا اسناد
     <value>VoiceGarden اڈاپٹر اس کمپیوٹر پر انسٹال نہیں ہے، اس لیے آواز استعمال نہیں کی جا سکتی۔ اسے انسٹال کرنے کے لیے setup.exe چلائیں، پھر یہاں واپس آئیں۔</value>
   </data>
   <data name="QuickStartAdapterFailed" xml:space="preserve">
-    <value>VoiceGarden کو ونڈوز کے ساتھ رجسٹر نہیں کیا جا سکا۔ اسے وہاں رجسٹر کرنے کے لیے اعلی درجے کے ٹیب کو کھولیں۔</value>
+    <value>VoiceGarden کو ونڈوز کے ساتھ رجسٹر نہیں کیا جا سکا۔ اسے وہاں رجسٹر کرنے کے لیے ایڈوانسڈ ٹیب کھولیں۔</value>
   </data>
   <data name="QuickStartVoiceGone" xml:space="preserve">
     <value>وہ آواز اب پیش نہیں کی جاتی ہے۔</value>

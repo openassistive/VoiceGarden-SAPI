@@ -57,7 +57,7 @@
     <value>Установка адаптера</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>Передовой</value>
+    <value>Дополнительно</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Все</value>
@@ -958,7 +958,7 @@
     <value>Адаптер VoiceGarden не установлен на этом компьютере, поэтому использовать голос невозможно. Запустите setup.exe, чтобы установить его, а затем вернитесь сюда.</value>
   </data>
   <data name="QuickStartAdapterFailed" xml:space="preserve">
-    <value>VoiceGarden не удалось зарегистрировать в Windows. Откройте вкладку «Передовой», чтобы зарегистрировать его там.</value>
+    <value>VoiceGarden не удалось зарегистрировать в Windows. Откройте вкладку «Дополнительно», чтобы зарегистрировать его там.</value>
   </data>
   <data name="QuickStartVoiceGone" xml:space="preserve">
     <value>Этот голос больше не предлагается.</value>

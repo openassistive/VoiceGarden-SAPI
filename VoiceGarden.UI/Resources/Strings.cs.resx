@@ -57,7 +57,7 @@
     <value>Instalace adaptéru</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>Moderní</value>
+    <value>Upřesnit</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Vše</value>
@@ -958,7 +958,7 @@
     <value>Adaptér VoiceGarden není na tomto počítači nainstalován, takže hlas nelze použít. Spusťte setup.exe a nainstalujte jej a poté se vraťte sem.</value>
   </data>
   <data name="QuickStartAdapterFailed" xml:space="preserve">
-    <value>VoiceGarden se nepodařilo zaregistrovat ve Windows. Otevřete kartu Moderní a zaregistrujte jej tam.</value>
+    <value>VoiceGarden se nepodařilo zaregistrovat ve Windows. Otevřete kartu Upřesnit a zaregistrujte jej tam.</value>
   </data>
   <data name="QuickStartVoiceGone" xml:space="preserve">
     <value>Ten hlas se již nenabízí.</value>

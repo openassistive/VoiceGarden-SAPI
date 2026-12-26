@@ -57,7 +57,7 @@
     <value>Installation af adapter</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>Fremskreden</value>
+    <value>Avanceret</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Alle</value>
@@ -958,7 +958,7 @@
     <value>VoiceGarden-adapteren er ikke installeret på denne computer, så en stemme kunne ikke bruges. Kør setup.exe for at installere det, og kom derefter tilbage hertil.</value>
   </data>
   <data name="QuickStartAdapterFailed" xml:space="preserve">
-    <value>VoiceGarden kunne ikke registreres med Windows. Åbn fanen Fremskreden for at registrere den der.</value>
+    <value>VoiceGarden kunne ikke registreres med Windows. Åbn fanen Avanceret for at registrere den der.</value>
   </data>
   <data name="QuickStartVoiceGone" xml:space="preserve">
     <value>Den stemme tilbydes ikke længere.</value>

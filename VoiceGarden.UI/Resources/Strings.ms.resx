@@ -57,7 +57,7 @@
     <value>Pemasangan Penyesuai</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>Maju</value>
+    <value>Lanjutan</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Semua</value>
@@ -958,7 +958,7 @@
     <value>Penyesuai VoiceGarden tidak dipasang pada komputer ini, jadi suara tidak boleh digunakan. Jalankan setup.exe untuk memasangnya, kemudian kembali ke sini.</value>
   </data>
   <data name="QuickStartAdapterFailed" xml:space="preserve">
-    <value>VoiceGarden tidak dapat didaftarkan dengan Windows. Buka tab Maju untuk mendaftarkannya di sana.</value>
+    <value>VoiceGarden tidak dapat didaftarkan dengan Windows. Buka tab Lanjutan untuk mendaftarkannya di sana.</value>
   </data>
   <data name="QuickStartVoiceGone" xml:space="preserve">
     <value>Suara itu tidak ditawarkan lagi.</value>

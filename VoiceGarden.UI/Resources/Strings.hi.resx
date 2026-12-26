@@ -57,7 +57,7 @@
     <value>एडाप्टर स्थापना</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>विकसित</value>
+    <value>उन्नत</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>सभी</value>
@@ -219,7 +219,7 @@
     <value>आवाज का पूर्वावलोकन करें</value>
   </data>
   <data name="PrivacyChangeAnytime" xml:space="preserve">
-    <value>आप इसे सेटिंग्स → एडवांस्ड में कभी भी बदल सकते हैं।</value>
+    <value>आप इसे सेटिंग्स → उन्नत में कभी भी बदल सकते हैं।</value>
   </data>
   <data name="PrivacyIntro" xml:space="preserve">
     <value>वॉयसगार्डन स्वयंसेवकों द्वारा निर्मित एक निःशुल्क, ओपन-सोर्स प्रोजेक्ट है। हमें यह समझने में मदद करने के लिए कि कौन से टीटीएस इंजन सबसे अधिक उपयोग किए जाते हैं, बग की पहचान करें और विकास को प्राथमिकता दें, हम अनाम उपयोग विश्लेषण एकत्र करना चाहेंगे।</value>
@@ -958,7 +958,7 @@
     <value>इस कंप्यूटर पर VoiceGarden एडाप्टर स्थापित नहीं है, इसलिए आवाज का उपयोग नहीं किया जा सका। इसे स्थापित करने के लिए setup.exe चलाएँ, फिर यहाँ वापस आएँ।</value>
   </data>
   <data name="QuickStartAdapterFailed" xml:space="preserve">
-    <value>VoiceGarden को विंडोज़ के साथ पंजीकृत नहीं किया जा सका। इसे वहां पंजीकृत करने के लिए विकसित टैब खोलें।</value>
+    <value>VoiceGarden को विंडोज़ के साथ पंजीकृत नहीं किया जा सका। इसे वहां पंजीकृत करने के लिए उन्नत टैब खोलें।</value>
   </data>
   <data name="QuickStartVoiceGone" xml:space="preserve">
     <value>वह आवाज़ अब पेश नहीं की जाती.</value>

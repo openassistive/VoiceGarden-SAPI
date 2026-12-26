@@ -57,7 +57,7 @@
     <value>Instalasi Adaptor</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>Canggih</value>
+    <value>Lanjutan</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Semua</value>
@@ -958,7 +958,7 @@
     <value>Adaptor VoiceGarden tidak terpasang di komputer ini, sehingga suara tidak dapat digunakan. Jalankan setup.exe untuk menginstalnya, lalu kembali ke sini.</value>
   </data>
   <data name="QuickStartAdapterFailed" xml:space="preserve">
-    <value>VoiceGarden tidak dapat didaftarkan pada Windows. Buka tab Canggih untuk mendaftarkannya di sana.</value>
+    <value>VoiceGarden tidak dapat didaftarkan pada Windows. Buka tab Lanjutan untuk mendaftarkannya di sana.</value>
   </data>
   <data name="QuickStartVoiceGone" xml:space="preserve">
     <value>Suara itu tidak lagi ditawarkan.</value>

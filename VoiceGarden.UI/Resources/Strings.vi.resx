@@ -57,7 +57,7 @@
     <value>Cài đặt bộ chuyển đổi</value>
   </data>
   <data name="Advanced" xml:space="preserve">
-    <value>Trình độ cao</value>
+    <value>Nâng cao</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Tất cả</value>
@@ -958,7 +958,7 @@
     <value>Bộ điều hợp VoiceGarden chưa được cài đặt trên máy tính này nên không thể sử dụng giọng nói. Chạy setup.exe để cài đặt rồi quay lại đây.</value>
   </data>
   <data name="QuickStartAdapterFailed" xml:space="preserve">
-    <value>Không thể đăng ký VoiceGarden với Windows. Mở tab Trình độ cao để đăng ký ở đó.</value>
+    <value>Không thể đăng ký VoiceGarden với Windows. Mở tab Nâng cao để đăng ký ở đó.</value>
   </data>
   <data name="QuickStartVoiceGone" xml:space="preserve">
     <value>Giọng nói đó không còn được cung cấp nữa.</value>
