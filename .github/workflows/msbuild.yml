@@ -56,6 +56,10 @@ jobs:
     - name: Test (VoiceGarden.UI.Tests)
       run: dotnet test VoiceGarden.UI.Tests\VoiceGarden.UI.Tests.csproj -c Release --nologo
 
+    # The views, built headless: what the keyboard does to them, and whether they build at all (issue #8).
+    - name: Test (VoiceGarden.UI.UITests)
+      run: dotnet test VoiceGarden.UI.UITests\VoiceGarden.UI.UITests.csproj -c Release --nologo
+
     - name: Publish VoiceGarden.UI (self-contained, x64)
       run: |
         dotnet publish VoiceGarden.UI\VoiceGarden.UI.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:PublishReadyToRun=false -o ${{github.workspace}}\ui-publish

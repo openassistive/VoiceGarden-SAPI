@@ -148,7 +148,8 @@ The transcript can be filled in automatically (Windows speech recognition) and e
 | `VoiceGarden.UI/ViewModels/QuickStartViewModel.cs`, `VoiceGarden.UI/QuickStartWindow.axaml` | The quick start itself: choose a language, choose a voice, have it installed. The work behind it is in `Services/QuickStartActions.cs` |
 | `VoiceGarden.UI/Services/VoiceNames.cs` | The name a speech application shows for an offline voice, and the one it selects the voice by — "Piper Thorsten medium int8 (German)": the family, the voice's own name and its language, told apart among all the catalogue's voices so that no two share a name. The app leaves every name in `voice-names.json` beside the models, where the speech adapter reads it, so a voice goes by the same name downloaded and installed |
 | `VoiceGarden.UI/Services/VoiceCloneService.cs` | Voice cloning: clone store, reference normalisation (24 kHz mono), `Clone-<name>` SAPI token mapping |
-| `VoiceGarden.UI.Tests/` | xunit tests: sidecar generator, local engines, voice cloning, the quick start's rules and flow |
+| `VoiceGarden.UI.Tests/` | xunit tests: sidecar generator, local engines, voice cloning, the quick start's rules and flow; and `AccessibilityMarkupTests.cs`, which reads every view's markup for what each control tells a screen reader |
+| `VoiceGarden.UI.UITests/` | xunit v3 tests on Avalonia's headless platform: the app's real views, built, and what the keyboard does to them |
 | `assets/` + `scripts/generate-icons.py` | Brand icon source (shared with VoiceGarden-AVSynth) and the script that derives app.ico, logos and the installer icon |
 | `SherpaOnnx/` | Model discovery (voice enumerator scans for installed models), and each model's name from `voice-names.json` |
 | `Setup/` + `SetupLauncher/` | WiX MSI package + setup.exe bootstrapper |
@@ -205,7 +206,8 @@ Each cloud engine needs its API key set in the Engine Config tab. Search voices 
 
 ### Unit + integration (.NET)
 ```powershell
-dotnet test VoiceGarden.UI.Tests\VoiceGarden.UI.Tests.csproj   # sidecar generator units
+dotnet test VoiceGarden.UI.Tests\VoiceGarden.UI.Tests.csproj   # sidecar generator units, and what the markup tells a screen reader
+dotnet test VoiceGarden.UI.UITests\VoiceGarden.UI.UITests.csproj # the views, built headless: the keyboard, and the names a screen reader gets
 .\scripts\test-rust-dll-pin.ps1                                 # CI ships the csproj-pinned rust DLL
 .\scripts\test-rust-abi.ps1                                     # export/ABI canary check incl. negative control
 ```
