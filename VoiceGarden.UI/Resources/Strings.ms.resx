@@ -520,7 +520,7 @@
     <value>tidak diperlukan</value>
   </data>
   <data name="TabCredentialsTitle" xml:space="preserve">
-    <value>Kelayakan</value>
+    <value>Bukti kelayakan</value>
   </data>
   <data name="TabEngines" xml:space="preserve">
     <value>Enjin Suara</value>
@@ -596,5 +596,473 @@
   </data>
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>Tunjukkan hanya suara yang dipasang</value>
+  </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>Pengalihan keluar dibatalkan (kebenaran pentadbir ditolak) - suara masih dipasang</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>Sahkan {0} kelayakan</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>Sahkan token Hugging Face untuk {0}</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>Tiada enjin terpilih memerlukan kunci. Token di bawah adalah pilihan: ia membuka lebih banyak suara enjinnya. Nilai disimpan pada komputer ini sahaja.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>Kelajuan tidak boleh diubah</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>Pitch tidak boleh diubah</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>Masa jalan pertuturan tidak dapat menyatakan enjin yang berfungsi tanpa Internet, jadi enjin luar taliannya tidak disenaraikan - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>Senarai enjin masa jalan pertuturan tidak dapat dibaca, jadi enjin luar taliannya tidak disenaraikan dan enjin awannya datang daripada senarai terbina dalam - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>Pertuturan berasaskan LLM luar talian (10 bahasa ditambah tangkapan sifar daripada sebarang rakaman rujukan). Model GGUF (~1.6 GB) dimuat turun apabila anda memasang suara.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>Ucapan luar talian dalam 600+ bahasa dengan pengklonan suara daripada klip rujukan. Model GGUF (~1.3 GB) dimuat turun apabila anda memasang suara.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>Pertuturan luar talian yang dijalankan pada peranti ini. Model dimuat turun dan diurus oleh enjin pertuturan apabila anda memasang suara.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>Pertuturan luar talian yang dijalankan pada peranti ini. Model dimuat turun dan diurus oleh enjin pertuturan apabila anda memasang suara; sesetengah suaranya memerlukan token Hugging Face (tab Bukti kelayakan).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Token Hugging Face</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>Pilihan</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>Pilihan: ia membuka kunci {1} lagi suara {0}. Model mereka berpagar pada Hugging Face: terima syarat setiap model pada halamannya di sana, kemudian masukkan token.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>Lesen suara tersebut: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (bukan untuk kegunaan komersial)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Masukkan token Hugging Face</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Pengguna Hugging Face {0}. Akses setiap model disemak apabila ia dimuat turun.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face tidak menerima token ini</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face tidak menjawab</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>Pilihan</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} lagi suara {0} memerlukan token Hugging Face (tab Bukti kelayakan).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>Bukan komersial</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>Lesen {0}: bukan untuk kegunaan komersial</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>Lesen: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: suaranya tidak dapat dibaca daripada masa jalan pertuturan - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: masa jalan pertuturan tidak menyenaraikan model yang boleh dimuat turun untuknya</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>{0} suara yang dipasang dikemas kini kepada format audio model mereka, supaya mereka bermain pada kelajuan yang betul</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>Tunjukkan enjin percubaan</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>Pilih enjin standard yang boleh dilihat. Dayakan enjin percubaan secara individu.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>Eksperimen</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>Menyediakan data sebutan…</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>Tidak dapat menyediakan data sebutan. Semak sambungan anda dan cuba lagi.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>Buat atau urus klon</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>Klonkan suara</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>Buat suara baharu daripada rakaman pendek. Semuanya kekal pada komputer ini.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>Suara klon baharu</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>Pengklonan suara memerlukan model suara berkeupayaan pengklonan. Muat turun Qwen3-TTS local, PocketTTS atau ZipVoice daripada tab Suara dahulu.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>Nama suara</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>Model suara</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - aksen dan prosodi diklon</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>Seberapa pantas suara klon bercakap bergantung pada modelnya dan pada komputer anda. PocketTTS adalah pantas; model ZipVoice, Qwen3 dan OmniVoice boleh menjadi lebih perlahan.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>Rakaman rujukan</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>Pilih rakaman .wav</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>Semak imbas…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>10 hingga 30 saat pertuturan yang jelas daripada seorang, tanpa muzik atau bunyi latar belakang.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>Transkrip (perkataan tepat dalam rakaman)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>Pilihan untuk model ini</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>Transkripsi secara automatik</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>Mentranskripsi…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>Ditranskripsikan. Semak transkrip terhadap rakaman.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>Tidak dapat menyalin secara automatik. Taip perkataan yang anda dengar.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>Jimat</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>Simpan dan pasang ke SAPI</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>Disimpan {0}.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>klon saya</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>Tiada suara klon lagi.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>Alih keluar</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>Dialih keluar {0}.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>Pratonton…</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>Hello. Ini suara klon saya.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>Model suara atau rakaman untuk klon ini tiada.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>Tiada model suara berkemampuan pengklonan dipasang.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>Tidak dapat menyenaraikan model berkeupayaan pengklonan.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>Rakaman tidak dapat dibaca.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Bekerja…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>Suara klon tidak dapat disimpan.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>Muat turun diperlukan ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>Muat turun dan gunakan</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>Diklon · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>sedia</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>Pengklonan dengan enjin ini tidak tersedia dalam binaan Windows ini.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>Memerlukan binaan enjin tempatan percubaan.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>Pilih rakaman WAV sebelum menyalin.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>Padamkan klon ini dan rakamannya yang disimpan? Ini juga menyahpasang suara daripada Windows.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>Padamkan klon dan rakaman</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>Sediakan suara</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>bahasa mana?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>Pilih suara</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>Memasang</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>Suara anda sudah sedia</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>Langkah {0} daripada 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>Bahasa manakah yang anda mahu apl pertuturan anda bercakap?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>Taip untuk mencari bahasa</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>Hanya bahasa dengan suara yang berfungsi di luar talian</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>Mencari suara…</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} di luar talian</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>Luar talian</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>Percuma dalam talian</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>Juga {0}, dengan kunci</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>Suara yang memerlukan kunci (Azure, OpenAI, Google…) disediakan dalam apl utama, di bawah Bukti kelayakan.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>Suara dalam talian tidak dapat disenaraikan sebentar tadi, jadi hanya suara luar talian ditawarkan. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>Suara untuk {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>Tiada suara untuk ditawarkan untuk {0} lagi. Benarkan suara dalam talian, atau lihat dalam apl utama.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>Lebih banyak suara untuk bahasa ini, dan perkhidmatan yang memerlukan kunci, terdapat dalam apl utama.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>Dalam talian · percuma · tiada kunci</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>Berfungsi di luar talian · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>Berfungsi di luar talian</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>Luar talian</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>dalam talian</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>Dipasang</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>Disyorkan</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>Kualiti yang lebih tinggi, lebih besar dan lebih perlahan</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>Kecil dan cepat</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>perempuan</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>lelaki</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>Pasang suara ini</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>Sudah dipasang</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>Bersiap sedia…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>Mendaftarkan VoiceGarden dengan Windows…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>Memasang</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>Penyesuai VoiceGarden tidak dipasang pada komputer ini, jadi suara tidak boleh digunakan. Jalankan setup.exe untuk memasangnya, kemudian kembali ke sini.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden tidak dapat didaftarkan dengan Windows. Buka tab Maju untuk mendaftarkannya di sana.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>Suara itu tidak ditawarkan lagi.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>suara itu</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} sudah sedia</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>Suara anda sudah sedia</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>Dalam apl pertuturan anda, pilih suara "{0}". Jika apl itu sudah dibuka, tutup dan buka semula supaya ia melihat suara baharu.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>Dengarlah</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>Suara yang berfungsi di luar talian boleh didengari sebaik sahaja modelnya berada pada komputer ini: selepas ia dipasang, atau jika anda telah memilihnya sebelum ini.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>Pilih suara lain</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>Langkau buat masa ini</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>Apa yang dikongsikan ini</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>Suara tidak dapat disenaraikan: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>Sediakan suara</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>Pilih bahasa dan suara, dan VoiceGarden memasangnya untuk anda. Ia adalah persediaan yang dijalankan buat kali pertama; ia boleh dijalankan semula pada bila-bila masa.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>Sediakan suara</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} di luar talian, tidak disahkan</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 di luar talian, tidak disahkan</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>Tidak disahkan: cuba dan lihat</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>Taip sesuatu dalam {0} untuk mendengar suara ini</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>Masa jalan pertuturan belum menyemak suara ini dan ia hanya membaca skrip bahasanya sendiri. Dengarkannya dengan beberapa perkataan anda sebelum anda memasangnya.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>Tidak disahkan</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>Masa jalan pertuturan belum menyemak model ini. Ia mungkin tidak betul: cuba dan lihat.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>Tiada baris contoh dalam bahasa ini untuk dimainkan. Dengar suara dalam apl pertuturan anda.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>Juga {0} dan {1} lagi, dengan kunci</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>Memainkan sampel pendek suara ini daripada TTS Voice Catalog. Untuk mendengarnya membaca perkataan anda sendiri, pasangkannya dahulu.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>Untuk mendengar suara ini, modelnya dimuat turun dahulu: muat turun yang sama yang dibuat oleh pemasangannya.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>Mendapatkan suara supaya dapat didengari</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>Tunjukkan lagi</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>Tunjukkan yang dicadangkan sahaja</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{0} daripada {1} suara luar talian untuk {2} disenaraikan di sini, yang terbaik dahulu; selebihnya berada dalam apl utama, di bawah Suara.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{0} daripada {1} suara luar talian untuk {2} disenaraikan di sini. Yang lain ialah model dengan beberapa suara di dalamnya, yang dipilih dalam apl utama, di bawah Suara.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>Semua {0} suara luar talian untuk {1}, yang dicadangkan dahulu.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>{0} suara luar talian untuk {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>Satu suara luar talian untuk {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>Masa jalan pertuturan tidak dapat menyediakan data sebutan yang diperlukan oleh suara ini, jadi ia tidak boleh dipasang dari sini lagi.</value>
   </data>
 </root>

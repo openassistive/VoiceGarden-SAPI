@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>Показывать только установленные голоса</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>Удаление отменено (отказано в разрешении администратора) – голос все еще установлен</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>Подтвердите учетные данные {0}</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>Проверьте токен Hugging Face для {0}</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>Ни для одного выбранного двигателя не требуется ключ. Токен ниже не является обязательным: он открывает больше голосов своего движка. Значения сохраняются только на этом компьютере.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>Скорость не может быть изменена</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>Шаг не может быть изменен</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>Среда выполнения речи не может сказать, какие механизмы работают без Интернета, поэтому ее автономные механизмы не указаны — {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>Не удалось прочитать список механизмов среды выполнения речи, поэтому его автономные механизмы не указаны, а облачные механизмы берутся из встроенного списка — {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>Офлайн-речь на основе LLM (10 языков плюс нулевая запись из любой эталонной записи). Модели GGUF (~1,6 ГБ) скачиваются при установке голоса.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>Офлайн-речь на более чем 600 языках с клонированием голоса из справочного клипа. Модели GGUF (~1,3 ГБ) скачиваются при установке голоса.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>Офлайн-речь, работающая на этом устройстве. Модели загружаются и управляются речевым движком при установке голоса.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>Офлайн-речь, работающая на этом устройстве. Модели загружаются и управляются речевым движком при установке голоса; некоторым из его голосов нужен токен Hugging Face (вкладка «Учетные данные»).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Токен Hugging Face</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>Необязательный</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>Необязательно: открывает доступ к дополнительным голосам ({1} в {0}). Их модели привязаны к Hugging Face: примите условия каждой модели на ее странице, затем введите токен.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>Лицензия этих голосов: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (не для коммерческого использования)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Введите токен Hugging Face</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Пользователь Hugging Face {0}. Доступ к каждой модели проверяется при ее загрузке.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face не принял этот токен</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face не ответил</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>Необязательный</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>Для следующих голосов нужен токен Hugging Face ({1} в {0}; вкладка «Учетные данные»).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>Некоммерческий</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>Лицензия {0}: не для коммерческого использования.</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>Лицензия: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: его голоса не удалось прочитать в среде выполнения речи – {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: в среде выполнения речи для нее нет загружаемой модели.</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>Установленные голоса пользователя {0} обновлены до аудиоформата их модели, чтобы они воспроизводились с правильной скоростью.</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>Показать экспериментальные двигатели</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>Выберите видимые стандартные двигатели. Включайте экспериментальные двигатели индивидуально.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>Экспериментальный</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>Подготовка данных о произношении…</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>Не удалось подготовить данные о произношении. Проверьте подключение и повторите попытку.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>Создание клонов или управление ими</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>Клонировать голос</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>Создайте новый голос из короткой записи. Все остается на этом компьютере.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>Новый клонированный голос</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>Для клонирования голоса требуется модель голоса, поддерживающая клонирование. Сначала загрузите Qwen3-TTS local, PocketTTS или ZipVoice со вкладки «Голоса».</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>Голосовое имя</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>Модель голоса</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - акцент и просодия клонированы</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>Скорость речи клонированного голоса зависит от его модели и вашего компьютера. PocketTTS работает быстро; модели ZipVoice, Qwen3 и OmniVoice могут быть заметно медленнее.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>Справочная запись</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>Выберите запись в формате .wav</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>Просматривать…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>От 10 до 30 секунд четкой речи одного человека без музыки и фонового шума.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>Стенограмма (точные слова в записи)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>Опционально для этой модели</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>Транскрибировать автоматически</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>Расшифровка…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>Переписано. Сверьте стенограмму с записью.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>Не удалось расшифровать автоматически. Введите слова, которые вы слышите.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>Сохранять</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>Сохраните и установите в SAPI.</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>Сохранено {0}.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>Мои клоны</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>Клонированных голосов пока нет.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>Удалять</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>Удален {0}.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>Предварительный просмотр…</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>Привет. Это мой клонированный голос.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>Модель голоса или запись этого клона отсутствуют.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>Модель голоса с возможностью клонирования не установлена.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>Не удалось перечислить модели с возможностью клонирования.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>Запись не удалось прочитать.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Работающий…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>Клонированный голос не удалось сохранить.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>Требуется загрузка ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>Загрузите и используйте</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>Клонировано · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>Готов</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>Клонирование с помощью этого механизма недоступно в этой сборке Windows.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>Требуется экспериментальная сборка на локальном движке.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>Перед расшифровкой выберите запись WAV.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>Удалить этот клон и его сохраненную запись? Это также удалит голос из Windows.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>Удалить клон и запись</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>Настроить голос</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>Какой язык?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>Выберите голос</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>Установка</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>Ваш голос готов</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>Шаг {0} из 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>Сделанный</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>На каком языке вы хотите, чтобы ваше речевое приложение говорило?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>Введите, чтобы найти язык</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>Только языки с голосами, которые работают офлайн</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>Ищем голоса…</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} офлайн</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>Оффлайн</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>Бесплатно онлайн</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>Также {0}, с ключом</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>Голоса, которым нужен ключ (Azure, OpenAI, Google…), настраиваются в главном приложении в разделе «Учетные данные».</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>Сейчас невозможно перечислить онлайн-голоса, поэтому предлагаются только офлайн-голоса. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>Голоса для {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>Для {0} пока нет голосов, которые можно было бы предложить. Разрешите онлайн-голоса или посмотрите в главном приложении.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>Больше голосов для этого языка и сервисов, для которых нужен ключ, находятся в главном приложении.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>Онлайн · бесплатно · без ключа</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>Работает офлайн · {0:N0} МБ</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>Работает оффлайн</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>Оффлайн</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>Онлайн</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>Установлен</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>Рекомендуемый</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>Более высокое качество, больше и медленнее</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>Маленький и быстрый</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>женский</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>мужской</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>Установить этот голос</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>Уже установлен</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>Готовимся…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>Регистрация VoiceGarden в Windows…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>Установка</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>Адаптер VoiceGarden не установлен на этом компьютере, поэтому использовать голос невозможно. Запустите setup.exe, чтобы установить его, а затем вернитесь сюда.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden не удалось зарегистрировать в Windows. Откройте вкладку «Передовой», чтобы зарегистрировать его там.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>Этот голос больше не предлагается.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>голос</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} готов</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>Ваш голос готов</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>В голосовом приложении выберите голос «{0}». Если приложение уже было открыто, закройте его и откройте снова, чтобы оно увидело новый голос.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>Послушайте</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>Голос, работающий в автономном режиме, можно услышать, как только его модель появится на этом компьютере: после его установки или если вы выбрали его ранее.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>Выбрать другой голос</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>Заканчивать</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>Пропустить сейчас</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>Что это разделяет</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>Голоса не удалось включить в список: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>Настроить голос</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>Выберите язык и голос, и VoiceGarden установит его за вас. Это мастер настройки, который запускается в первый раз; его можно запустить снова в любой момент.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>Настроить голос</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} оффлайн, не проверены</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 оффлайн, непроверенный</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>Не проверен: попробуйте и посмотрите</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>Введите что-нибудь в поле {0}, чтобы услышать этот голос.</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>Речевой движок не проверил этот голос, и он читает только письменность своего языка. Перед установкой послушайте его с несколькими своими словами.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>Не проверен</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>Среда выполнения речи не проверяла эту модель. Возможно, это звучит неправильно: попробуйте и увидите.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>На этом языке нет образца строки для воспроизведения. Слушайте голос в голосовом приложении.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>А также {0} и еще {1} с ключом</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>Воспроизводит короткий образец этого голоса из TTS Voice Catalog. Чтобы услышать, как он читает ваши собственные слова, сначала установите его.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>Чтобы услышать этот голос, сначала загружается его модель: та же загрузка, которую производит его установка.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>Получение голоса, чтобы его можно было услышать</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>Показать больше</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>Показать только предложенные</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>Здесь перечислены {0} из {1} офлайн-голосов для {2}, сначала лучшие; остальные находятся в главном приложении в разделе «Голоса».</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>Здесь перечислены {0} из {1} офлайн-голосов для {2}. Остальные — это модели с несколькими голосами, которые выбираются в главном приложении в разделе «Голоса».</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>Все {0} офлайн-голоса для {1}, сначала предложенные.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>{0} офлайн-голоса для {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>Единственный офлайн-голос для {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>Среда выполнения речи не может предоставить данные о произношении, необходимые этому голосу, поэтому ее пока нельзя установить отсюда.</value>
+  </data>
 </root>

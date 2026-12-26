@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>הצג רק קולות מותקנים</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>ההסרה בוטלה (הרשאת מנהל נדחתה) - הקול עדיין מותקן</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>אמת {0} אישורים</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>אמת את אסימון ה-Hugging Face של {0}</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>אף מנוע שנבחר לא צריך מפתח. האסימון למטה הוא אופציונלי: הוא פותח יותר קולות של המנוע שלו. הערכים נשמרים במחשב זה בלבד.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>לא ניתן לשנות מהירות</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>לא ניתן לשנות את הגובה</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>זמן ריצת הדיבור לא יכול היה לומר אילו מנועים עובדים ללא אינטרנט, ולכן המנועים הלא מקוונים שלו אינם רשומים - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>לא ניתן היה לקרוא את רשימת המנועים של זמן ריצת הדיבור, ולכן המנועים הלא מקוונים שלו אינם רשומים ומנועי הענן שלו מגיעים מרשימה מובנית - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>דיבור לא מקוון מבוסס LLM (10 שפות פלוס אפס-shot מכל הקלטת הפניה). דגמי GGUF (~1.6 GB) יורדים בעת התקנת קול.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>דיבור לא מקוון ב-600+ שפות עם שיבוט קול מקליפ עזר. דגמי GGUF (~1.3 GB) יורדים בעת התקנת קול.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>דיבור לא מקוון שפועל במכשיר הזה. מודלים יורדים ומנוהלים על ידי מנוע הדיבור בעת התקנת קול.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>דיבור לא מקוון שפועל במכשיר זה. המודלים מורדים ומנוהלים על ידי מנוע הדיבור בעת התקנת קול; חלק מהקולות שלו זקוקים לאסימון Hugging Face (כרטיסיית אסמכתאות).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>אסימון Hugging Face</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>אופציונלי</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>אופציונלי: פותח עוד {1} קולות של {0}. המודלים שלהם מוגבלים ב-Hugging Face: אשר את התנאים של כל מודל בעמוד שלו שם, ואז הזן אסימון.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>רישיון הקולות האלה: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (לא לשימוש מסחרי)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>הזן אסימון Hugging Face</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>משתמש Hugging Face {0}. הגישה לכל מודל נבדקת בעת ההורדה שלו.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face לא קיבל את האסימון הזה</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face לא ענה</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>אופציונלי</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} קולות נוספים ב-{0} דורשים אסימון Hugging Face (כרטיסיית אסמכתאות).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>לא מסחרי</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>רישיון {0}: לא לשימוש מסחרי</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>רישיון: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: לא ניתן היה לקרוא את הקולות שלו מזמן הריצה של הדיבור - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: זמן הריצה של הדיבור אינו מפרט עבורו דגם שניתן להוריד</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>עדכנו {0} קולות מותקנים לפורמט האודיו של הדגם שלהם, כך שהם מנגנים במהירות הנכונה</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>הצג מנועים ניסיוניים</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>בחר מנועים סטנדרטיים גלויים. אפשר מנועים ניסיוניים בנפרד.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>נִסיוֹנִי</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>מכין נתוני הגייה...</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>לא ניתן היה להכין נתוני הגייה. בדוק את החיבור שלך ונסה שוב.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>צור או נהל שיבוטים</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>שיבוט קול</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>השמע קול חדש מהקלטה קצרה. הכל נשאר במחשב הזה.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>קול משובט חדש</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>שיבוט קול מצריך מודל קול בעל יכולת שיבוט. הורד תחילה את Qwen3-TTS local, PocketTTS או ZipVoice מכרטיסיית הקולות.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>שם קול</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>דגם קול</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - מבטא ופרוזודיה משובטים</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>כמה מהר קול משובט מדבר תלוי בדגם שלו ובמחשב שלך. PocketTTS מהיר; הדגמים ZipVoice, Qwen3 ו- OmniVoice יכולים להיות איטיים יותר באופן ניכר.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>הקלטת עזר</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>בחר הקלטת ‎.wav</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>לְדַפדֵף…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>10 עד 30 שניות של דיבור ברור מאדם אחד, ללא מוזיקה או רעשי רקע.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>תמלול (המילים המדויקות בהקלטה)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>אופציונלי עבור דגם זה</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>תמלול אוטומטית</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>מתמלל...</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>מתומלל. בדוק את התמליל מול ההקלטה.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>לא ניתן היה לתמלל אוטומטית. הקלד את המילים שאתה שומע.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>שָׂפָה</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>לְהַצִיל</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>שמור והתקן ב-SAPI</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>נשמר {0}.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>השיבוטים שלי</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>עדיין אין קולות משובטים.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>לְהַסִיר</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>הוסר {0}.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>בתצוגה מקדימה...</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>שלום. זה הקול המשובט שלי.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>דגם הקול או ההקלטה עבור השיבוט הזה חסר.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>לא מותקן דגם קול בעל יכולת שיבוט.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>לא ניתן היה לרשום דגמים בעלי יכולת שיבוט.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>לא ניתן היה לקרוא את ההקלטה.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>עובד…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>לא ניתן היה לשמור את הקול המשובט.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>נדרשת הורדה ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>הורד והשתמש</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>משובט · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>מוכן</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>שיבוט עם מנוע זה אינו זמין בגירסת Windows זו.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>מצריך בניית מנוע מקומי ניסיוני.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>בחר הקלטת WAV לפני התמלול.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>למחוק את השיבוט הזה ואת ההקלטה השמורה שלו? זה גם מסיר את התקנת הקול מ-Windows.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>מחק שיבוט והקלטה</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>לְבַטֵל</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>הגדר קול</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>איזו שפה?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>בחר קול</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>מתקין</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>הקול שלך מוכן</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>שלב {0} מתוך 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>נַעֲשָׂה</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>באיזו שפה אתה רוצה שתדבר אפליקציית הדיבור שלך?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>הקלד כדי למצוא שפה</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>רק שפות עם קולות שפועלים במצב לא מקוון</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>מחפשת קולות...</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} במצב לא מקוון</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>לא מקוון</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>חינם באינטרנט</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>גם {0}, עם מפתח</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>קולות שצריכים מפתח (Azure, OpenAI, Google...) מוגדרים באפליקציה הראשית, תחת אסמכתאות.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>לא ניתן היה לרשום קולות מקוונים כרגע, כך שמוצעים רק קולות לא מקוונים. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>קולות עבור {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>אין עדיין קול להציע עבור {0}. אפשר קולות מקוונים, או חפש באפליקציה הראשית.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>קולות נוספים לשפה זו, ושירותים שצריכים מפתח, נמצאים באפליקציה הראשית.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>מקוון · חינם · ללא מפתח</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>עובד במצב לא מקוון · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>עובד במצב לא מקוון</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>לא מקוון</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>באינטרנט</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>מותקן</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>מומלץ</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>איכות גבוהה יותר, גדולה יותר ואיטית יותר</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>קטן ומהיר</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>נְקֵבָה</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>זָכָר</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>התקן את הקול הזה</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>כבר מותקן</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>מתכוננים…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>רישום VoiceGarden עם Windows...</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>מתקין</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>מתאם VoiceGarden אינו מותקן במחשב זה, כך שלא ניתן היה להשתמש בקול. הפעל את setup.exe כדי להתקין אותו, ואז חזור לכאן.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>לא ניתן היה לרשום את VoiceGarden עם Windows. פתח את הכרטיסייה מתקדם כדי לרשום אותו שם.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>הקול הזה כבר לא מוצע.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>את הקול</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} מוכן</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>הקול שלך מוכן</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>באפליקציית הדיבור שלך, בחר את הקול "{0}". אם האפליקציה כבר הייתה פתוחה, סגור אותה ופתח אותה שוב כדי שהיא תראה את הקול החדש.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>האזן</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>קול שעובד במצב לא מקוון יכול להישמע ברגע שהדגם שלו נמצא במחשב זה: לאחר התקנתו, או אם בחרת בו בעבר.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>בחר קול אחר</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>סִיוּם</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>דלג לעת עתה</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>מה זה חולק</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>לא ניתן היה לרשום את הקולות: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>הגדר קול</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>בחר שפה וקול, ו-VoiceGarden מתקין אותו עבורך. זו ההגדרה שפועלת בפעם הראשונה; ניתן להפעיל אותו שוב בכל עת.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>הגדר קול</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} במצב לא מקוון, לא מאומת</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 במצב לא מקוון, לא מאומת</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>לא מאומת: נסה וראה</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>הקלד משהו ב-{0} כדי לשמוע את הקול הזה</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>זמן הריצה של הדיבור לא בדק את הקול הזה, והוא קורא רק את סקריפט השפה שלו. שמע אותו בכמה מילים שלך לפני שתתקין אותו.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>לא מאומת</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>זמן הריצה של הדיבור לא בדקה את הדגם הזה. אולי זה לא נשמע נכון: נסה את זה ותראה.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>אין שורה לדוגמה בשפה זו להפעלה. שמע את הקול באפליקציית הדיבור שלך.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>גם {0} ועוד {1}, עם מפתח</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>מנגן דגימה קצרה של הקול הזה מ-TTS Voice Catalog. כדי לשמוע אותו קורא מילים משלך, התקן אותו תחילה.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>כדי לשמוע את הקול הזה, הדגם שלו מוריד תחילה: אותה הורדה שההתקנה שלו עושה.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>מקבל את הקול כך שהוא יישמע</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>הצג עוד</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>הצג רק את המוצעים</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{0} מתוך {1} הקולות הלא מקוונים עבור {2} מופיעים כאן, הטובים ביותר הראשונים; השאר נמצאים באפליקציה הראשית, תחת קולות.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{0} מתוך {1} הקולות הלא מקוונים עבור {2} מופיעים כאן. האחרים הם דגמים עם מספר קולות בהם, שנבחרים באפליקציה הראשית, תחת קולות.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>כל {0} הקולות הלא מקוונים עבור {1}, הראשונים המוצעים.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>{0} הקולות הלא מקוונים עבור {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>הקול הלא מקוון היחיד עבור {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>זמן הריצה של הדיבור לא יכול היה לספק את נתוני ההגייה שהקול הזה צריך, ולכן לא ניתן להתקין אותו מכאן עדיין.</value>
+  </data>
 </root>

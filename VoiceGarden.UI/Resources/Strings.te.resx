@@ -520,7 +520,7 @@
     <value>అవసరం లేదు</value>
   </data>
   <data name="TabCredentialsTitle" xml:space="preserve">
-    <value>ప్రామాణికత</value>
+    <value>క్రెడెన్షియల్స్</value>
   </data>
   <data name="TabEngines" xml:space="preserve">
     <value>వాయిస్ ఇంజన్లు</value>
@@ -596,5 +596,473 @@
   </data>
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>ఇన్‌స్టాల్ చేసిన వాయిస్‌లను మాత్రమే చూపించు</value>
+  </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>తొలగింపు రద్దు చేయబడింది (అడ్మిన్ అనుమతి నిరాకరించబడింది) - వాయిస్ ఇప్పటికీ ఇన్‌స్టాల్ చేయబడింది</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>{0} ఆధారాలను ధృవీకరించండి</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>{0} యొక్క Hugging Face టోకెన్‌ని ధృవీకరించండి</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>ఎంచుకున్న ఇంజిన్‌కు కీ అవసరం లేదు. దిగువ టోకెన్ ఐచ్ఛికం: ఇది దాని ఇంజిన్ యొక్క మరిన్ని వాయిస్‌లను అన్‌లాక్ చేస్తుంది. విలువలు ఈ కంప్యూటర్‌లో మాత్రమే సేవ్ చేయబడతాయి.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>వేగాన్ని మార్చడం సాధ్యం కాదు</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>పిచ్‌ని మార్చడం సాధ్యం కాదు</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>ఇంటర్నెట్ లేకుండా ఏ ఇంజిన్‌లు పనిచేస్తాయో స్పీచ్ రన్‌టైమ్ చెప్పలేదు, కాబట్టి దాని ఆఫ్‌లైన్ ఇంజిన్‌లు జాబితా చేయబడలేదు - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>స్పీచ్ రన్‌టైమ్ ఇంజిన్ జాబితాను చదవడం సాధ్యపడలేదు, కాబట్టి దాని ఆఫ్‌లైన్ ఇంజిన్‌లు జాబితా చేయబడలేదు మరియు దాని క్లౌడ్ ఇంజిన్‌లు అంతర్నిర్మిత జాబితా నుండి వచ్చాయి - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>ఆఫ్‌లైన్ LLM-ఆధారిత ప్రసంగం (10 భాషలతో పాటు ఏదైనా రిఫరెన్స్ రికార్డింగ్ నుండి జీరో-షాట్). మీరు వాయిస్‌ని ఇన్‌స్టాల్ చేసినప్పుడు GGUF మోడల్‌లు (~1.6 GB) డౌన్‌లోడ్ చేయబడతాయి.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>రిఫరెన్స్ క్లిప్ నుండి వాయిస్ క్లోనింగ్‌తో 600+ భాషల్లో ఆఫ్‌లైన్ ప్రసంగం. మీరు వాయిస్‌ని ఇన్‌స్టాల్ చేసినప్పుడు GGUF మోడల్‌లు (~1.3 GB) డౌన్‌లోడ్ చేయబడతాయి.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>ఈ పరికరంలో రన్ అయ్యే ఆఫ్‌లైన్ ప్రసంగం. మీరు వాయిస్‌ని ఇన్‌స్టాల్ చేసినప్పుడు మోడల్‌లు స్పీచ్ ఇంజిన్ ద్వారా డౌన్‌లోడ్ చేయబడతాయి మరియు నిర్వహించబడతాయి.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>ఈ పరికరంలో రన్ అయ్యే ఆఫ్‌లైన్ ప్రసంగం. మీరు వాయిస్‌ని ఇన్‌స్టాల్ చేసినప్పుడు స్పీచ్ ఇంజిన్ ద్వారా మోడల్‌లు డౌన్‌లోడ్ చేయబడతాయి మరియు నిర్వహించబడతాయి; దాని కొన్ని స్వరాలకు Hugging Face టోకెన్ (క్రెడెన్షియల్స్ ట్యాబ్) అవసరం.</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face టోకెన్</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>ఐచ్ఛికం</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>ఐచ్ఛికం: ఇది {0} యొక్క మరో {1} వాయిస్‌లను అన్‌లాక్ చేస్తుంది. వాటి మోడల్‌లు Hugging Face‌లో పరిమితం చేయబడ్డాయి: ప్రతి మోడల్ నిబంధనలను దాని పేజీలో అంగీకరించి, ఆపై టోకెన్‌ను నమోదు చేయండి.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>ఆ స్వరాల లైసెన్స్: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (వాణిజ్య వినియోగం కోసం కాదు)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face టోకెన్‌ను నమోదు చేయండి</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Hugging Face యూజర్ {0}. ప్రతి మోడల్ యొక్క యాక్సెస్ డౌన్‌లోడ్ అయినప్పుడు తనిఖీ చేయబడుతుంది.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face ఈ టోకెన్‌ని అంగీకరించలేదు</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face సమాధానం చెప్పలేదు</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>ఐచ్ఛికం</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} మరిన్ని {0} వాయిస్‌లకు Hugging Face టోకెన్ అవసరం (క్రెడెన్షియల్స్ ట్యాబ్).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>నాన్ కమర్షియల్</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>లైసెన్స్ {0}: వాణిజ్య ఉపయోగం కోసం కాదు</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>లైసెన్స్: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: స్పీచ్ రన్‌టైమ్ నుండి దాని స్వరాలు చదవబడలేదు - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: స్పీచ్ రన్‌టైమ్ దాని కోసం డౌన్‌లోడ్ చేయదగిన మోడల్‌ను జాబితా చేయలేదు</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>{0} ఇన్‌స్టాల్ చేసిన వాయిస్‌లను వారి మోడల్ ఆడియో ఫార్మాట్‌కి అప్‌డేట్ చేసారు, కాబట్టి అవి సరైన వేగంతో ప్లే అవుతాయి</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>ప్రయోగాత్మక ఇంజిన్‌లను చూపించు</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>కనిపించే ప్రామాణిక ఇంజిన్‌లను ఎంచుకోండి. ప్రయోగాత్మక ఇంజిన్‌లను వ్యక్తిగతంగా ప్రారంభించండి.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>ప్రయోగాత్మకమైనది</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>ఉచ్చారణ డేటాను సిద్ధం చేస్తోంది...</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>ఉచ్చారణ డేటాను సిద్ధం చేయడం సాధ్యపడలేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి, మళ్లీ ప్రయత్నించండి.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>క్లోన్‌లను సృష్టించండి లేదా నిర్వహించండి</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>స్వరాన్ని క్లోన్ చేయండి</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>చిన్న రికార్డింగ్ నుండి కొత్త వాయిస్ చేయండి. అన్నీ ఈ కంప్యూటర్‌లోనే ఉంటాయి.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>కొత్త క్లోన్ వాయిస్</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>వాయిస్ క్లోనింగ్‌కు క్లోనింగ్ చేయగల వాయిస్ మోడల్ అవసరం. ముందుగా కళలు ట్యాబ్ నుండి Qwen3-TTS local, PocketTTS లేదా ZipVoiceని డౌన్‌లోడ్ చేయండి.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>వాయిస్ పేరు</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>వాయిస్ మోడల్</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - యాస మరియు ఛందస్సు క్లోన్ చేయబడింది</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>క్లోన్ చేయబడిన వాయిస్ ఎంత వేగంగా మాట్లాడుతుంది అనేది దాని మోడల్ మరియు మీ కంప్యూటర్‌పై ఆధారపడి ఉంటుంది. PocketTTS త్వరగా ఉంటుంది; ZipVoice, Qwen3 మరియు OmniVoice మోడల్‌లు గమనించదగ్గ విధంగా నెమ్మదిగా ఉంటాయి.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>రిఫరెన్స్ రికార్డింగ్</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>.wav రికార్డింగ్‌ని ఎంచుకోండి</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>బ్రౌజ్ చేయండి...</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>సంగీతం లేదా నేపథ్య శబ్దం లేకుండా ఒక వ్యక్తి నుండి 10 నుండి 30 సెకన్ల స్పష్టమైన ప్రసంగం.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>ట్రాన్స్క్రిప్ట్ (రికార్డింగ్‌లోని ఖచ్చితమైన పదాలు)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>ఈ మోడల్ కోసం ఐచ్ఛికం</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>స్వయంచాలకంగా లిప్యంతరీకరణ</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>లిప్యంతరీకరణ…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>లిప్యంతరీకరించబడింది. రికార్డింగ్‌కు వ్యతిరేకంగా ట్రాన్స్క్రిప్ట్‌ను తనిఖీ చేయండి.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>స్వయంచాలకంగా లిప్యంతరీకరణ సాధ్యం కాలేదు. మీరు విన్న పదాలను టైప్ చేయండి.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>భాష</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>సేవ్ చేయండి</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>SAPIకి సేవ్ చేసి, ఇన్‌స్టాల్ చేయండి</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>{0} సేవ్ చేయబడింది.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>నా క్లోన్‌లు</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>ఇంకా క్లోన్ చేయబడిన వాయిస్‌లు లేవు.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>తొలగించు</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>{0} తీసివేయబడింది.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>ప్రివ్యూ చేస్తోంది...</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>నమస్కారం. ఇది నా క్లోన్ వాయిస్.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>ఈ క్లోన్ కోసం వాయిస్ మోడల్ లేదా రికార్డింగ్ లేదు.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>క్లోనింగ్ చేయగల వాయిస్ మోడల్ ఏదీ ఇన్‌స్టాల్ చేయబడలేదు.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>క్లోనింగ్ సామర్థ్యం గల మోడల్‌లను జాబితా చేయడం సాధ్యపడలేదు.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>రికార్డింగ్ చదవడం సాధ్యం కాలేదు.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>పని చేస్తోంది…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>క్లోన్ చేయబడిన వాయిస్‌ని సేవ్ చేయడం సాధ్యపడలేదు.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>డౌన్‌లోడ్ అవసరం ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>డౌన్‌లోడ్ చేసి ఉపయోగించుకోండి</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>క్లోన్ చేయబడింది · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>సిద్ధంగా ఉంది</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>ఈ విండోస్ బిల్డ్‌లో ఈ ఇంజిన్‌తో క్లోనింగ్ అందుబాటులో లేదు.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>ప్రయోగాత్మక లోకల్ ఇంజిన్ బిల్డ్ అవసరం.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>లిప్యంతరీకరణకు ముందు WAV రికార్డింగ్‌ని ఎంచుకోండి.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>ఈ క్లోన్ మరియు దాని సేవ్ చేసిన రికార్డింగ్‌ను తొలగించాలా? ఇది విండోస్ నుండి వాయిస్‌ని కూడా అన్‌ఇన్‌స్టాల్ చేస్తుంది.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>క్లోన్ మరియు రికార్డింగ్‌ను తొలగించండి</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>రద్దు చేయి</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>వాయిస్‌ని సెటప్ చేయండి</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>ఏ భాష?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>వాయిస్‌ని ఎంచుకోండి</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>ఇన్‌స్టాల్ చేస్తోంది</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>మీ వాయిస్ సిద్ధంగా ఉంది</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>3లో {0}వ దశ</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>పూర్తయింది</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>మీ స్పీచ్ యాప్ ఏ భాషలో మాట్లాడాలని మీరు కోరుకుంటున్నారు?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>భాషను కనుగొనడానికి టైప్ చేయండి</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>ఆఫ్‌లైన్‌లో పనిచేసే స్వరాలు ఉన్న భాషలు మాత్రమే</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>స్వరాల కోసం వెతుకుతోంది...</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} ఆఫ్‌లైన్</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>ఆఫ్‌లైన్</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>ఉచిత ఆన్లైన్</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>అలాగే {0}, కీతో</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>కీలకమైన (Azure, OpenAI, Google...) అవసరమైన వాయిస్‌లు ప్రధాన యాప్‌లో, క్రెడెన్షియల్స్ ట్యాబ్ క్రింద సెటప్ చేయబడ్డాయి.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>ఆన్‌లైన్ వాయిస్‌లను ఇప్పుడే జాబితా చేయడం సాధ్యపడదు, కాబట్టి ఆఫ్‌లైన్‌లో మాత్రమే అందించబడతాయి. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>{0} కోసం వాయిస్‌లు</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>{0} కోసం ఇంకా వాయిస్ ఏదీ లేదు. ఆన్‌లైన్ వాయిస్‌లను అనుమతించండి లేదా ప్రధాన యాప్‌లో చూడండి.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>ఈ భాష కోసం మరిన్ని వాయిస్‌లు మరియు కీ అవసరమైన సేవలు ప్రధాన యాప్‌లో ఉన్నాయి.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>ఆన్‌లైన్ · ఉచితం · కీ లేదు</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>ఆఫ్‌లైన్‌లో పని చేస్తుంది · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>ఆఫ్‌లైన్‌లో పని చేస్తుంది</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>ఆఫ్‌లైన్</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>ఆన్‌లైన్</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>ఇన్‌స్టాల్ చేయబడింది</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>సిఫార్సు చేయబడింది</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>అధిక నాణ్యత, పెద్దది మరియు నెమ్మదిగా ఉంటుంది</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>చిన్నది మరియు వేగవంతమైనది</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>స్త్రీ</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>పురుషుడు</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>ఈ వాయిస్‌ని ఇన్‌స్టాల్ చేయండి</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>ఇప్పటికే ఇన్‌స్టాల్ చేయబడింది</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>సిద్ధమవుతోంది...</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>విండోస్‌తో VoiceGarden‌ని నమోదు చేస్తోంది…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>ఇన్‌స్టాల్ చేస్తోంది</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>ఈ కంప్యూటర్‌లో VoiceGarden అడాప్టర్ ఇన్‌స్టాల్ చేయబడలేదు, కాబట్టి వాయిస్ ఉపయోగించబడదు. దీన్ని ఇన్‌స్టాల్ చేయడానికి setup.exeని అమలు చేయండి, ఆపై ఇక్కడకు తిరిగి రండి.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden Windowsతో నమోదు కాలేదు. అక్కడ నమోదు చేయడానికి అధునాతన ట్యాబ్‌ను తెరవండి.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>ఆ వాయిస్ ఇప్పుడు అందించబడదు.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>స్వరం</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} సిద్ధంగా ఉంది</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>మీ వాయిస్ సిద్ధంగా ఉంది</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>మీ స్పీచ్ యాప్‌లో, “{0}” వాయిస్‌ని ఎంచుకోండి. యాప్ ఇప్పటికే తెరిచి ఉంటే, దాన్ని మూసివేసి, మళ్లీ తెరవండి, తద్వారా అది కొత్త వాయిస్‌ని చూస్తుంది.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>వినుము</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>ఆఫ్‌లైన్‌లో పని చేసే వాయిస్‌ని దాని మోడల్ ఈ కంప్యూటర్‌లో ఒకసారి వినవచ్చు: అది ఇన్‌స్టాల్ చేసిన తర్వాత లేదా మీరు ఇంతకు ముందు ఎంచుకున్నట్లయితే.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>మరొక వాయిస్‌ని ఎంచుకోండి</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>ముగించు</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>ప్రస్తుతానికి దాటవేయి</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>ఇది ఏమి పంచుకుంటుంది</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>వాయిస్‌లను జాబితా చేయడం సాధ్యపడలేదు: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>వాయిస్‌ని సెటప్ చేయండి</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>భాష మరియు వాయిస్‌ని ఎంచుకోండి మరియు VoiceGarden మీ కోసం దీన్ని ఇన్‌స్టాల్ చేస్తుంది. ఇది మొదటిసారి అమలవుతున్న సెటప్; ఇది ఎప్పుడైనా మళ్లీ అమలు చేయబడుతుంది.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>వాయిస్‌ని సెటప్ చేయండి</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} ఆఫ్‌లైన్, ధృవీకరించబడలేదు</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 ఆఫ్‌లైన్, ధృవీకరించబడలేదు</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>ధృవీకరించబడలేదు: దీన్ని ప్రయత్నించండి మరియు చూడండి</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>ఈ వాయిస్ వినడానికి {0}లో ఏదైనా టైప్ చేయండి</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>స్పీచ్ రన్‌టైమ్ ఈ వాయిస్‌ని తనిఖీ చేయలేదు మరియు ఇది దాని స్వంత భాష స్క్రిప్ట్‌ను మాత్రమే చదువుతుంది. మీరు దీన్ని ఇన్‌స్టాల్ చేసే ముందు మీ కొన్ని పదాలతో వినండి.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>ధృవీకరించబడలేదు</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>ప్రసంగ రన్‌టైమ్ ఈ మోడల్‌ని తనిఖీ చేయలేదు. ఇది సరిగ్గా అనిపించకపోవచ్చు: దీన్ని ప్రయత్నించండి మరియు చూడండి.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>ప్లే చేయడానికి ఈ భాషలో నమూనా లైన్ లేదు. మీ స్పీచ్ యాప్‌లో వాయిస్ వినండి.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>అలాగే {0} మరియు మరో {1}, కీతో</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>TTS Voice Catalog నుండి ఈ వాయిస్ యొక్క చిన్న నమూనాను ప్లే చేస్తుంది. మీ స్వంత పదాలను చదవడాన్ని వినడానికి, ముందుగా దాన్ని ఇన్‌స్టాల్ చేయండి.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>ఈ వాయిస్ వినడానికి, దాని మోడల్ ముందుగా డౌన్‌లోడ్ చేయబడుతుంది: ఇన్‌స్టాల్ చేయడం ద్వారా అదే డౌన్‌లోడ్ అవుతుంది.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>అది వినబడేలా వాయిస్‌ని పొందడం</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>మరింత చూపించు</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>సూచించిన వాటిని మాత్రమే చూపించు</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{2} కోసం {1} ఆఫ్‌లైన్ వాయిస్‌లలో {0} ఇక్కడ జాబితా చేయబడ్డాయి, మొదటివి ఉత్తమమైనవి; మిగిలినవి ప్రధాన యాప్‌లో కళలు ట్యాబ్ క్రింద ఉన్నాయి.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{2} కోసం {1} ఆఫ్‌లైన్ వాయిస్‌లలో {0} ఇక్కడ జాబితా చేయబడ్డాయి. మిగిలినవి అనేక స్వరాలతో కూడిన మోడల్‌లు, ఇవి ప్రధాన యాప్‌లో కళలు ట్యాబ్ క్రింద ఎంపిక చేయబడతాయి.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>{1} కోసం అన్ని {0} ఆఫ్‌లైన్ వాయిస్‌లు, ముందుగా సూచించబడినవి.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>{1} కోసం {0} ఆఫ్‌లైన్ వాయిస్‌లు.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>{0} కోసం ఒక ఆఫ్‌లైన్ వాయిస్.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>ఈ వాయిస్‌కి అవసరమైన ఉచ్చారణ డేటాను స్పీచ్ రన్‌టైమ్ అందించలేదు, కనుక ఇది ఇంకా ఇక్కడ నుండి ఇన్‌స్టాల్ చేయబడదు.</value>
   </data>
 </root>

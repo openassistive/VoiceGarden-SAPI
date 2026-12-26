@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>Vis kun installerede stemmer</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>Fjernelse annulleret (admin tilladelse nægtet) - stemmen er stadig installeret</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>Bekræft {0} legitimationsoplysninger</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>Bekræft Hugging Face-tokenet for {0}</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>Ingen valgt motor behøver en nøgle. Tokenet nedenfor er valgfrit: det låser op for flere stemmer fra sin motor. Værdier gemmes kun på denne computer.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>Hastigheden kan ikke ændres</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>Tonehøjden kan ikke ændres</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>Talens køretid kunne ikke sige, hvilke motorer der fungerer uden internet, så dens offline-motorer er ikke angivet - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>Talekørtidens motorliste kunne ikke læses, så dens offline-motorer er ikke på listen, og dens cloud-motorer kommer fra en indbygget liste - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>Offline LLM-baseret tale (10 sprog plus nul-skud fra enhver referenceoptagelse). GGUF-modeller (~1,6 GB) downloades, når du installerer en stemme.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>Offline tale på mere end 600 sprog med stemmekloning fra et referenceklip. GGUF-modeller (~1,3 GB) downloades, når du installerer en stemme.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>Offline tale, der kører på denne enhed. Modeller downloades og administreres af talemotoren, når du installerer en stemme.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>Offline tale, der kører på denne enhed. Modeller downloades og administreres af talemotoren, når du installerer en stemme; nogle af dens stemmer har brug for et Hugging Face-token (fanen Legitimationsoplysninger).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face-token</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>Valgfri</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>Valgfrit: det låser op for {1} flere stemmer for {0}. Deres modeller er lukket på Hugging Face: accepter hver models vilkår på dens side der, og indtast derefter et token.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>Licens for disse stemmer: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (ikke til kommerciel brug)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Indtast et Hugging Face-token</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Hugging Face-bruger {0}. Hver models adgang kontrolleres, når den downloades.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face accepterede ikke dette token</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face svarede ikke</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>Valgfri</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} flere {0}-stemmer har brug for et Hugging Face-token (fanen Legitimationsoplysninger).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>Ikke-kommerciel</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>Licens {0}: ikke til kommerciel brug</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>Licens: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: dens stemmer kunne ikke læses fra talekørslen - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: Talekørselstiden viser ingen model, der kan downloades</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>Opdaterede {0} installerede stemmer til deres models lydformat, så de afspilles med den rigtige hastighed</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>Vis eksperimentelle motorer</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>Vælg synlige standardmotorer. Aktiver eksperimentelle motorer individuelt.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>Eksperimentel</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>Forbereder udtaledata...</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>Kunne ikke forberede udtaledata. Tjek din forbindelse, og prøv igen.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>Opret eller administrer kloner</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>Klon en stemme</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>Lav en ny stemme fra en kort optagelse. Alt forbliver på denne computer.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>Ny klonet stemme</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>Stemmekloning har brug for en kloningskompatibel stemmemodel. Download Qwen3-TTS local, PocketTTS eller ZipVoice fra fanen Stemmer først.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>Stemmenavn</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>Stemmemodel</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - accent og prosodi klonet</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>Hvor hurtigt en klonet stemme taler afhænger af dens model og din computer. PocketTTS er hurtig; ZipVoice, Qwen3 og OmniVoice modellerne kan være mærkbart langsommere.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>Referenceoptagelse</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>Vælg en .wav-optagelse</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>Gennemse...</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>10 til 30 sekunders klar tale fra én person uden musik eller baggrundsstøj.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>Transskription (de nøjagtige ord i optagelsen)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>Valgfrit til denne model</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>Transskriber automatisk</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>Transskriberer...</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>Transskriberet. Tjek udskriften i forhold til optagelsen.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>Kunne ikke transskribere automatisk. Indtast de ord, du hører.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>Sprog</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>Spare</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>Gem og installer i SAPI</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>Gemt {0}.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>Mine kloner</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>Ingen klonede stemmer endnu.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>Fjerne</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>Fjernede {0}.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>Forhåndsvisning...</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>Hej. Dette er min klonede stemme.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>Stemmemodellen eller optagelsen for denne klon mangler.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>Der er ikke installeret nogen kloningskompatibel stemmemodel.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>Kunne ikke angive kloningskompatible modeller.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>Optagelsen kunne ikke læses.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Arbejder...</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>Den klonede stemme kunne ikke gemmes.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>Download påkrævet ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>Download og brug</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>Klonet · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>Parat</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>Kloning med denne motor er ikke tilgængelig i denne Windows-build.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>Kræver en eksperimentel lokal-motor opbygning.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>Vælg en WAV-optagelse før transskribering.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>Vil du slette denne klon og dens gemte optagelse? Dette fjerner også stemmen fra Windows.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>Slet klon og optagelse</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Ophæve</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>Indstil en stemme</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>Hvilket sprog?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>Vælg en stemme</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>Installerer</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>Din stemme er klar</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>Trin {0} af 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>Færdig</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>Hvilket sprog vil du have din taleapp til at tale?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>Skriv for at finde et sprog</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>Kun sprog med stemmer, der fungerer offline</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>Leder efter stemmer...</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} offline</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>Gratis online</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>Også {0} med en nøgle</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>Stemmer, der har brug for en nøgle (Azure, OpenAI, Google...) sættes op i hovedappen under legitimationsoplysninger.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>Onlinestemmer kunne ikke vises lige nu, så kun offlinestemmer tilbydes. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>Stemmer for {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>Der er endnu ingen stemme at tilbyde for {0}. Tillad onlinestemmer, eller kig i hovedappen.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>Flere stemmer til dette sprog og tjenester, der har brug for en nøgle, er i hovedappen.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>Online · gratis · ingen nøgle</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>Fungerer offline · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>Fungerer offline</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>Installeret</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>Anbefales</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>Højere kvalitet, større og langsommere</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>Lille og hurtig</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>kvinde</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>han-</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>Installer denne stemme</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>Allerede installeret</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>Gør klar...</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>Registrerer VoiceGarden med Windows...</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>Installerer</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>VoiceGarden-adapteren er ikke installeret på denne computer, så en stemme kunne ikke bruges. Kør setup.exe for at installere det, og kom derefter tilbage hertil.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden kunne ikke registreres med Windows. Åbn fanen Fremskreden for at registrere den der.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>Den stemme tilbydes ikke længere.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>stemmen</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} er klar</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>Din stemme er klar</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>I din tale-app skal du vælge stemmen "{0}". Hvis appen allerede var åben, skal du lukke den og åbne den igen, så den kan se den nye stemme.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>Hør det</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>En stemme, der fungerer offline, kan høres, når dens model er på denne computer: efter den er installeret, eller hvis du har valgt den før.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>Vælg en anden stemme</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>Slutte</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>Spring over for nu</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>Hvad dette deler</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>Stemmerne kunne ikke vises: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>Indstil en stemme</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>Vælg et sprog og en stemme, og VoiceGarden installerer det for dig. Det er opsætningen, der kører første gang; den kan til enhver tid køres igen.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>Indstil en stemme</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} offline, ubekræftet</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 offline, ubekræftet</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>Ubekræftet: prøv det og se</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>Indtast noget i {0} for at høre denne stemme</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>Talens køretid har ikke kontrolleret denne stemme, og den læser kun sit eget sprogscript. Hør det med et par ord fra dig, før du installerer det.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>Ubekræftet</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>Talens kørselstid har ikke kontrolleret denne model. Det lyder måske ikke rigtigt: prøv det og se.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>Der er ingen prøvelinje på dette sprog at spille. Hør stemmen i din tale-app.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>Også {0} og {1} mere med en nøgle</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>Afspiller en kort prøve af denne stemme fra TTS Voice Catalog. For at høre den læse dine egne ord, skal du installere den først.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>For at høre denne stemme downloades dens model først: den samme download, som installationen foretager.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>At få stemmen, så den kan høres</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>Vis mere</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>Vis kun de foreslåede</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{0} af de {1} offline stemmer for {2} er angivet her, de bedste først; resten er i hovedappen under Stemmer.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{0} af de {1} offline stemmer for {2} er angivet her. De øvrige er modeller med flere stemmer i, som vælges i hovedappen, under Stemmer.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>Alle {0} offline stemmer for {1}, de foreslåede først.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>De {0} offline stemmer for {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>Den ene offline stemme for {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>Talens runtime kunne ikke levere de udtaledata, som denne stemme har brug for, så den kan ikke installeres herfra endnu.</value>
+  </data>
 </root>

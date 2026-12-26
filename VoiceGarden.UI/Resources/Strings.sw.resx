@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>Onyesha sauti zilizowekwa tu</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>Uondoaji umeghairiwa (ruhusa ya msimamizi imekataliwa) - sauti bado imesakinishwa</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>Thibitisha {0} vitambulisho</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>Thibitisha tokeni ya Hugging Face ya {0}</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>Hakuna injini iliyochaguliwa inayohitaji ufunguo. Ishara iliyo hapa chini ni ya hiari: inafungua sauti zaidi za injini yake. Thamani huhifadhiwa kwenye kompyuta hii pekee.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>Kasi haiwezi kubadilishwa</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>Sauti haiwezi kubadilishwa</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>Muda wa utekelezaji wa hotuba haukuweza kusema ni injini gani zinazofanya kazi bila mtandao, kwa hivyo injini zake za nje ya mtandao hazijaorodheshwa - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>Orodha ya injini za muda wa matumizi ya hotuba haikuweza kusomeka, kwa hivyo injini zake za nje ya mtandao hazijaorodheshwa na injini zake za wingu hutoka kwenye orodha iliyojengewa ndani - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>Hotuba ya nje ya mtandao inayotegemea LLM (lugha 10 pamoja na picha sifuri kutoka kwa rekodi yoyote ya marejeleo). Miundo ya GGUF (~GB 1.6) hupakuliwa unaposakinisha sauti.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>Hotuba ya nje ya mtandao katika lugha 600+ na uundaji wa sauti kutoka klipu ya marejeleo. Miundo ya GGUF (~GB 1.3) hupakuliwa unaposakinisha sauti.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>Matamshi ya nje ya mtandao yanayoendeshwa kwenye kifaa hiki. Miundo hupakuliwa na kudhibitiwa na injini ya usemi unaposakinisha sauti.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>Matamashi ya nje ya mtandao yanayoendeshwa kwenye kifaa hiki. Mifano hupakuliwa na kusimamiwa na injini ya hotuba wakati wa kufunga sauti; baadhi ya sauti zake zinahitaji tokeni ya Hugging Face (kichupo cha Cheti cha uthibitisho).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Tokeni ya Hugging Face</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>Hiari</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>Hiari: inafungua {1} sauti zaidi za {0}. Mitindo yao imewekwa kwenye lango kwenye Hugging Face: ukubali masharti ya kila modeli kwenye ukurasa wake hapo, kisha weke tokeni.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>Leseni ya sauti hizo: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (si kwa matumizi ya kibiashara)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Weka tokeni ya Hugging Face</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Mtumiaji wa Hugging Face {0}. Ufikiaji wa kila mtindo huangaliwa unapopakuliwa.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face hakukubali tokeni hii</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face hajajibu</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>Hiari</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} sauti zaidi za {0} zinahitaji tokeni ya Hugging Face (kichupo cha Cheti cha uthibitisho).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>Isiyo ya kibiashara</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>Leseni {0}: si ya matumizi ya kibiashara</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>Leseni: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: sauti zake hazikuweza kusomeka kutoka wakati wa utekelezaji wa hotuba - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: muda wa utekelezaji wa hotuba huorodhesha hakuna muundo unaoweza kupakuliwa</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>Ilisasisha {0} sauti zilizosakinishwa hadi umbizo la sauti la muundo wao, ili zicheze kwa kasi inayofaa</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>Onyesha injini za majaribio</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>Chagua injini za kawaida zinazoonekana. Washa injini za majaribio moja moja.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>Majaribio</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>Inatayarisha data ya matamshi...</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>Haikuweza kuandaa data ya matamshi. Angalia muunganisho wako na ujaribu tena.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>Unda au simamia sauti zilizonakiliwa</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>Nakili sauti</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>Tengeneza sauti mpya kutoka kwa rekodi fupi. Kila kitu hukaa kwenye kompyuta hii.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>Sauti mpya iliyonakiliwa</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>Uundaji wa sauti unahitaji muundo wa sauti unaoweza kuiga. Pakua Qwen3-TTS local, PocketTTS au ZipVoice kutoka kwa kichupo cha Sauti kwanza.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>Jina la sauti</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>Mfano wa sauti</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - lafudhi na mtiririko wa usemi vimenakiliwa</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>Jinsi sauti iliyobuniwa inavyozungumza kwa kasi inategemea mtindo wake na kwenye kompyuta yako. PocketTTS ni haraka; mifano ya ZipVoice, Qwen3 na OmniVoice inaweza kuwa polepole sana.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>Rekodi ya kumbukumbu</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>Chagua rekodi ya .wav</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>Vinjari...</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>Sekunde 10 hadi 30 za usemi wazi kutoka kwa mtu mmoja, bila muziki au kelele ya chinichini.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>Nakala (maneno halisi katika rekodi)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>Hiari kwa mtindo huu</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>Nakili kiotomatiki</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>Inanukuu...</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>Imenakiliwa. Angalia manukuu dhidi ya rekodi.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>Haikuweza kunukuu kiotomatiki. Andika maneno unayosikia.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>Lugha</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>Hifadhi</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>Hifadhi na usakinishe kwa SAPI</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>Imehifadhiwa {0}.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>Sauti zangu zilizonakiliwa</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>Bado hakuna sauti zilizonakiliwa.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>Ondoa</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>Imeondolewa {0}.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>Inakagua...</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>Habari. Hii ni sauti yangu iliyoumbwa.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>Muundo wa sauti au rekodi ya clone hii haipo.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>Hakuna modeli ya sauti inayoweza kuiga iliyosakinishwa.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>Haikuweza kuorodhesha miundo inayoweza kuiga.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>Rekodi haikuweza kusomeka.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Inafanya kazi...</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>Sauti iliyoigwa haikuweza kuhifadhiwa.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>Upakuaji unahitajika ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>Pakua na utumie</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>Imenakiliwa · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>Tayari</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>Kuunganisha kwa injini hii hakupatikani katika muundo huu wa Windows.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>Inahitaji muundo wa majaribio wa injini ya ndani.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>Chagua rekodi ya WAV kabla ya kunukuu.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>Je, ungependa kufuta nakala hii na rekodi yake iliyohifadhiwa? Hii pia huondoa sauti kutoka kwa Windows.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>Futa clone na kurekodi</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Ghairi</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>Weka sauti</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>Lugha gani?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>Chagua sauti</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>Inasakinisha</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>Sauti yako iko tayari</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>Hatua ya {0} kati ya 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>Imekamilika</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>Je, ungependa programu yako ya hotuba izungumze lugha gani?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>Andika ili kupata lugha</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>Lugha zilizo na sauti zinazofanya kazi nje ya mtandao pekee</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>Inatafuta sauti...</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} nje ya mtandao</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>Nje ya mtandao</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>Bure mtandaoni</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>Pia {0}, na ufunguo</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>Sauti zinazohitaji ufunguo (Azure, OpenAI, Google…) huwekwa katika programu kuu, chini ya Cheti cha uthibitisho.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>Sauti za mtandaoni hazikuweza kuorodheshwa sasa hivi, kwa hivyo ni zile za nje ya mtandao pekee ndizo zinazotolewa. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>Sauti za {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>Bado hakuna sauti ya kutoa kwa {0}. Ruhusu sauti za mtandaoni, au angalia katika programu kuu.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>Sauti zaidi za lugha hii na huduma zinazohitaji ufunguo ziko kwenye programu kuu.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>Mtandaoni · bila malipo · hakuna ufunguo</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>Inafanya kazi nje ya mtandao · MB {0:N0}</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>Inafanya kazi nje ya mtandao</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>Nje ya mtandao</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>Mtandaoni</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>Imesakinishwa</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>Imependekezwa</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>Ubora wa juu, kubwa na polepole</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>Ndogo na haraka</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>kike</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>kiume</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>Sakinisha sauti hii</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>Tayari imewekwa</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>Inajitayarisha...</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>Inasajili VoiceGarden kwa Windows...</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>Inasakinisha</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>Adapta ya VoiceGarden haijasakinishwa kwenye kompyuta hii, kwa hivyo sauti haikuweza kutumika. Endesha setup.exe ili kuisakinisha, kisha urudi hapa.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden haikuweza kusajiliwa na Windows. Fungua kichupo cha Advanced ili kukisajili hapo.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>Sauti hiyo haitolewi tena.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>sauti</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} iko tayari</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>Sauti yako iko tayari</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>Katika programu yako ya matamshi, chagua sauti "{0}". Ikiwa programu ilikuwa tayari imefunguliwa, ifunge na uifungue tena ili iweze kuona sauti mpya.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>Sikia</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>Sauti inayofanya kazi nje ya mtandao inaweza kusikika modeli yake inapokuwa kwenye kompyuta hii: baada ya kuisakinisha, au ikiwa umeichagua hapo awali.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>Chagua sauti nyingine</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>Maliza</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>Ruka kwa sasa</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>Hii inashiriki nini</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>Sauti hazikuweza kuorodheshwa: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>Weka sauti</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>Chagua lugha na sauti, na VoiceGarden inasakinisha kwa ajili yako. Ni usanidi unaoendesha mara ya kwanza; inaweza kuendeshwa tena wakati wowote.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>Weka sauti</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} nje ya mtandao, haijathibitishwa</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 nje ya mtandao, haijathibitishwa</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>Haijathibitishwa: ijaribu na uone</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>Andika kitu katika {0} ili kusikia sauti hii</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>Muda wa utekelezaji wa hotuba haujaangalia sauti hii, na inasoma hati yake ya lugha pekee. Isikilize na maneno yako machache kabla ya kuisakinisha.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>Haijathibitishwa</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>Muda wa utekelezaji wa hotuba haujaangalia muundo huu. Inaweza isisikike sawa: jaribu na uone.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>Hakuna sampuli ya mstari katika lugha hii ya kucheza. Sikia sauti katika programu yako ya matamshi.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>Pia {0} na {1} zaidi, na ufunguo</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>Hucheza sampuli fupi ya sauti hii kutoka kwa TTS Voice Catalog. Ili kuisikia ikisoma maneno yako mwenyewe, isakinishe kwanza.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>Ili kusikia sauti hii, muundo wake unapakuliwa kwanza: upakuaji sawa na ule wa kuisakinisha.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>Kupata sauti ili iweze kusikika</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>Onyesha zaidi</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>Onyesha yale yaliyopendekezwa pekee</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{0} kati ya {1} sauti za nje ya mtandao za {2} zimeorodheshwa hapa, bora zaidi kwanza; zilizosalia ziko kwenye programu kuu, chini ya Sauti.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{0} kati ya {1} sauti za nje ya mtandao za {2} zimeorodheshwa hapa. Nyingine ni mifano iliyo na sauti kadhaa ndani yao, ambazo huchaguliwa katika programu kuu, chini ya Sauti.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>Sauti {0} zote za nje ya mtandao za {1}, zilizopendekezwa kwanza.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>Sauti {0} za nje ya mtandao za {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>Sauti moja ya nje ya mtandao ya {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>Muda wa utekelezaji wa hotuba haukuweza kutoa data ya matamshi ambayo sauti hii inahitaji, kwa hivyo haiwezi kusakinishwa kutoka hapa bado.</value>
+  </data>
 </root>
