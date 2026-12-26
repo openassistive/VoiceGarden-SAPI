@@ -69,12 +69,5 @@ public class AccessibilityMarkupTests
             .Select(f => (f, XDocument.Load(f, LoadOptions.SetLineInfo)));
     }
 
-    private static string RepoRoot()
-    {
-        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
-        {
-            if (File.Exists(Path.Combine(dir.FullName, "VoiceGarden.UI", "VoiceGarden.UI.csproj"))) return dir.FullName;
-        }
-        throw new DirectoryNotFoundException("the repository root, looked for from " + AppContext.BaseDirectory);
-    }
+    private static string RepoRoot() => RepoPaths.Root();
 }

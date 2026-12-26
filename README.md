@@ -212,6 +212,15 @@ dotnet test VoiceGarden.UI.UITests\VoiceGarden.UI.UITests.csproj # the views, bu
 .\scripts\test-rust-abi.ps1                                     # export/ABI canary check incl. negative control
 ```
 
+### Strings in other languages
+Every string the interface shows is in `VoiceGarden.UI/Resources/Strings.resx` and in one more file per language, `Strings.<lang>.resx` — 36 of them. `LocalizationTests` fails while any language lacks one, so a gap is seen when it opens rather than months later. To close it:
+```powershell
+npm i -g @parvineyvazov/json-translator          # once
+pwsh -File scripts\translate-strings.ps1         # every language that lacks anything
+pwsh -File scripts\translate-strings.ps1 -CheckOnly -Languages de,fr   # to look, or for some of them
+```
+It sends only the distinct texts that are lacking, one request each, through the tool's free modules — Google first, another if a request fails — and writes them into the files in their own style. A machine translation is a first draft: read the languages you know, and keep to the terms the file already uses. When it has written them it lists what to look at: a string with a name in it (the tool translates "Hugging Face" and "TTS Voice Catalog" by what the words mean), one whose English puts `{1}` before `{0}`, one that sends the reader to a tab — the sentence must call the tab what the tab's own title calls it — and one with a run of English left inside it.
+
 ### Synthesis pipeline (no engine, no SAPI)
 ```powershell
 .\scripts\test-synthesis-pipeline.ps1   # text cut into sentences; audio and word events in order
