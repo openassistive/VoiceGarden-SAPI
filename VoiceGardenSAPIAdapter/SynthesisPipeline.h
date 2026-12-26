@@ -166,6 +166,20 @@ namespace SynthesisPipeline
 		return pieceEnd;
 	}
 
+	// No word event may point past the text the application gave. `at` and
+	// `len` are an event's place in that text and `size` the text's length:
+	// an event that begins at or past its end is dropped, and one that runs
+	// past it is cut back to the end. An event whose place overruns the text
+	// is the kind that has crashed .NET hosts.
+	inline bool KeepWithinText(size_t& at, size_t& len, size_t size)
+	{
+		if (at >= size)
+			return false;
+		if (len > size - at)
+			len = size - at;
+		return len > 0;
+	}
+
 	// The piece that starts at `start`: its first sentence, and the short
 	// sentences after it while the piece is still under kMinPieceChars, so
 	// that "Yes. No. Maybe." is not three pieces of next to nothing.

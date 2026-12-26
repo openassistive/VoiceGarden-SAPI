@@ -243,6 +243,34 @@ namespace
 		Check(!HandedInOneGo(100, 1100, second, second), "a second of audio handed over as it was made is not");
 	}
 
+	// What becomes of a word event whose place runs past the text. The places
+	// are as the runtime reported them, through its 1.22.1 and 1.22.2, read as
+	// characters: it counts them in UTF-8 bytes, so in a language with many
+	// accented letters they run on.
+	void TestKeepWithinText()
+	{
+		using SynthesisPipeline::KeepWithinText;
+
+		const std::wstring viet = L"Xin ch\u00E0o, t\u00F4i r\u1EA5t vui \u0111\u01B0\u1EE3c g\u1EB7p b\u1EA1n.";
+		Check(viet.size() == 35,
+			"the Vietnamese sentence is 35 characters; the runtime reports its last two words at 35 and 41, in bytes");
+
+		size_t at = 35, n = 5;
+		Check(!KeepWithinText(at, n, viet.size()),
+			"an event placed at the end of the text, \"g\u1EB7p\" of the Vietnamese sentence, is dropped");
+		at = 41; n = 6;
+		Check(!KeepWithinText(at, n, viet.size()), "and one past the end, \"b\u1EA1n.\"");
+		at = 33; n = 6;
+		Check(KeepWithinText(at, n, viet.size()) && n == 2, "an event that runs past the end is cut back to it");
+		at = 10; n = 3;
+		Check(KeepWithinText(at, n, viet.size()) && at == 10 && n == 3, "one well inside is as it was");
+		at = 5; n = 1;
+		Check(!KeepWithinText(at, n, 5), "one that begins at the end of a text is dropped");
+		at = 4; n = 0;
+		Check(!KeepWithinText(at, n, 5), "and one of no length, the kind that has crashed .NET hosts");
+		at = 0; n = 5;
+		Check(KeepWithinText(at, n, 5), "a whole text is an event");
+	}
 	SPEVENT WordEvent(ULONG offset)
 	{
 		SPEVENT ev{};
@@ -474,6 +502,7 @@ int main()
 	TestPieces();
 	TestFirstPiece();
 	TestHandedInOneGo();
+	TestKeepWithinText();
 	TestAssembler();
 	TestQueue();
 	std::printf("%s: %d failure(s)\n", g_failures == 0 ? "PASS" : "FAIL", g_failures);
