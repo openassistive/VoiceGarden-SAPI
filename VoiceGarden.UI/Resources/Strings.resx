@@ -809,6 +809,9 @@
   <data name="CloneBadRecording" xml:space="preserve">
     <value>The recording could not be read.</value>
   </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Working…</value>
+  </data>
   <data name="CloneSaveFailed" xml:space="preserve">
     <value>The cloned voice could not be saved.</value>
   </data>
