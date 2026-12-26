@@ -1,5 +1,34 @@
 # Release Notes
 
+## What's New in v0.9.3
+
+The speech runtime is 1.22.2. A Pocket TTS voice no longer reads one word for forty seconds; Vietnamese, Lithuanian and Gujarati voices install and speak; Cantonese and voices in five more languages read numbers written as figures; and no word is reported past the end of the text. It contains everything in v0.9.2 as well.
+
+### A One-Word Message on Pocket TTS Voices
+- **"Hello" is no longer read for forty seconds.** A Pocket TTS voice, given one word with no full stop after it, read for forty seconds as often as not: in 10 of 20 tries on the runtime v0.9.2 carries. It was found while checking this release, and the runtime's authors mended it in their 1.22.2 ([AACTools/rust-tts-wrapper#229](https://github.com/AACTools/rust-tts-wrapper/issues/229)). Measured on it: not once in 80 tries on each of the two Pocket TTS voices, "Hello!" and "Yes please" among them. A bare "Hello" now takes half a second
+
+### Word Highlighting
+- **No word is reported past the end of the text.** The highlighting a speech program gives each word is placed by a count the runtime makes in bytes. In a language with many accented letters, Vietnamese among them, the last words of a sentence were counted past the end of the text. Such an event is now left out: a word event with nothing to point at crashed Grid 3 once. Where the count has run too far to find the word, its highlight is missed rather than misplaced. Placing it rightly is left for another release
+
+### Vietnamese, Lithuanian and Gujarati Voices
+- **Vietnamese offline voices install, and the three the quick start offers all speak.** In v0.9.2 they were offered and could not be installed. In all, six Vietnamese Piper voices install and read, each said Unverified
+- **A seventh Vietnamese voice reads whole:** Mimic3 Vais1000. It gave no sound for ten of eighteen everyday words; all eighteen speak now ([AACTools/rust-tts-wrapper#227](https://github.com/AACTools/rust-tts-wrapper/issues/227)). The quick start does not list it: a language is shown at most three unverified voices, and it is the fourth. It installs by its model's name
+- **Lithuanian voices install and speak:** Reginute1 and Ingute, each said Unverified. In v0.9.2 they could not be installed
+- **A Gujarati voice installs and reads whole:** Mimic3 Cmu, said Unverified. In v0.9.2 it could not be installed
+- **A number written as a figure is read** in Kurdish, Tswana, Vietnamese, Lithuanian and Gujarati voices, where the runtime left it out before. Measured, not listened to: "I have 3 dogs" takes as long as "I have three dogs" on them, and on a German voice a date in figures takes as long as the same date in words
+
+### Cantonese
+- **A Cantonese voice is checked by the runtime, and recommended: Xiaomaiiwn, 103 MB.** It reads, and needs no pronunciation data. In v0.9.2 it was offered as unverified and could not be installed
+- **It reads a number written as a figure.** "3" was skipped where "三" is read. Measured, "我有3隻狗。" takes as long as the same sentence in words, and so does a date in figures ([AACTools/rust-tts-wrapper#228](https://github.com/AACTools/rust-tts-wrapper/issues/228))
+
+### Not Yet
+- **One Chinese voice makes no sound.** Piper Huayan, which the quick start lists second for Chinese, gives no audio for any text tried, though it downloads without error. Chaowen, which is recommended, and Xiao Ya both speak, and read figures. With the runtime's authors ([AACTools/rust-tts-wrapper#231](https://github.com/AACTools/rust-tts-wrapper/issues/231))
+- **The bilingual Kokoro voice for Chinese and English leaves figures out.** "我有3隻狗。" loses its 3, and so does "I have 3 dogs." It is offered as checked by the runtime ([AACTools/rust-tts-wrapper#232](https://github.com/AACTools/rust-tts-wrapper/issues/232))
+- **eSpeak is in the runtime, and not offered here.** The runtime can now speak with eSpeak without being set up. VoiceGarden lists no eSpeak voice yet
+
+### Pronunciation Data
+- **The dictionaries for German, Persian and French know more words**, from the runtime's new pronunciation data. By its makers' own account, their guesses for German words they do not know came out right less often than before: 86% against 92.5% in their test
+
 ## What's New in v0.9.2
 
 The speech runtime is 1.21.8. Phonon, Piper, MMS and Coqui voices start speaking sooner; five more offline voices are checked and install straight; and every voice has a name, in the quick start and in your speech app. One thing is worse, for Vietnamese, and is said below. It contains everything in v0.9.1 as well.
