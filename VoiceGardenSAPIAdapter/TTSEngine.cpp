@@ -1395,20 +1395,25 @@ bool CTTSEngine::InitRustTtsVoice(ISpDataKey* pConfigKey)
                 sapiLen = static_cast<ULONG>(charLen);
                 MapTextOffset(ssmlOffset, sapiLen);
                 sapiOffset = ssmlOffset;
+                emit = true;
             }
             else
             {
                 // Plain-text mode: offsets index the piece, which begins at
-                // m_pieceStart in the text of the utterance.
+                // m_pieceStart in the text of the utterance. The runtime
+                // counts them in UTF-8 bytes (tts_wrapper.h, CBoundaryCb).
                 size_t at = m_pieceStart + static_cast<size_t>(charOffset);
                 size_t len = static_cast<size_t>(charLen);
-                // The place reported must hold the word. When it does not — a
-                // provider's offsets run on past a comma — the word is taken
-                // where it is, a few characters on, so that what the event
-                // points at is the word and not the space before it.
-                if (word && *word)
+                std::wstring wordW = word && *word ? UTF8ToWString(word) : L"";
+                // The place reported must hold the word. Often it does not:
+                // the runtime counts the place in UTF-8 bytes and this text
+                // is read in characters, so every accented letter before a
+                // word moves its place on by one or two. The word is then
+                // taken where it is, when that is within reach, so that what
+                // the event points at is the word and not the space before
+                // it. Beyond reach, the event keeps the place reported.
+                if (!wordW.empty())
                 {
-                    const std::wstring wordW = UTF8ToWString(word);
                     const std::wstring& text = m_plainSpeakText;
                     if (at > text.size() || at + len > text.size() || text.compare(at, len, wordW) != 0)
                     {
@@ -1421,10 +1426,17 @@ bool CTTSEngine::InitRustTtsVoice(ISpDataKey* pConfigKey)
                         }
                     }
                 }
-                sapiOffset = TranslateOffset(static_cast<ULONG>(at));
-                sapiLen = static_cast<ULONG>(len);
+                // And no event points past the text, wherever its place came
+                // out: in a language with many accented letters the last
+                // words' places run past the end. Losing a highlight is better
+                // than an event that overruns the text.
+                if (SynthesisPipeline::KeepWithinText(at, len, m_plainSpeakText.size()))
+                {
+                    sapiOffset = TranslateOffset(static_cast<ULONG>(at));
+                    sapiLen = static_cast<ULONG>(len);
+                    emit = true;
+                }
             }
-            emit = true;
         }
         else if (word && *word && !m_plainSpeakText.empty())
         {
