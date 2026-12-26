@@ -1,5 +1,20 @@
 # Release Notes
 
+## What's New in v0.9.4
+
+The speech runtime is 1.22.3. Two Chinese voices that were not right in v0.9.3 are mended: one speaks that said nothing, and one reads numbers written as figures. It contains everything in v0.9.3 as well.
+
+### Chinese Voices
+- **Piper Huayan speaks.** In v0.9.3 it gave no sound for any text, though the quick start listed it as checked. The runtime now reads it through the Mandarin pronunciation data. Measured, not listened to: eleven sentences, a figure, a date, an age, a decimal and a percentage among them, each as long as the same sentence in words. Until the runtime's authors have listened to it and passed it, the quick start shows it as Unverified, third of the three it lists for Chinese ([AACTools/rust-tts-wrapper#231](https://github.com/AACTools/rust-tts-wrapper/issues/231))
+- **The bilingual Kokoro voice for Chinese and English reads a number written as a figure.** In v0.9.3 "我有3隻狗。" lost its 3, and so did "I have 3 dogs." Measured now: a sentence with a figure takes the same time as the same sentence in words ([AACTools/rust-tts-wrapper#232](https://github.com/AACTools/rust-tts-wrapper/issues/232))
+- **Chaowen, which the quick start recommends for Chinese, and Xiao Ya read as before**
+
+### Polish
+- **A Piper voice called Bass is gone from the list**, in all three of its forms. Its files had been removed where they were kept, so it could not be downloaded. Darkman and Gosia, which the quick start lists for Polish, are not affected
+
+### Pronunciation Data
+- **A Mandarin Chinese dictionary is published:** 274,813 words, in traditional and simplified writing, from Wiktionary, CC-CEDICT and Unihan. It is what reads the Huayan voice. The other dictionaries are as in v0.9.3
+
 ## What's New in v0.9.3
 
 The speech runtime is 1.22.2. A Pocket TTS voice no longer reads one word for forty seconds; Vietnamese, Lithuanian and Gujarati voices install and speak; Cantonese and voices in five more languages read numbers written as figures; and no word is reported past the end of the text. It contains everything in v0.9.2 as well.
