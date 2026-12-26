@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>Ipakita lamang ang mga naka-install na boses</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>Kinansela ang pag-alis (tinanggihan ang pahintulot ng admin) - naka-install pa rin ang boses</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>I-verify ang {0} na mga kredensyal</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>I-verify ang Hugging Face token ng {0}</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>Walang napiling makina ang nangangailangan ng susi. Opsyonal ang token sa ibaba: nagbubukas ito ng mas maraming boses ng makina nito. Ang mga halaga ay naka-save sa computer na ito lamang.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>Hindi mababago ang bilis</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>Hindi mababago ang pitch</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>Hindi masabi ng speech runtime kung aling mga engine ang gumagana nang walang internet, kaya hindi nakalista ang mga offline engine nito - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>Ang listahan ng engine ng speech runtime ay hindi mabasa, kaya ang mga offline na makina nito ay hindi nakalista at ang mga cloud engine nito ay nagmula sa isang built-in na listahan - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>Offline na LLM-based na pagsasalita (10 wika at zero-shot mula sa anumang reference recording). Ang mga modelo ng GGUF (~1.6 GB) ay dina-download kapag nag-install ka ng boses.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>Offline na pagsasalita sa 600+ wika na may voice cloning mula sa isang reference clip. Ang mga modelo ng GGUF (~1.3 GB) ay dina-download kapag nag-install ka ng boses.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>Offline na pagsasalita na tumatakbo sa device na ito. Ang mga modelo ay dina-download at pinamamahalaan ng speech engine kapag nag-install ka ng boses.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>Offline na pagsasalita na tumatakbo sa device na ito. Ang mga modelo ay dina-download at pinamamahalaan ng speech engine kapag nag-install ka ng boses; ang ilan sa mga boses nito ay nangangailangan ng Hugging Face token (tab na Mga Kredensyal).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face token</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>Opsyonal</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>Opsyonal: nagbubukas ito ng {1} pang boses ng {0}. Ang kanilang mga modelo ay naka-gate sa Hugging Face: tanggapin ang mga tuntunin ng bawat modelo sa pahina nito doon, pagkatapos ay maglagay ng token.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>Lisensya ng mga boses na iyon: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (hindi para sa komersyal na paggamit)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Maglagay ng Hugging Face token</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Hugging Face user {0}. Sinusuri ang access ng bawat modelo kapag na-download ito.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hindi tinanggap ni Hugging Face ang token na ito</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hindi sumagot si Hugging Face</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>Opsyonal</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} higit pang boses ng {0} ang nangangailangan ng Hugging Face token (tab na Mga Kredensyal).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>Di-komersyal</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>Lisensya {0}: hindi para sa komersyal na paggamit</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>Lisensya: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: hindi mabasa ang mga boses nito mula sa runtime ng pagsasalita - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: ang speech runtime ay naglilista ng walang nada-download na modelo para dito</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>Na-update ang {0} na mga naka-install na boses sa format ng audio ng kanilang modelo, kaya tumutugtog sila sa tamang bilis</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>Ipakita ang mga pang-eksperimentong makina</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>Pumili ng mga nakikitang karaniwang makina. Paganahin ang mga pang-eksperimentong makina nang paisa-isa.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>Pang-eksperimento</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>Inihahanda ang data ng pagbigkas...</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>Hindi makapaghanda ng data ng pagbigkas. Suriin ang iyong koneksyon at subukang muli.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>Gumawa o mamahala ng mga clone</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>I-clone ang isang boses</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>Gumawa ng bagong boses mula sa isang maikling recording. Nananatili ang lahat sa computer na ito.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>Bagong na-clone na boses</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>Ang pag-clone ng boses ay nangangailangan ng modelo ng boses na may kakayahang mag-clone. I-download muna ang Qwen3-TTS local, PocketTTS o ZipVoice mula sa tab na Mga tinig.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>Pangalan ng boses</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>Modelo ng boses</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - na-clone ang accent at prosody</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>Kung gaano kabilis magsalita ang isang naka-clone na boses ay depende sa modelo nito at sa iyong computer. Mabilis ang PocketTTS; ang ZipVoice, Qwen3 at OmniVoice na mga modelo ay maaaring maging kapansin-pansing mas mabagal.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>Pag-record ng sanggunian</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>Pumili ng .wav recording</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>Mag-browse…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>10 hanggang 30 segundo ng malinaw na pananalita mula sa isang tao, na walang musika o ingay sa background.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>Transcript (ang eksaktong mga salita sa recording)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>Opsyonal para sa modelong ito</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>Awtomatikong i-transcribe</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>Tina-transcribe...</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>Na-transcribe. Suriin ang transcript laban sa pag-record.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>Hindi awtomatikong makapag-transcribe. I-type ang mga salitang naririnig mo.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>Wika</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>I-save</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>I-save at i-install sa SAPI</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>Nai-save ang {0}.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>Mga clone ko</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>Wala pang naka-clone na boses.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>Alisin</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>Inalis ang {0}.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>Tini-preview…</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>Hello. Ito ang aking cloned voice.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>Nawawala ang voice model o recording para sa clone na ito.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>Walang naka-install na modelo ng boses na may kakayahang mag-clone.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>Hindi mailista ang mga modelong may kakayahang mag-clone.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>Hindi mabasa ang recording.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Nagtatrabaho…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>Hindi ma-save ang naka-clone na boses.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>Kinakailangan ang pag-download ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>I-download at gamitin</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>Na-clone · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>handa na</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>Ang pag-clone gamit ang engine na ito ay hindi magagamit sa Windows build na ito.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>Nangangailangan ng pang-eksperimentong local-engine build.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>Pumili ng WAV recording bago i-transcribe.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>I-delete ang clone na ito at ang naka-save na recording nito? Ina-uninstall din nito ang boses mula sa Windows.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>Tanggalin ang clone at pag-record</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Kanselahin</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>Mag-set up ng boses</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>Aling wika?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>Pumili ng boses</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>Pag-install</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>Handa na ang boses mo</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>Hakbang {0} ng 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>Tapos na</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>Aling wika ang gusto mong gamitin ng iyong speech app?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>Mag-type para maghanap ng wika</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>Mga wika lamang na may mga boses na gumagana offline</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>Naghahanap ng mga boses...</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} offline</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>Libreng online</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>Gayundin ang {0}, na may susi</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>Ang mga boses na nangangailangan ng key (Azure, OpenAI, Google...) ay naka-set up sa pangunahing app, sa ilalim ng Mga Kredensyal.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>Hindi mailista ang mga online na boses ngayon lang, kaya mga offline lang ang inaalok. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>Mga boses para kay {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>Wala pang boses na maiaalok para kay {0}. Payagan ang mga online na boses, o tumingin sa pangunahing app.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>Mas maraming boses para sa wikang ito, at mga serbisyong nangangailangan ng susi, ang nasa pangunahing app.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>Online · libre · walang susi</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>Gumagana offline · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>Gumagana offline</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>Naka-install</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>Inirerekomenda</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>Mas mataas na kalidad, mas malaki at mas mabagal</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>Maliit at mabilis</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>babae</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>lalaki</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>I-install ang boses na ito</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>Naka-install na</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>Naghahanda…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>Nirerehistro ang VoiceGarden sa Windows…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>Pag-install</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>Hindi naka-install ang VoiceGarden adapter sa computer na ito, kaya hindi magagamit ang boses. Patakbuhin ang setup.exe para i-install ito, pagkatapos ay bumalik dito.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>Hindi mairehistro ang VoiceGarden sa Windows. Buksan ang tab na Advanced upang irehistro ito doon.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>Hindi na inaalok ang boses na iyon.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>ang boses</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>Ang {0} ay handa na</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>Handa na ang boses mo</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>Sa iyong speech app, piliin ang boses na “{0}”. Kung nakabukas na ang app, isara ito at buksan itong muli para makita nito ang bagong boses.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>Pakinggan mo</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>Ang isang boses na gumagana offline ay maririnig kapag ang modelo nito ay nasa computer na ito: pagkatapos itong ma-install, o kung pinili mo ito dati.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>Pumili ng ibang boses</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>Tapusin</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>Laktawan sa ngayon</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>Ano ang ibinabahagi nito</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>Hindi mailista ang mga boses: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>Mag-set up ng boses</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>Pumili ng wika at boses, at ini-install ito ng VoiceGarden para sa iyo. Ito ang setup na tumatakbo sa unang pagkakataon; maaari itong patakbuhin muli anumang oras.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>Mag-set up ng boses</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} offline, hindi na-verify</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 offline, hindi na-verify</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>Hindi na-verify: subukan ito at tingnan</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>Mag-type ng isang bagay sa {0} para marinig ang boses na ito</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>Hindi nasuri ng speech runtime ang boses na ito, at nagbabasa lang ito ng sarili nitong script ng wika. Pakinggan ito gamit ang ilang mga salita mo bago mo ito i-install.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>Hindi na-verify</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>Hindi nasuri ng speech runtime ang modelong ito. Maaaring hindi ito tama: subukan ito at tingnan.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>Walang sample na linya sa wikang ito upang i-play. Pakinggan ang boses sa iyong speech app.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>Gayundin ang {0} at {1} higit pa, na may susi</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>Nagpapatugtog ng maikling sample ng boses na ito mula sa TTS Voice Catalog. Para marinig itong magbasa ng sarili mong mga salita, i-install muna ito.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>Para marinig ang boses na ito, dina-download muna ang modelo nito: ang parehong pag-download na ginagawa ng pag-install nito.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>Pagkuha ng boses upang ito ay marinig</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>Magpakita ng higit pa</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>Ipakita lamang ang mga iminungkahing</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{0} sa {1} mga offline na boses para sa {2} ay nakalista dito, ang mga pinakamahusay muna; ang iba ay nasa pangunahing app, sa ilalim ng Mga tinig.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{0} ng {1} offline na boses para sa {2} ay nakalista dito. Ang iba ay mga modelo na may ilang boses, na pinili sa pangunahing app, sa ilalim ng Mga tinig.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>Lahat ng {0} offline na boses para sa {1}, ang mga iminungkahing muna.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>Ang {0} offline na mga boses para kay {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>Ang isang offline na boses para kay {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>Hindi maibigay ng speech runtime ang data ng pagbigkas na kailangan ng boses na ito, kaya hindi pa ito mai-install mula rito.</value>
+  </data>
 </root>

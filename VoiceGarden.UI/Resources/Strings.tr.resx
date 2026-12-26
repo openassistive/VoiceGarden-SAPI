@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>Yalnızca yüklü sesleri göster</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>Kaldırma işlemi iptal edildi (yönetici izni reddedildi) - ses hâlâ yüklü</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>{0} kimlik bilgilerini doğrulayın</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>{0} için Hugging Face jetonunu doğrulayın</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>Seçilen hiçbir motorun anahtara ihtiyacı yoktur. Aşağıdaki jeton isteğe bağlıdır: motorunun daha fazla sesinin kilidini açar. Değerler yalnızca bu bilgisayara kaydedilir.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>Hız değiştirilemez</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>Perde değiştirilemez</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>Konuşma çalışma zamanı hangi motorların internet olmadan çalıştığını söyleyemediğinden çevrimdışı motorları listelenmez - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>Konuşma çalışma zamanının motor listesi okunamadığı için çevrimdışı motorları listelenmiyor ve bulut motorları yerleşik bir listeden geliyor - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>Çevrimdışı LLM tabanlı konuşma (10 dil artı herhangi bir referans kaydından sıfır çekim). Bir ses yüklediğinizde GGUF modelleri (~1,6 GB) indirilir.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>Bir referans klibinden ses klonlamayla 600'den fazla dilde çevrimdışı konuşma. Bir ses yüklediğinizde GGUF modelleri (~1,3 GB) indirilir.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>Bu cihazda çalışan çevrimdışı konuşma. Bir ses yüklediğinizde modeller konuşma motoru tarafından indirilir ve yönetilir.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>Bu cihazda çalışan çevrimdışı konuşma. Bir ses yüklediğinizde modeller konuşma motoru tarafından indirilir ve yönetilir; bazı seslerin Hugging Face jetonuna (Kimlik bilgileri sekmesi) ihtiyacı vardır.</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face jetonu</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>İsteğe bağlı</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>İsteğe bağlı: {0} için {1} sese daha erişim sağlar. Modelleri Hugging Face'te erişime kapatılmıştır: her modelin şartlarını oradaki sayfasında kabul edin, ardından bir jeton girin.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>Bu seslerin lisansı: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (ticari kullanım için değil)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face jetonunu girin</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Hugging Face kullanıcısı {0}. Her modelin erişimi indirilirken kontrol edilir.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face bu jetonu kabul etmedi</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face yanıt vermedi</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>İsteğe bağlı</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} için {0} sesin daha Hugging Face jetonuna ihtiyacı var (Kimlik bilgileri sekmesi).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>Ticari olmayan</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>Lisans {0}: ticari kullanım için değil</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>Lisans: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: sesleri konuşma çalışma zamanından okunamadı - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: konuşma çalışma zamanı, bunun için indirilebilir bir model listelemiyor</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>{0} yüklü ses, modellerinin ses biçimine göre güncellendi, böylece doğru hızda oynatılıyorlar</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>Deneysel motorları göster</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>Görünür standart motorları seçin. Deneysel motorları ayrı ayrı etkinleştirin.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>Deneysel</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>Telaffuz verileri hazırlanıyor…</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>Telaffuz verileri hazırlanamadı. Bağlantınızı kontrol edip tekrar deneyin.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>Klonları oluşturun veya yönetin</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>Bir sesi klonlama</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>Kısa bir kayıttan yeni bir ses oluşturun. Her şey bu bilgisayarda kalıyor.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>Yeni klonlanmış ses</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>Ses klonlama, klonlama özellikli bir ses modeline ihtiyaç duyar. Önce Sesler sekmesinden Qwen3-TTS local, PocketTTS veya ZipVoice'u indirin.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>Ses adı</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>Ses modeli</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - vurgu ve prozodi klonlandı</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>Klonlanmış bir sesin ne kadar hızlı konuştuğu, modeline ve bilgisayarınıza bağlıdır. PocketTTS hızlıdır; ZipVoice, Qwen3 ve OmniVoice modelleri fark edilir derecede daha yavaş olabilir.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>Referans kaydı</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>Bir .wav kaydı seçin</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>Göz at…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>Bir kişinin müzik veya arka plan gürültüsü olmadan 10 ila 30 saniyelik net konuşması.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>Transkript (kayıttaki kelimelerin aynısı)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>Bu model için isteğe bağlı</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>Otomatik olarak metne dönüştür</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>Metne dönüştürülüyor…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>Transkripsiyon yapıldı. Transkripti kayıtla karşılaştırın.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>Otomatik olarak yazıya dökülemedi. Duyduğunuz kelimeleri yazın.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>Kaydetmek</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>SAPI'ye kaydedin ve yükleyin</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>{0} kaydedildi.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>Klonlarım</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>Henüz klonlanmış ses yok.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>Kaldırmak</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>{0} kaldırıldı.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>Önizleniyor…</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>Merhaba. Bu benim klonlanmış sesim.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>Bu klonun ses modeli veya kaydı eksik.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>Klonlama özelliğine sahip ses modeli yüklü değil.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>Klonlama özelliğine sahip modeller listelenemedi.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>Kayıt okunamadı.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Çalışma…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>Klonlanan ses kaydedilemedi.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>İndirme gerekli ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>İndirin ve kullanın</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>Klonlandı · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>Hazır</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>Bu Windows yapısında bu motorla klonlama kullanılamaz.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>Deneysel bir yerel motor yapısı gerektirir.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>Metne dönüştürmeden önce bir WAV kaydı seçin.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>Bu klon ve kayıtlı kaydı silinsin mi? Bu aynı zamanda sesi Windows'tan da kaldırır.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>Klonu ve kaydı sil</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>İptal etmek</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>Ses ayarlama</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>Hangi dil?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>Bir ses seçin</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>Kurulum</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>Sesiniz hazır</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>Adım {0}/3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>Tamamlamak</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>Konuşma uygulamanızın hangi dili konuşmasını istiyorsunuz?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>Dil bulmak için yazın</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>Yalnızca çevrimdışı çalışan sesli diller</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>Sesler aranıyor…</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} çevrimdışı</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>Çevrimdışı</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>Ücretsiz çevrimiçi</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>Ayrıca {0}, anahtarla</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>Anahtar gerektiren sesler (Azure, OpenAI, Google…) ana uygulamada Kimlik Bilgileri altında ayarlanır.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>Çevrimiçi sesler şu anda listelenemediğinden yalnızca çevrimdışı olanlar sunuluyor. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>{0} için sesler</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>Henüz {0} için teklif edilecek bir ses yok. Çevrimiçi seslere izin verin veya ana uygulamaya bakın.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>Bu dil için daha fazla ses ve anahtar gerektiren hizmetler ana uygulamada mevcuttur.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>Çevrimiçi · ücretsiz · anahtar yok</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>Çevrimdışı çalışıyor · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>Çevrimdışı çalışır</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>Çevrimdışı</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>Çevrimiçi</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>Yüklendi</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>Tavsiye edilen</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>Daha yüksek kalite, daha büyük ve daha yavaş</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>Küçük ve hızlı</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>dişi</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>erkek</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>Bu sesi yükle</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>Zaten yüklü</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>Hazırlanıyor…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>VoiceGarden Windows'a kaydediliyor…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>Kurulum</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>VoiceGarden bağdaştırıcısı bu bilgisayarda yüklü olmadığından ses kullanılamadı. Yüklemek için setup.exe'yi çalıştırın ve ardından buraya geri dönün.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden Windows'a kaydedilemedi. Buraya kaydetmek için Gelişmiş sekmesini açın.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>Bu ses artık sunulmuyor.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>ses</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} hazır</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>Sesiniz hazır</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>Konuşma uygulamanızda “{0}” sesini seçin. Uygulama zaten açıksa, yeni sesi görmesi için kapatıp tekrar açın.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>Duy onu</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>Çevrimdışı çalışan bir ses, modeli bu bilgisayara yüklendikten sonra, yüklendikten sonra veya daha önce seçmişseniz duyulabilir.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>Başka bir ses seç</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>Sona ermek</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>Şimdilik atla</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>Bunun paylaştığı şey</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>Sesler listelenemedi: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>Ses ayarlama</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>Bir dil ve ses seçtiğinizde VoiceGarden bunu sizin için yükler. İlk kez çalışan kurulumdur; herhangi bir zamanda tekrar çalıştırılabilir.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>Ses ayarlama</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} çevrimdışı, doğrulanmamış</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 çevrimdışı, doğrulanmamış</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>Doğrulanmadı: deneyin ve görün</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>Bu sesi duymak için {0}'a bir şeyler yazın</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>Konuşma çalışma zamanı bu sesi denetlemedi ve yalnızca kendi dil komut dosyasını okuyor. Kurulumdan önce birkaç kelimenizle dinleyin.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>Doğrulanmamış</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>Konuşma çalışma zamanı bu modeli kontrol etmedi. Kulağa doğru gelmeyebilir: Deneyin ve görün.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>Bu dilde oynatılacak örnek satır yok. Konuşma uygulamanızda sesi duyun.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>Ayrıca {0} ve {1} tane daha, anahtarla birlikte</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>Bu sesin TTS Voice Catalog'dan kısa bir örneğini çalar. Kendi kelimelerinizi okuduğunu duymak için önce onu yükleyin.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>Bu sesi duymak için önce modeli indirilir: kurulumun yaptığı indirmenin aynısı.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>Sesi duyulabilecek şekilde almak</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>Daha fazlasını göster</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>Yalnızca önerilenleri göster</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{2} için {1} çevrimdışı sesten {0} tanesi, en iyileri ilk sırada olmak üzere burada listelenmiştir; geri kalanı ana uygulamada Sesler altında.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{2} için {1} çevrimdışı sesten {0} tanesi burada listeleniyor. Diğerleri, ana uygulamada Sesler altında seçilen, içinde birden fazla ses bulunan modellerdir.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>{1} için tüm {0} çevrimdışı ses, önce önerilenler.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>{1} için {0} çevrimdışı sesleri.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>{0} için tek çevrimdışı ses.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>Konuşma çalışma zamanı bu sesin ihtiyaç duyduğu telaffuz verilerini sağlayamadığından henüz buradan yüklenemiyor.</value>
+  </data>
 </root>

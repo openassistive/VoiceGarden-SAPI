@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 
@@ -10,6 +11,23 @@ public partial class VoicesView : UserControl
     {
         InitializeComponent();
         AvaloniaXamlLoader.Load(this);
+
+        // Ahead of the list's own key handling: a row's Space is its check box's.
+        AddHandler(KeyDownEvent, OnVoiceKeyDown, RoutingStrategies.Tunnel);
+    }
+
+    /// <summary>
+    /// Space on a row ticks its check box. The voices are a list, and in a list a row takes the focus:
+    /// Space would be the list's own "select this row", where the check box inside the row is what a
+    /// user means by it (issue #8). So Space is taken here, before the list sees it. The arrow keys
+    /// still move from row to row, and the mouse is untouched.
+    /// </summary>
+    private void OnVoiceKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Space || e.KeyModifiers != KeyModifiers.None) return;
+        if (e.Source is not ListBoxItem { DataContext: ViewModels.VoiceEntry voice }) return;
+        voice.IsSelected = !voice.IsSelected;
+        e.Handled = true;
     }
 
     /// <summary>

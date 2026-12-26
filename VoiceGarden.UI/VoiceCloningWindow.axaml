@@ -141,7 +141,8 @@
                     <!-- Actions -->
                     <Grid ColumnDefinitions="Auto, Auto, *, Auto">
                         <ProgressBar Grid.Column="0" IsIndeterminate="True" IsVisible="{Binding IsBusy}"
-                                     Width="80" Height="16" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                                     Width="80" Height="16" VerticalAlignment="Center" Margin="0,0,12,0"
+                                     AutomationProperties.Name="{lang:Localize CloneWorking}"/>
                         <Button Grid.Column="1" Content="{lang:Localize CloneSave}" Classes="Secondary"
                                  Command="{Binding SaveCommand}" IsEnabled="{Binding CanSave}" Padding="18,8"
                                 AutomationProperties.Name="{lang:Localize CloneSave}"/>

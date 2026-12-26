@@ -1,5 +1,9 @@
 # Scripts
 
+## Strings
+
+- `scripts/translate-strings.ps1`: translates the strings each `Strings.<lang>.resx` lacks and writes them in. `-CheckOnly` looks without writing; `-Languages de,fr` narrows it. Needs `npm i -g @parvineyvazov/json-translator` once. Afterwards it lists the strings to read by hand: those with a name in it, those where the English puts `{1}` before `{0}`, those that send the reader to a tab (they must call it what the tab's title does in that language), and those with a run of English left inside.
+
 ## Core scripts (keep)
 
 - `build-all.ps1` (repo root): local build + packaging + verification flow.

@@ -430,7 +430,7 @@
     <value>Elke kwaliteit</value>
   </data>
   <data name="FilterCredentials" xml:space="preserve">
-    <value>Referenties</value>
+    <value>Inloggegevens</value>
   </data>
   <data name="FilterCredsNeeded" xml:space="preserve">
     <value>Sleutel nodig</value>
@@ -469,7 +469,7 @@
     <value>Stemmen laden</value>
   </data>
   <data name="NextCredentials" xml:space="preserve">
-    <value>Volgende: Referenties</value>
+    <value>Volgende: Inloggegevens</value>
   </data>
   <data name="NextVoices" xml:space="preserve">
     <value>Volgende: Stemmen</value>
@@ -511,7 +511,7 @@
     <value>Krijg je stemmen</value>
   </data>
   <data name="TabCredentials" xml:space="preserve">
-    <value>Referenties</value>
+    <value>Inloggegevens</value>
   </data>
   <data name="TabCredentialsCount" xml:space="preserve">
     <value>{0} motoren hebben sleutels nodig</value>
@@ -520,7 +520,7 @@
     <value>niet nodig</value>
   </data>
   <data name="TabCredentialsTitle" xml:space="preserve">
-    <value>Referenties</value>
+    <value>Inloggegevens</value>
   </data>
   <data name="TabEngines" xml:space="preserve">
     <value>Spraakmotoren</value>
@@ -577,7 +577,7 @@
     <value>Laden van {0} stemmen voltooid</value>
   </data>
   <data name="VoicesMissingKey" xml:space="preserve">
-    <value>{0}: geen API-sleutel — voeg er een toe in het tabblad Referenties</value>
+    <value>{0}: geen API-sleutel — voeg er een toe in het tabblad Inloggegevens</value>
   </data>
   <data name="VoicesNoEnginesSelected" xml:space="preserve">
     <value>Selecteer eerst minimaal één engine in het tabblad Spraakengines.</value>
@@ -596,5 +596,473 @@
   </data>
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>Alleen geïnstalleerde stemmen tonen</value>
+  </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>Verwijdering geannuleerd (toestemming beheerder geweigerd) - de stem is nog steeds geïnstalleerd</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>Verifieer de inloggegevens van {0}</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>Verifieer de Hugging Face-token van {0}</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>Geen enkele geselecteerde motor heeft een sleutel nodig. Het onderstaande token is optioneel: het ontgrendelt meer stemmen van zijn engine. Waarden worden alleen op deze computer opgeslagen.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>De snelheid kan niet worden gewijzigd</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>De toonhoogte kan niet worden gewijzigd</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>De spraakruntime kan niet zeggen welke zoekmachines werken zonder internet, dus de offline-engines worden niet vermeld - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>De enginelijst van de spraakruntime kan niet worden gelezen, dus de offline-engines worden niet vermeld en de cloud-engines komen uit een ingebouwde lijst - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>Offline op LLM gebaseerde spraak (10 talen plus zero-shot van elke referentie-opname). GGUF-modellen (~1,6 GB) worden gedownload wanneer u een stem installeert.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>Offline spraak in meer dan 600 talen met spraakklonen uit een referentieclip. GGUF-modellen (~1,3 GB) worden gedownload wanneer u een stem installeert.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>Offline spraak die op dit apparaat draait. Modellen worden gedownload en beheerd door de spraakengine wanneer u een stem installeert.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>Offline spraak die op dit apparaat draait. Modellen worden gedownload en beheerd door de spraakengine wanneer u een stem installeert; sommige van zijn stemmen hebben een Hugging Face-token nodig (tabblad Inloggegevens).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face-token</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>Optioneel</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>Optioneel: het ontgrendelt nog {1} stemmen van {0}. Hun modellen zijn beveiligd op Hugging Face: accepteer de voorwaarden van elk model op de bijbehorende pagina en voer vervolgens een token in.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>Licentie van deze stemmen: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (niet voor commercieel gebruik)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Voer een Hugging Face-token in</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Hugging Face-gebruiker {0}. De toegang van elk model wordt gecontroleerd wanneer het wordt gedownload.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face accepteerde dit token niet</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face gaf geen antwoord</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>Optioneel</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>Nog {1} {0}-stemmen hebben een Hugging Face-token nodig (tabblad Inloggegevens).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>Niet-commercieel</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>Licentie {0}: niet voor commercieel gebruik</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>Licentie: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: de stemmen konden niet worden gelezen tijdens de spraakruntime - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: de spraakruntime vermeldt er geen downloadbaar model voor</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>{0} geïnstalleerde stemmen zijn bijgewerkt naar het audioformaat van hun model, zodat ze op de juiste snelheid worden afgespeeld</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>Toon experimentele motoren</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>Selecteer zichtbare standaardmotoren. Schakel experimentele motoren afzonderlijk in.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>Experimenteel</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>Uitspraakgegevens voorbereiden…</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>Kan uitspraakgegevens niet voorbereiden. Controleer uw verbinding en probeer het opnieuw.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>Klonen maken of beheren</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>Kloon een stem</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>Maak van een korte opname een nieuwe stem. Alles blijft op deze computer.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>Nieuwe gekloonde stem</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>Voor het klonen van stemmen is een stemmodel nodig dat geschikt is voor klonen. Download eerst Qwen3-TTS local, PocketTTS of ZipVoice via het tabblad Stemmen.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>Stemnaam</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>Stemmodel</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - accent en prosodie gekloond</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>Hoe snel een gekloonde stem spreekt, hangt af van het model en uw computer. PocketTTS is snel; de ZipVoice-, Qwen3- en OmniVoice-modellen kunnen merkbaar langzamer zijn.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>Referentie-opname</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>Kies een .wav-opname</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>Blader…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>10 tot 30 seconden heldere spraak van één persoon, zonder muziek of achtergrondgeluid.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>Transcriptie (de exacte woorden in de opname)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>Optioneel voor dit model</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>Automatisch transcriberen</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>Transcriberen…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>Getranscribeerd. Controleer het transcript met de opname.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>Kan niet automatisch transcriberen. Typ de woorden die je hoort.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>Redden</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>Opslaan en installeren in SAPI</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>{0} opgeslagen.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>Mijn klonen</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>Nog geen gekloonde stemmen.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>{0} verwijderd.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>Voorbeeld bekijken…</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>Hallo. Dit is mijn gekloonde stem.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>Het stemmodel of de opname voor deze kloon ontbreekt.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>Er is geen stemmodel geïnstalleerd dat geschikt is voor klonen.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>Kan modellen die geschikt zijn voor klonen niet weergeven.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>De opname kon niet worden gelezen.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Werken…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>De gekloonde stem kon niet worden opgeslagen.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>Downloaden vereist ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>Downloaden en gebruiken</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>Gekloond · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>Klonen met deze engine is niet beschikbaar in deze Windows-build.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>Vereist een experimentele lokale engine-build.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>Kies een WAV-opname voordat u gaat transcriberen.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>Deze kloon en de opgeslagen opname verwijderen? Hiermee wordt ook de stem uit Windows verwijderd.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>Kloon en opname verwijderen</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>Stel een stem in</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>Welke taal?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>Kies een stem</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>Installeren</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>Je stem is klaar</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>Stap {0} van 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>Welke taal wilt u dat uw spraak-app spreekt?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>Typ om een ​​taal te vinden</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>Alleen talen met stemmen die offline werken</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>Op zoek naar stemmen...</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} offline</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>Gratis online</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>Ook {0}, met een sleutel</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>Stemmen die een sleutel nodig hebben (Azure, OpenAI, Google…) worden ingesteld in de hoofdapp, onder Inloggegevens.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>Online stemmen konden momenteel niet worden vermeld, dus worden alleen offline stemmen aangeboden. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>Stemmen voor {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>Er is nog geen stem beschikbaar voor {0}. Sta online stemmen toe, of kijk in de hoofdapp.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>Meer stemmen voor deze taal en services waarvoor een sleutel nodig is, bevinden zich in de hoofdapp.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>Online · gratis · geen sleutel</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>Werkt offline · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>Werkt offline</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>Geïnstalleerd</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>Aanbevolen</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>Hogere kwaliteit, groter en langzamer</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>Klein en snel</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>vrouwelijk</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>mannelijk</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>Installeer deze stem</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>Al geïnstalleerd</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>Klaarmaken...</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>VoiceGarden registreren bij Windows…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>Installeren</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>De VoiceGarden-adapter is niet op deze computer geïnstalleerd, waardoor er geen stem kan worden gebruikt. Voer setup.exe uit om het te installeren en kom dan hier terug.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden kan niet worden geregistreerd bij Windows. Open het tabblad Geavanceerd om het daar te registreren.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>Die stem wordt niet meer geboden.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>de stem</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} is klaar</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>Je stem is klaar</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>Kies in uw spraakapp de stem ‘{0}’. Als de app al geopend was, sluit u deze en opent u deze opnieuw zodat deze de nieuwe stem ziet.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>Hoor het</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>Een stem die offline werkt, is te horen zodra het model ervan op deze computer staat: nadat het is geïnstalleerd of als je het eerder hebt gekozen.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>Kies een andere stem</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>Overslaan voor nu</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>Wat dit deelt</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>De stemmen konden niet worden vermeld: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>Stel een stem in</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>Kies een taal en een stem, en VoiceGarden installeert het voor u. Het is de installatie die de eerste keer wordt uitgevoerd; het kan op elk moment opnieuw worden uitgevoerd.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>Stel een stem in</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} offline, niet geverifieerd</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 offline, niet geverifieerd</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>Niet geverifieerd: probeer het en zie</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>Typ iets in {0} om deze stem te horen</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>De spraakruntime heeft deze stem niet gecontroleerd en leest alleen het eigen taalscript. Hoor het met een paar woorden van u voordat u het installeert.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>Niet geverifieerd</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>De spraakruntime heeft dit model niet gecontroleerd. Het klinkt misschien niet goed: probeer het en zie.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>Er is geen voorbeeldregel in deze taal om te spelen. Hoor de stem in uw spraakapp.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>Ook {0} en nog {1}, met een sleutel</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>Speelt een kort voorbeeld van deze stem uit de TTS Voice Catalog. Om het uw eigen woorden te horen lezen, moet u het eerst installeren.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>Om deze stem te horen, wordt eerst het model gedownload: dezelfde download die de installatie ervan maakt.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>De stem verkrijgen zodat deze gehoord kan worden</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>Laat meer zien</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>Laat alleen de voorgestelde zien</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{0} van de {1} offline stemmen voor {2} worden hier vermeld, de beste eerst; de rest bevindt zich in de hoofdapp, onder Stemmen.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{0} van de {1} offline stemmen voor {2} worden hier vermeld. De anderen zijn modellen met meerdere stemmen erin, die worden gekozen in de hoofdapp, onder Stemmen.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>Alle {0} offline stemmen voor {1}, de voorgestelde eerst.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>De {0} offline stemmen voor {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>De enige offline stem voor {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>De spraakruntime kon niet de uitspraakgegevens leveren die deze stem nodig heeft, dus deze kan vanaf hier nog niet worden geïnstalleerd.</value>
   </data>
 </root>

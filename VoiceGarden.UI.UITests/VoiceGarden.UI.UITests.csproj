@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <!-- The UI is WinExe; this project references it to build its real views. -->
+    <NoWarn>CA1416</NoWarn>
+    <!--
+      The app is a self-contained executable, which the SDK refuses to let another project reference:
+      that rule protects a published app from a mismatched runtime. A test host only loads the app's
+      managed assemblies, so here the rule is turned off.
+    -->
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <!-- xUnit v3: Avalonia.Headless.XUnit 12.1 is built against it. VoiceGarden.UI.Tests is on v2. -->
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="Avalonia.Headless.XUnit" Version="12.1.0" />
+  </ItemGroup>
+
+  <!--
+    The views, built: what the markup becomes and what the keyboard does to it. VoiceGarden.UI.Tests
+    links the app's sources and never builds a view; this one builds all of them.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\VoiceGarden.UI\VoiceGarden.UI.csproj" />
+  </ItemGroup>
+
+</Project>
