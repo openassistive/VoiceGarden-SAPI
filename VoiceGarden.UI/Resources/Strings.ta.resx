@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>நிறுவப்பட்ட குரல்களையும் மட்டும் காட்டு</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>அகற்றுதல் ரத்துசெய்யப்பட்டது (நிர்வாக அனுமதி மறுக்கப்பட்டது) - குரல் இன்னும் நிறுவப்பட்டுள்ளது</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>{0} நற்சான்றிதழ்களைச் சரிபார்க்கவும்</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>{0}-இன் Hugging Face டோக்கனைச் சரிபார்க்கவும்</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>தேர்ந்தெடுக்கப்பட்ட எஞ்சினுக்கு விசை தேவையில்லை. கீழே உள்ள டோக்கன் விருப்பமானது: இது அதன் இயந்திரத்தின் அதிக குரல்களைத் திறக்கும். இந்த கணினியில் மட்டுமே மதிப்புகள் சேமிக்கப்படும்.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>வேகத்தை மாற்ற முடியாது</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>சுருதியை மாற்ற முடியாது</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>எந்த இன்ஜின்கள் இணையம் இல்லாமல் வேலை செய்யும் என்பதை பேச்சு இயக்க நேரத்தால் கூற முடியவில்லை, எனவே அதன் ஆஃப்லைன் இன்ஜின்கள் பட்டியலிடப்படவில்லை - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>பேச்சு இயக்க நேரத்தின் எஞ்சின் பட்டியலைப் படிக்க முடியவில்லை, எனவே அதன் ஆஃப்லைன் என்ஜின்கள் பட்டியலிடப்படவில்லை மற்றும் அதன் கிளவுட் என்ஜின்கள் உள்ளமைக்கப்பட்ட பட்டியலில் இருந்து வந்தவை - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>ஆஃப்லைன் எல்.எல்.எம்-அடிப்படையிலான பேச்சு (10 மொழிகள் மற்றும் எந்த குறிப்பு பதிவிலிருந்தும் பூஜ்ஜிய-ஷாட்). நீங்கள் குரலை நிறுவும் போது GGUF மாதிரிகள் (~1.6 GB) பதிவிறக்கப்படும்.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>குறிப்பு கிளிப்பில் இருந்து குரல் குளோனிங் மூலம் 600+ மொழிகளில் ஆஃப்லைன் பேச்சு. நீங்கள் குரலை நிறுவும் போது GGUF மாதிரிகள் (~1.3 ஜிபி) பதிவிறக்கப்படும்.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>இந்தச் சாதனத்தில் இயங்கும் ஆஃப்லைன் பேச்சு. நீங்கள் குரலை நிறுவும் போது மாடல்கள் பதிவிறக்கம் செய்யப்பட்டு பேச்சு இயந்திரத்தால் நிர்வகிக்கப்படும்.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>இந்தச் சாதனத்தில் இயங்கும் ஆஃப்லைன் பேச்சு. நீங்கள் குரலை நிறுவும் போது மாடல்கள் பதிவிறக்கம் செய்யப்பட்டு பேச்சு இயந்திரத்தால் நிர்வகிக்கப்படும்; அதன் சில குரல்களுக்கு Hugging Face டோக்கன் (அங்கீகாரப் பத்திரங்கள் தாவல்) தேவை.</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face டோக்கன்</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>விருப்பமானது</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>விருப்பமானது: இது {0} இன் மேலும் {1} குரல்களைத் திறக்கும். அவற்றின் மாடல்கள் Hugging Face-இல் பூட்டப்பட்டுள்ளன: ஒவ்வொரு மாடலின் விதிமுறைகளையும் அங்கே அதன் பக்கத்தில் ஏற்று, பின்னர் டோக்கனை உள்ளிடவும்.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>அந்தக் குரல்களின் உரிமம்: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (வணிக பயன்பாட்டிற்கு அல்ல)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face டோக்கனை உள்ளிடவும்</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Hugging Face பயனர் {0}. ஒவ்வொரு மாடலின் அணுகலும் பதிவிறக்கப்படும் போது சரிபார்க்கப்படும்.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face இந்த டோக்கனை ஏற்கவில்லை</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face பதில் சொல்லவில்லை</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>விருப்பமானது</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} மேலும் {0} குரல்களுக்கு Hugging Face டோக்கன் தேவை (அங்கீகாரப் பத்திரங்கள் தாவல்).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>வணிகம் அல்லாதது</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>உரிமம் {0}: வணிக பயன்பாட்டிற்கு அல்ல</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>உரிமம்: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: பேச்சு இயக்க நேரத்திலிருந்து அதன் குரல்களைப் படிக்க முடியவில்லை - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: பேச்சு இயக்க நேரம் எந்த மாதிரியையும் பதிவிறக்கம் செய்யவில்லை</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>{0} நிறுவப்பட்ட குரல்கள் அவற்றின் மாதிரியின் ஆடியோ வடிவத்திற்குப் புதுப்பிக்கப்பட்டன, எனவே அவை சரியான வேகத்தில் இயங்குகின்றன</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>சோதனை இயந்திரங்களைக் காட்டு</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>காணக்கூடிய நிலையான இயந்திரங்களைத் தேர்ந்தெடுக்கவும். சோதனை இயந்திரங்களை தனித்தனியாக இயக்கவும்.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>பரிசோதனை</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>உச்சரிப்புத் தரவைத் தயாரிக்கிறது…</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>உச்சரிப்புத் தரவைத் தயாரிக்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>குளோன்களை உருவாக்கவும் அல்லது நிர்வகிக்கவும்</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>ஒரு குரல் குளோன்</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>ஒரு சிறிய பதிவிலிருந்து புதிய குரலை உருவாக்கவும். அனைத்தும் இந்த கணினியில் இருக்கும்.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>புதிய குளோன் குரல்</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>குரல் குளோனிங்கிற்கு குளோனிங் திறன் கொண்ட குரல் மாதிரி தேவை. முதலில் செரிகைகள் தாவலில் இருந்து Qwen3-TTS local, PocketTTS அல்லது ZipVoice ஐப் பதிவிறக்கவும்.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>குரல் பெயர்</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>குரல் மாதிரி</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - உச்சரிப்பு மற்றும் உரைநடை குளோன்</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>குளோன் செய்யப்பட்ட குரல் எவ்வளவு வேகமாகப் பேசுகிறது என்பது அதன் மாதிரி மற்றும் உங்கள் கணினியைப் பொறுத்தது. PocketTTS விரைவானது; ZipVoice, Qwen3 மற்றும் OmniVoice மாதிரிகள் குறிப்பிடத்தக்க வகையில் மெதுவாக இருக்கும்.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>குறிப்பு பதிவு</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>.wav பதிவைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>உலாவுக…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>இசை அல்லது பின்னணி இரைச்சல் இல்லாமல் ஒருவரிடமிருந்து 10 முதல் 30 வினாடிகள் தெளிவான பேச்சு.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>டிரான்ஸ்கிரிப்ட் (பதிவில் உள்ள சரியான வார்த்தைகள்)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>இந்த மாதிரிக்கு விருப்பமானது</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>தானாக எழுது</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>படியெடுத்தல்…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>படியெடுத்தது. பதிவுக்கு எதிராக டிரான்ஸ்கிரிப்டைச் சரிபார்க்கவும்.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>தானாக எழுத முடியவில்லை. நீங்கள் கேட்கும் வார்த்தைகளை தட்டச்சு செய்யவும்.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>மொழி</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>சேமிக்கவும்</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>SAPI இல் சேமித்து நிறுவவும்</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>{0} சேமிக்கப்பட்டது.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>என் குளோன்கள்</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>குளோன் செய்யப்பட்ட குரல்கள் எதுவும் இல்லை.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>அகற்று</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>{0} அகற்றப்பட்டது.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>முன்னோட்டமிடுகிறது…</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>வணக்கம். இது என்னுடைய குளோன் குரல்.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>இந்த குளோனுக்கான குரல் மாதிரி அல்லது பதிவு இல்லை.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>குளோனிங் திறன் கொண்ட குரல் மாதிரி எதுவும் நிறுவப்படவில்லை.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>குளோனிங் திறன் கொண்ட மாதிரிகளை பட்டியலிட முடியவில்லை.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>பதிவை படிக்க முடியவில்லை.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>வேலை செய்கிறது…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>குளோன் செய்யப்பட்ட குரலைச் சேமிக்க முடியவில்லை.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>பதிவிறக்கம் தேவை ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>பதிவிறக்கம் செய்து பயன்படுத்தவும்</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>குளோன் செய்யப்பட்டது · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>தயார்</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>இந்த இன்ஜினுடன் குளோனிங் இந்த விண்டோஸ் கட்டமைப்பில் இல்லை.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>சோதனை உள்ளூர் இயந்திர உருவாக்கம் தேவை.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>படியெடுக்கும் முன் WAV பதிவைத் தேர்வு செய்யவும்.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>இந்த குளோனையும் அதன் சேமித்த பதிவையும் நீக்கவா? இது விண்டோஸிலிருந்து குரலையும் நீக்குகிறது.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>குளோன் மற்றும் பதிவை நீக்கவும்</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>ரத்து செய்</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>ஒரு குரலை அமைக்கவும்</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>எந்த மொழி?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>ஒரு குரலைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>நிறுவுதல்</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>உங்கள் குரல் தயாராக உள்ளது</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>படி {0}/3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>முடிந்தது</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>உங்கள் பேச்சு பயன்பாடு எந்த மொழியில் பேச வேண்டும்?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>ஒரு மொழியைக் கண்டுபிடிக்க தட்டச்சு செய்க</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>ஆஃப்லைனில் வேலை செய்யும் குரல்களைக் கொண்ட மொழிகள் மட்டுமே</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>குரல்களைத் தேடுகிறது…</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} ஆஃப்லைனில்</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>ஆஃப்லைன்</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>இலவச ஆன்லைன்</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>மேலும் {0}, ஒரு சாவியுடன்</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>விசை தேவைப்படும் குரல்கள் (Azure, OpenAI, Google...) முக்கிய பயன்பாட்டில், அங்கீகாரப் பத்திரங்களின் கீழ் அமைக்கப்பட்டுள்ளன.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>ஆன்லைன் குரல்களை இப்போது பட்டியலிட முடியாது, எனவே ஆஃப்லைன் குரல்கள் மட்டுமே வழங்கப்படுகின்றன. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>{0}க்கான குரல்கள்</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>{0}க்கு இன்னும் குரல் எதுவும் இல்லை. ஆன்லைன் குரல்களை அனுமதிக்கவும் அல்லது முக்கிய பயன்பாட்டில் பார்க்கவும்.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>இந்த மொழிக்கான கூடுதல் குரல்களும், சாவி தேவைப்படும் சேவைகளும் பிரதான பயன்பாட்டில் உள்ளன.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>ஆன்லைன் · இலவசம் · விசை இல்லை</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>ஆஃப்லைனில் வேலை செய்கிறது · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>ஆஃப்லைனில் வேலை செய்கிறது</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>ஆஃப்லைன்</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>ஆன்லைன்</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>நிறுவப்பட்டது</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>பரிந்துரைக்கப்படுகிறது</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>உயர் தரம், பெரியது மற்றும் மெதுவானது</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>சிறிய மற்றும் வேகமாக</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>பெண்</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>ஆண்</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>இந்த குரலை நிறுவவும்</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>ஏற்கனவே நிறுவப்பட்டது</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>தயாராகிறது…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>Windows உடன் VoiceGarden ஐ பதிவு செய்கிறது…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>நிறுவுதல்</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>இந்தக் கணினியில் VoiceGarden அடாப்டர் நிறுவப்படவில்லை, எனவே குரலைப் பயன்படுத்த முடியவில்லை. அதை நிறுவ setup.exe ஐ இயக்கவும், பின்னர் இங்கு வரவும்.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden விண்டோஸில் பதிவு செய்ய முடியவில்லை. அங்கு பதிவு செய்ய மேம்பட்ட தாவலைத் திறக்கவும்.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>அந்தக் குரல் இனி வழங்கப்படாது.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>குரல்</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} தயாராக உள்ளது</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>உங்கள் குரல் தயாராக உள்ளது</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>உங்கள் பேச்சு பயன்பாட்டில், “{0}” என்ற குரலைத் தேர்ந்தெடுக்கவும். பயன்பாடு ஏற்கனவே திறந்திருந்தால், அதை மூடிவிட்டு மீண்டும் திறக்கவும், இதனால் அது புதிய குரலைக் காணும்.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>அதைக் கேள்</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>ஆஃப்லைனில் வேலை செய்யும் ஒரு குரலை அதன் மாதிரி இந்தக் கணினியில் ஒருமுறை கேட்கலாம்: அதை நிறுவிய பின் அல்லது நீங்கள் முன்பு தேர்ந்தெடுத்திருந்தால்.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>மற்றொரு குரலைத் தேர்ந்தெடுக்கவும்</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>முடிக்கவும்</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>இப்போதைக்கு தவிர்க்கவும்</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>இது என்ன பகிர்கிறது</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>குரல்களை பட்டியலிட முடியவில்லை: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>ஒரு குரலை அமைக்கவும்</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>ஒரு மொழியையும் குரலையும் தேர்வு செய்யவும், VoiceGarden அதை உங்களுக்காக நிறுவும். இது முதல் முறையாக இயங்கும் அமைப்பாகும்; அதை எந்த நேரத்திலும் மீண்டும் இயக்க முடியும்.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>ஒரு குரலை அமைக்கவும்</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} ஆஃப்லைன், சரிபார்க்கப்படவில்லை</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 ஆஃப்லைன், சரிபார்க்கப்படவில்லை</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>சரிபார்க்கப்படவில்லை: முயற்சி செய்து பார்க்கவும்</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>இந்தக் குரலைக் கேட்க {0} இல் ஏதாவது தட்டச்சு செய்யவும்</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>பேச்சு இயக்க நேரம் இந்தக் குரலைச் சரிபார்க்கவில்லை, மேலும் இது அதன் சொந்த மொழி ஸ்கிரிப்டை மட்டுமே படிக்கிறது. அதை நிறுவும் முன் உங்களின் சில வார்த்தைகளைக் கேளுங்கள்.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>சரிபார்க்கப்படவில்லை</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>பேச்சு இயக்க நேரம் இந்த மாதிரியை சரிபார்க்கவில்லை. இது சரியாகத் தெரியவில்லை: முயற்சி செய்து பாருங்கள்.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>விளையாடுவதற்கு இந்த மொழியில் மாதிரி வரி இல்லை. உங்கள் பேச்சு பயன்பாட்டில் குரலைக் கேளுங்கள்.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>மேலும் {0} மற்றும் {1} மேலும், ஒரு சாவியுடன்</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>TTS Voice Catalog இலிருந்து இந்தக் குரலின் சிறிய மாதிரியை இயக்குகிறது. உங்கள் சொந்த வார்த்தைகளைப் படிக்க, அதை முதலில் நிறுவவும்.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>இந்தக் குரலைக் கேட்க, அதன் மாதிரி முதலில் பதிவிறக்கம் செய்யப்படுகிறது: அதை நிறுவும் அதே பதிவிறக்கம்.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>அது கேட்கும் வகையில் குரலைப் பெறுதல்</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>மேலும் காட்டு</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>பரிந்துரைக்கப்பட்டவற்றை மட்டும் காட்டு</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{2}க்கான {1} ஆஃப்லைன் குரல்களில் {0} இங்கே பட்டியலிடப்பட்டுள்ளன, முதலில் சிறந்தவை; மீதமுள்ளவை செரிகைகளின் கீழ் முக்கிய பயன்பாட்டில் உள்ளன.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{2}க்கான {1} ஆஃப்லைன் குரல்களில் {0} இங்கே பட்டியலிடப்பட்டுள்ளன. மற்றவை பல குரல்களைக் கொண்ட மாதிரிகள், அவை முக்கிய பயன்பாட்டில் செரிகைகளின் கீழ் தேர்ந்தெடுக்கப்படுகின்றன.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>{1}க்கான அனைத்து {0} ஆஃப்லைன் குரல்களும், முதலில் பரிந்துரைக்கப்பட்டவை.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>{1} க்கான {0} ஆஃப்லைன் குரல்கள்.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>{0}க்கான ஒரே ஆஃப்லைன் குரல்.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>இந்த குரலுக்குத் தேவையான உச்சரிப்புத் தரவை பேச்சு இயக்க நேரத்தால் வழங்க முடியவில்லை, எனவே அதை இன்னும் இங்கிருந்து நிறுவ முடியாது.</value>
+  </data>
 </root>

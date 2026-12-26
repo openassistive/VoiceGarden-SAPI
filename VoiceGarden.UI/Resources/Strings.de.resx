@@ -63,7 +63,7 @@
     <value>Alle</value>
   </data>
   <data name="AnalyticsHint" xml:space="preserve">
-    <value>Hilft uns zu verstehen, welche Motoren verwendet werden. Es wurden keine Texte, Schlüssel oder PII gesendet.</value>
+    <value>Hilft uns zu verstehen, welche Sprachprovider verwendet werden. Es wurden keine Texte, Schlüssel oder PII gesendet.</value>
   </data>
   <data name="AppName" xml:space="preserve">
     <value>VoiceGarden</value>
@@ -102,7 +102,7 @@
     <value>Senden Sie anonyme Nutzungsanalysen (Opt-in)</value>
   </data>
   <data name="Engine" xml:space="preserve">
-    <value>Motor:</value>
+    <value>Sprachprovider:</value>
   </data>
   <data name="EnterApiKey" xml:space="preserve">
     <value>Geben Sie einen API-Schlüssel ein</value>
@@ -111,7 +111,7 @@
     <value>Geben Sie zunächst einen API-Schlüssel ein</value>
   </data>
   <data name="Feature20Engines" xml:space="preserve">
-    <value>✔ Über 20 Engines: SherpaOnnx, Azure, Edge, OpenAI, Google, ElevenLabs, Polly</value>
+    <value>✔ Über 20 Sprachprovider: SherpaOnnx, Azure, Edge, OpenAI, Google, ElevenLabs, Polly</value>
   </data>
   <data name="FeatureDualArch" xml:space="preserve">
     <value>✔ Funktioniert sowohl mit 32-Bit- als auch mit 64-Bit-Anwendungen</value>
@@ -195,7 +195,7 @@
     <value>Nein danke</value>
   </data>
   <data name="OnboardingDesc1" xml:space="preserve">
-    <value>VoiceGarden ist eine kostenlose Open-Source-Sprachbrücke, die über 20 moderne Text-to-Speech-Engines mit jeder Windows-Anwendung verbindet, die SAPI 5 unterstützt – einschließlich Grid 3, Mind Express, Balabolka, Tobii Communicator und jeder auf System.Speech basierenden App.</value>
+    <value>VoiceGarden ist eine kostenlose Open-Source-Sprachbrücke, die über 20 moderne Sprachprovider (Text-to-Speech) mit jeder Windows-Anwendung verbindet, die SAPI 5 unterstützt – einschließlich Grid 3, Mind Express, Balabolka, Tobii Communicator und jeder auf System.Speech basierenden App.</value>
   </data>
   <data name="OnboardingDesc2" xml:space="preserve">
     <value>Es funktioniert durch die Registrierung als Standard-SAPI-5-Stimme. Nach der Installation kann Ihre AAC- und Barrierefreiheitssoftware hochwertige neuronale Stimmen nutzen – sowohl offline als auch cloudbasiert – ohne Codeänderungen.</value>
@@ -222,7 +222,7 @@
     <value>Sie können dies jederzeit unter Einstellungen → Erweitert ändern.</value>
   </data>
   <data name="PrivacyIntro" xml:space="preserve">
-    <value>VoiceGarden ist ein kostenloses Open-Source-Projekt, das von Freiwilligen entwickelt wurde. Um zu verstehen, welche TTS-Engines am häufigsten verwendet werden, um Fehler zu identifizieren und die Entwicklung zu priorisieren, möchten wir anonyme Nutzungsanalysen sammeln.</value>
+    <value>VoiceGarden ist ein kostenloses Open-Source-Projekt, das von Freiwilligen entwickelt wurde. Um zu verstehen, welche Sprachprovider am häufigsten verwendet werden, um Fehler zu identifizieren und die Entwicklung zu priorisieren, möchten wir anonyme Nutzungsanalysen sammeln.</value>
   </data>
   <data name="RemovedVoices" xml:space="preserve">
     <value>{0} Stimme(n) entfernt</value>
@@ -249,10 +249,10 @@
     <value>Sherpa Onnx Voices herunterladen (Offline)</value>
   </data>
   <data name="Step3Desc" xml:space="preserve">
-    <value>Für Premium-Cloud-Stimmen (Azure, OpenAI, Google, ElevenLabs, Polly) gehen Sie zur Registerkarte „Cloud Engines“ und geben Sie Ihren API-Schlüssel ein. Edge-Voices funktionieren ohne Tonart.</value>
+    <value>Wenn ein ausgewählter Sprachprovider einen Schlüssel benötigt, wird die Registerkarte „Anmeldeinformationen“ aktiviert – geben Sie den Schlüssel dort ein und klicken Sie auf „Überprüfen“. Haben Sie nur Offline- oder Edge-Stimmen gewählt? Die Registerkarte bleibt ausgegraut, und Sie können diesen Schritt überspringen.</value>
   </data>
   <data name="Step3Title" xml:space="preserve">
-    <value>Cloud Engine-Schlüssel hinzufügen (optional)</value>
+    <value>Anmeldeinformationen hinzufügen (nur falls erforderlich)</value>
   </data>
   <data name="Uninstall" xml:space="preserve">
     <value>Deinstallieren</value>
@@ -270,7 +270,7 @@
     <value>Was wir sammeln:</value>
   </data>
   <data name="WhatWeCollectList" xml:space="preserve">
-    <value>• Motortypen aktiviert
+    <value>• Sprachprovider aktiviert
 • Anzahl der heruntergeladenen Modelle
 • Adapterregistrierungsereignisse</value>
   </data>
@@ -289,7 +289,7 @@
     <value>Adapter-Registrierung, App-Einstellungen, Offline-Modellverwaltung und Info — alles, was nicht Teil des geführten Ablaufs ist.</value>
   </data>
   <data name="AdvancedModelsHint" xml:space="preserve">
-    <value>Durchsuchen, herunterladen und installieren Sie Offline-Stimmen über den Reiter 'Stimmen' — wählen Sie dort die SherpaOnnx-Engine aus.</value>
+    <value>Durchsuchen, herunterladen und installieren Sie Offline-Stimmen über den Reiter „Stimmen“ — wählen Sie dort den SherpaOnnx-Sprachprovider aus.</value>
   </data>
   <data name="AdvancedModelsTitle" xml:space="preserve">
     <value>Offline-Modelle</value>
@@ -322,7 +322,7 @@
     <value>SAPI-Sprachalias</value>
   </data>
   <data name="BackToEngines" xml:space="preserve">
-    <value>Zurück zu den Motoren</value>
+    <value>Zurück zu den Sprachprovidern</value>
   </data>
   <data name="BadgeCloud" xml:space="preserve">
     <value>Wolke</value>
@@ -346,10 +346,10 @@
     <value>Überprüfen Sie einen Schlüssel, um zu sehen, ob er funktioniert, bevor Sie Stimmen laden. Sie können jederzeit zurückkommen.</value>
   </data>
   <data name="CredentialsIntro" xml:space="preserve">
-    <value>Geben Sie die Anmeldedaten für jede ausgewählte Engine ein. Die Werte werden nur auf diesem Computer gespeichert.</value>
+    <value>Geben Sie die Anmeldeinformationen für jeden ausgewählten Sprachprovider ein. Die Werte werden nur auf diesem Computer gespeichert.</value>
   </data>
   <data name="CredentialsNoneNeeded" xml:space="preserve">
-    <value>Für keine ausgewählten Engines werden Anmeldeinformationen benötigt.</value>
+    <value>Kein ausgewählter Sprachprovider benötigt Anmeldeinformationen.</value>
   </data>
   <data name="DeselectAllVoices" xml:space="preserve">
     <value>Alle Stimmen abwählen</value>
@@ -382,7 +382,7 @@
     <value>{0} Cloud-Stimmen. Benötigt einen API-Schlüssel und eine Benutzer-ID.</value>
   </data>
   <data name="EnginesSelectedSummary" xml:space="preserve">
-    <value>{0} von {1} Motoren ausgewählt</value>
+    <value>{0} von {1} Sprachprovidern ausgewählt</value>
   </data>
   <data name="FieldAPIKey" xml:space="preserve">
     <value>API-Schlüssel</value>
@@ -409,7 +409,7 @@
     <value>Benutzer-ID</value>
   </data>
   <data name="FilterAllEngines" xml:space="preserve">
-    <value>Alle Motoren</value>
+    <value>Alle Sprachprovider</value>
   </data>
   <data name="FilterAllLanguages" xml:space="preserve">
     <value>Alle Sprachen</value>
@@ -418,7 +418,7 @@
     <value>Alle Arten</value>
   </data>
   <data name="FilterAnyEngine" xml:space="preserve">
-    <value>Alle Motoren</value>
+    <value>Alle Sprachprovider</value>
   </data>
   <data name="FilterAnyGender" xml:space="preserve">
     <value>Jedes Geschlecht</value>
@@ -436,7 +436,7 @@
     <value>Schlüssel benötigt</value>
   </data>
   <data name="FilterEngine" xml:space="preserve">
-    <value>Nach Motor filtern</value>
+    <value>Nach Sprachprovider filtern</value>
   </data>
   <data name="FilterGender" xml:space="preserve">
     <value>Nach Geschlecht filtern</value>
@@ -463,7 +463,7 @@
     <value>Geschlecht</value>
   </data>
   <data name="LanguageFilterHiddenNote" xml:space="preserve">
-    <value>{0} Motoren versteckt — ihre Sprachen sind unbekannt, bis ihre Stimmen im Tab „Stimmen“ geladen werden.</value>
+    <value>{0} Sprachprovider versteckt — ihre Sprachen sind unbekannt, bis ihre Stimmen im Tab „Stimmen“ geladen werden.</value>
   </data>
   <data name="LoadVoices" xml:space="preserve">
     <value>Stimmen laden</value>
@@ -514,7 +514,7 @@
     <value>Anmeldeinformationen</value>
   </data>
   <data name="TabCredentialsCount" xml:space="preserve">
-    <value>{0}-Motoren benötigen Schlüssel</value>
+    <value>{0}-Sprachprovider benötigen Schlüssel</value>
   </data>
   <data name="TabCredentialsNotNeeded" xml:space="preserve">
     <value>nicht benötigt</value>
@@ -523,16 +523,16 @@
     <value>Anmeldeinformationen</value>
   </data>
   <data name="TabEngines" xml:space="preserve">
-    <value>Sprach-Engines</value>
+    <value>Sprachprovider</value>
   </data>
   <data name="TabEnginesCount" xml:space="preserve">
     <value>{0} ausgewählt</value>
   </data>
   <data name="TabEnginesIntro" xml:space="preserve">
-    <value>Wählen Sie die Sprach-Engines aus, die Sie verwenden möchten. Wählen Sie Offline-Stimmen, die ohne Konto funktionieren, kostenlose Cloud-Stimmen oder Cloud-Engines, die einen API-Schlüssel benötigen.</value>
+    <value>Wählen Sie die Sprachprovider aus, die Sie verwenden möchten. Wählen Sie Offline-Stimmen, die ohne Konto funktionieren, kostenlose Cloud-Stimmen oder Cloud-Sprachprovider, die einen API-Schlüssel benötigen.</value>
   </data>
   <data name="TabEnginesTitle" xml:space="preserve">
-    <value>Sprach-Engines</value>
+    <value>Sprachprovider</value>
   </data>
   <data name="TabVoices" xml:space="preserve">
     <value>Stimmen</value>
@@ -541,13 +541,13 @@
     <value>{0} Stimmen</value>
   </data>
   <data name="TabVoicesIntro" xml:space="preserve">
-    <value>Jede Stimme aus den von Ihnen ausgewählten Engines. Filtern, ansehen und dann die, die Sie möchten, in Windows SAPI installieren.</value>
+    <value>Jede Stimme der von Ihnen ausgewählten Sprachprovider. Filtern Sie, sehen Sie sich die Stimmen an und installieren Sie dann die, die Sie möchten, in Windows SAPI.</value>
   </data>
   <data name="TabVoicesTitle" xml:space="preserve">
     <value>Stimmen</value>
   </data>
   <data name="UnknownEngine" xml:space="preserve">
-    <value>Unbekannter Motor</value>
+    <value>Unbekannter Sprachprovider</value>
   </data>
   <data name="UnknownLanguage" xml:space="preserve">
     <value>Unbekannt</value>
@@ -562,10 +562,10 @@
     <value>{0} Stimmen · {1} ausgewählt · {2} installiert</value>
   </data>
   <data name="VoicesEmptyHint" xml:space="preserve">
-    <value>Wählen Sie zuerst Ihre Sprachmotoren im Tab 'Sprachmotoren' aus (fügen Sie dort auch die Anmeldedaten hinzu, falls der Motor einen Schlüssel benötigt), und laden Sie dann hier die Stimmen.</value>
+    <value>Wählen Sie zuerst Ihre Sprachprovider im Tab 'Sprachprovider' aus (fügen Sie dort auch die Anmeldedaten hinzu, falls der Sprachprovider einen Schlüssel benötigt), und laden Sie dann hier die Stimmen.</value>
   </data>
   <data name="VoicesEmptyNoEngines" xml:space="preserve">
-    <value>Keine Motoren ausgewählt — öffnen Sie die Registerkarte Sprachmotoren und markieren Sie mindestens einen Motor.</value>
+    <value>Keine Sprachprovider ausgewählt — öffnen Sie die Registerkarte Sprachprovider und markieren Sie mindestens einen Sprachprovider.</value>
   </data>
   <data name="VoicesEmptyTitle" xml:space="preserve">
     <value>Noch keine Stimmen</value>
@@ -580,7 +580,7 @@
     <value>{0}: kein API-Schlüssel — füge einen im Reiter "Anmeldedaten" hinzu</value>
   </data>
   <data name="VoicesNoEnginesSelected" xml:space="preserve">
-    <value>Wählen Sie zunächst mindestens einen Motor im Tab 'Sprachmotoren' aus.</value>
+    <value>Wählen Sie zunächst mindestens einen Sprachprovider im Tab 'Sprachprovider' aus.</value>
   </data>
   <data name="VoicesPromoteFailed" xml:space="preserve">
     <value>Konnte {0} nicht installieren (Administratorgenehmigung ist möglicherweise erforderlich)</value>
@@ -589,12 +589,480 @@
     <value>{0} in SAPI installiert</value>
   </data>
   <data name="VoicesSkippedNoKey" xml:space="preserve">
-    <value>{0} Motoren übersprungen — kein API-Schlüssel gesetzt</value>
+    <value>{0} Sprachprovider übersprungen — kein API-Schlüssel gesetzt</value>
   </data>
   <data name="VoicesUnpromoteFailed" xml:space="preserve">
     <value>Entfernt {0}; fehlgeschlagen {1}</value>
   </data>
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>Nur installierte Stimmen anzeigen</value>
+  </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>Entfernung abgebrochen (Administratorberechtigung verweigert) – die Stimme ist weiterhin installiert</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>Überprüfen Sie die Anmeldeinformationen von {0}</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>Überprüfen Sie das {0} Hugging Face-Token</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>Kein ausgewählter Sprachprovider benötigt einen Schlüssel. Der Token unten ist optional: Er schaltet weitere Stimmen seines Sprachproviders frei. Werte werden nur auf diesem Computer gespeichert.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>Die Geschwindigkeit kann nicht geändert werden</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>Die Tonhöhe kann nicht geändert werden</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>Die Sprach-Runtime konnte nicht sagen, welche Sprachprovider ohne Internet funktionieren, daher werden ihre Offline-Sprachprovider nicht aufgeführt - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>Die Sprachproviderliste der Sprach-Runtime konnte nicht gelesen werden, daher sind ihre Offline-Sprachprovider nicht aufgeführt und ihre Cloud-Sprachprovider stammen aus einer integrierten Liste – {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>Offline-LLM-basierte Sprache (10 Sprachen plus Zero-Shot aus einer beliebigen Referenzaufzeichnung). GGUF-Modelle (~1,6 GB) werden heruntergeladen, wenn Sie eine Stimme installieren.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>Offline-Sprache in über 600 Sprachen mit Stimmenklonen aus einem Referenzclip. GGUF-Modelle (~1,3 GB) werden heruntergeladen, wenn Sie eine Stimme installieren.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>Offline-Sprachausgabe, die auf diesem Gerät ausgeführt wird. Modelle werden beim Installieren einer Stimme vom Sprachprovider heruntergeladen und verwaltet.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>Offline-Sprachausgabe, die auf diesem Gerät ausgeführt wird. Modelle werden beim Installieren einer Stimme vom Sprachprovider heruntergeladen und verwaltet. Einige seiner Stimmen benötigen einen Hugging Face-Token (Registerkarte „Anmeldeinformationen“).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face-Token</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>Optional: Es werden {1} weitere Stimmen für {0} freigeschaltet. Ihre Modelle sind auf Hugging Face nur nach Zustimmung zugänglich: Akzeptieren Sie die Bedingungen jedes Modells auf seiner dortigen Seite und geben Sie dann einen Token ein.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>Lizenz dieser Stimmen: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (nicht für kommerzielle Nutzung)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Geben Sie einen Hugging Face-Token ein</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Hugging Face-Benutzer {0}. Der Zugriff jedes Modells wird beim Herunterladen überprüft.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face hat dieses Token nicht akzeptiert</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face antwortete nicht</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} weitere {0}-Stimmen benötigen ein Hugging Face-Token (Registerkarte „Anmeldeinformationen“).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>Nicht kommerziell</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>Lizenz {0}: nicht für kommerzielle Nutzung</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>Lizenz: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: Seine Stimmen konnten nicht aus der Sprach-Runtime gelesen werden - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: Die Sprach-Runtime listet kein herunterladbares Modell dafür auf</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>{0} installierte Stimmen wurden auf das Audioformat ihres Modells aktualisiert, sodass sie mit der richtigen Geschwindigkeit abgespielt werden</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>Experimentelle Sprachprovider anzeigen</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>Wählen Sie sichtbare Standard-Sprachprovider aus. Aktivieren Sie experimentelle Sprachprovider einzeln.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>Experimental</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>Aussprachedaten werden vorbereitet…</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>Aussprachedaten konnten nicht vorbereitet werden. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>Erstellen oder verwalten Sie Klone</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>Klonen Sie eine Stimme</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>Machen Sie aus einer kurzen Aufnahme eine neue Stimme. Alles bleibt auf diesem Computer.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>Neue geklonte Stimme</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>Das Klonen von Stimmen erfordert ein klonfähiges Sprachmodell. Laden Sie zuerst Qwen3-TTS local, PocketTTS oder ZipVoice über die Registerkarte „Stimmen“ herunter.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>Sprachname</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>Sprachmodell</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local – Akzent und Prosodie geklont</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>Wie schnell eine geklonte Stimme spricht, hängt von ihrem Modell und Ihrem Computer ab. PocketTTS ist schnell; die Modelle ZipVoice, Qwen3 und OmniVoice können deutlich langsamer sein.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>Referenzaufnahme</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>Wählen Sie eine WAV-Aufnahme</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>Durchsuchen…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>10 bis 30 Sekunden klare Sprache einer Person, ohne Musik oder Hintergrundgeräusche.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>Transkript (die genauen Wörter in der Aufnahme)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>Optional für dieses Modell</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>Automatisch transkribieren</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>Transkribieren…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>Transkribiert. Vergleichen Sie das Transkript mit der Aufnahme.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>Konnte nicht automatisch transkribieren. Geben Sie die Wörter ein, die Sie hören.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>Speichern und in SAPI installieren</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>{0} gespeichert.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>Meine Klone</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>Noch keine geklonten Stimmen.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>{0} entfernt.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>Vorschau...</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>Hallo. Das ist meine geklonte Stimme.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>Das Sprachmodell oder die Aufnahme für diesen Klon fehlt.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>Es ist kein klonfähiges Sprachmodell installiert.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>Modelle, die zum Klonen geeignet sind, konnten nicht aufgelistet werden.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>Die Aufzeichnung konnte nicht gelesen werden.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Arbeiten…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>Die geklonte Stimme konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>Download erforderlich ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>Herunterladen und verwenden</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>Geklont · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>Bereit</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>Klonen mit diesem Sprachprovider ist in dieser Windows-Version nicht verfügbar.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>Erfordert einen Build mit experimentellen lokalen Sprachprovidern.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>Wählen Sie vor dem Transkribieren eine WAV-Aufnahme aus.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>Diesen Klon und seine gespeicherte Aufnahme löschen? Dadurch wird auch die Stimme von Windows deinstalliert.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>Klon und Aufnahme löschen</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Stornieren</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>Richten Sie eine Stimme ein</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>Welche Sprache?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>Wählen Sie eine Stimme</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>Installieren</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>Ihre Stimme ist bereit</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>Schritt {0} von 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>Erledigt</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>Welche Sprache soll Ihre Sprach-App sprechen?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>Geben Sie ein, um eine Sprache zu finden</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>Nur Sprachen mit Stimmen, die offline funktionieren</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>Auf der Suche nach Stimmen…</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} offline</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>Kostenlos online</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>Auch {0}, mit einem Schlüssel</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>Stimmen, die einen Schlüssel benötigen (Azure, OpenAI, Google…), werden in der Haupt-App unter Anmeldeinformationen eingerichtet.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>Online-Stimmen konnten derzeit nicht aufgelistet werden, daher werden nur Offline-Stimmen angeboten. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>Stimmen für {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>Für {0} ist noch keine Stimme verfügbar. Erlauben Sie Online-Stimmen oder schauen Sie in der Haupt-App nach.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>Weitere Stimmen für diese Sprache und Dienste, die einen Schlüssel benötigen, finden Sie in der Haupt-App.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>Online · kostenlos · ohne Schlüssel</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>Funktioniert offline · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>Funktioniert offline</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>Installiert</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>Empfohlen</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>Höhere wualität, größer und langsamer</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>Klein und schnell</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>weiblich</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>männlich</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>Installieren Sie diese Stimme</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>Bereits installiert</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>Wir machen uns bereit…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>VoiceGarden bei Windows registrieren…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>Installieren</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>Der VoiceGarden-Adapter ist auf diesem Computer nicht installiert, daher konnte keine Stimme verwendet werden. Führen Sie setup.exe aus, um es zu installieren, und kehren Sie dann hierher zurück.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden konnte nicht bei Windows registriert werden. Öffnen Sie die Registerkarte „Fortschrittlich“, um es dort zu registrieren.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>Diese Stimme wird nicht mehr angeboten.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>die Stimme</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} ist bereit</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>Ihre Stimme ist bereit</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>Wählen Sie in Ihrer Sprach-App die Stimme „{0}“. Wenn die App bereits geöffnet war, schließen Sie sie und öffnen Sie sie erneut, damit die neue Stimme angezeigt wird.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>Hören Sie es</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>Eine Stimme, die offline funktioniert, ist zu hören, sobald sich ihr Modell auf diesem Computer befindet: nach der Installation oder wenn Sie sie zuvor ausgewählt haben.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>Wählen Sie eine andere Stimme</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>Beenden</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>Überspringen Sie es vorerst</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>Was das teilt</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>Die Stimmen konnten nicht aufgelistet werden: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>Richten Sie eine Stimme ein</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>Wählen Sie eine Sprache und eine Stimme und VoiceGarden installiert sie für Sie. Es ist das Setup, das beim ersten Mal ausgeführt wird. Es kann jederzeit erneut ausgeführt werden.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>Richten Sie eine Stimme ein</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} offline, nicht bestätigt</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 offline, nicht bestätigt</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>Nicht verifiziert: Probieren Sie es aus und sehen Sie</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>Geben Sie etwas in {0} ein, um diese Stimme zu hören</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>Die Sprach-Runtime hat diese Stimme nicht überprüft und liest nur das Skript ihrer eigenen Sprache. Hören Sie sie sich mit ein paar eigenen Worten an, bevor Sie sie installieren.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>Nicht bestätigt</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>Die Sprach-Runtime hat dieses Modell nicht überprüft. Es hört sich vielleicht nicht richtig an: Probieren Sie es einfach aus.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>In dieser Sprache gibt es keine Beispielzeile zum Abspielen. Hören Sie die Stimme in Ihrer Sprach-App.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>Außerdem {0} und {1} mehr, mit Schlüssel</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>Spielt ein kurzes Beispiel dieser Stimme aus dem TTS Voice Catalog. Um zu hören, wie es Ihre eigenen Wörter vorliest, installieren Sie es zuerst.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>Um diese Stimme zu hören, wird zuerst ihr Modell heruntergeladen: derselbe Download, der durch die Installation erfolgt.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>Die Stimme so bekommen, dass sie gehört werden kann</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>Mehr anzeigen</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>Nur die vorgeschlagenen anzeigen</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{0} der {1} Offline-Stimmen für {2} sind hier aufgelistet, die besten zuerst; Der Rest befindet sich in der Haupt-App unter „Stimmen“.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{0} der {1} Offline-Stimmen für {2} sind hier aufgelistet. Bei den anderen handelt es sich um Modelle mit mehreren Stimmen, die in der Haupt-App unter „Stimmen“ ausgewählt werden.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>Alle {0} Offline-Stimmen für {1}, die vorgeschlagenen zuerst.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>Die {0} Offline-Stimmen für {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>Die einzige Offline-Stimme für {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>Die Sprach-Runtime konnte die für diese Stimme erforderlichen Aussprachedaten nicht bereitstellen, daher kann sie noch nicht von hier aus installiert werden.</value>
   </data>
 </root>

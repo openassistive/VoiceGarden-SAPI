@@ -520,7 +520,7 @@
     <value>không cần</value>
   </data>
   <data name="TabCredentialsTitle" xml:space="preserve">
-    <value>Chứng chỉ</value>
+    <value>Thông tin xác thực</value>
   </data>
   <data name="TabEngines" xml:space="preserve">
     <value>Công cụ giọng nói</value>
@@ -596,5 +596,473 @@
   </data>
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>Chỉ hiển thị các giọng đã cài đặt</value>
+  </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>Đã hủy xóa (quyền quản trị viên bị từ chối) - giọng nói vẫn được cài đặt</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>Xác minh thông tin đăng nhập {0}</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>Xác minh mã thông báo Hugging Face cho {0}</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>Không có động cơ được chọn nào cần chìa khóa. Mã thông báo bên dưới là tùy chọn: nó mở ra nhiều giọng nói hơn cho động cơ của nó. Các giá trị chỉ được lưu trên máy tính này.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>Tốc độ không thể thay đổi</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>Cao độ không thể thay đổi</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>Thời gian chạy giọng nói không thể cho biết công cụ nào hoạt động mà không có Internet, vì vậy công cụ ngoại tuyến của nó không được liệt kê - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>Không thể đọc được danh sách công cụ của thời gian chạy giọng nói, do đó các công cụ ngoại tuyến của nó không được liệt kê và các công cụ đám mây của nó đến từ danh sách tích hợp sẵn - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>Lời nói dựa trên LLM ngoại tuyến (10 ngôn ngữ cộng với không có bản ghi nào từ bất kỳ bản ghi tham chiếu nào). Các mẫu GGUF (~1,6 GB) được tải xuống khi bạn cài đặt giọng nói.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>Lời nói ngoại tuyến ở hơn 600 ngôn ngữ với tính năng sao chép giọng nói từ clip tham khảo. Các mẫu GGUF (~1,3 GB) được tải xuống khi bạn cài đặt giọng nói.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>Lời nói ngoại tuyến chạy trên thiết bị này. Các mô hình được công cụ giọng nói tải xuống và quản lý khi bạn cài đặt giọng nói.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>Lời nói ngoại tuyến chạy trên thiết bị này. Các mô hình được công cụ giọng nói tải xuống và quản lý khi bạn cài đặt giọng nói; một số giọng nói của nó cần có mã thông báo Hugging Face (tab Thông tin xác thực).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Mã thông báo Hugging Face</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>Không bắt buộc</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>Tùy chọn: nó mở khóa thêm {1} giọng nói của {0}. Các mô hình của họ được kiểm soát trên Hugging Face: chấp nhận các điều khoản của từng mô hình trên trang của nó ở đó, sau đó nhập mã thông báo.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>Giấy phép của những giọng nói đó: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (không dành cho mục đích thương mại)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Nhập mã thông báo Hugging Face</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Người dùng Hugging Face {0}. Quyền truy cập của mỗi mô hình được kiểm tra khi nó được tải xuống.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face không chấp nhận mã thông báo này</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face không trả lời</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>Không bắt buộc</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} giọng nói khác của {0} cần có mã thông báo Hugging Face (tab Thông tin xác thực).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>Phi thương mại</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>Giấy phép {0}: không dành cho mục đích thương mại</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>Giấy phép: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: không thể đọc được giọng nói của nó trong thời gian chạy giọng nói - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: thời gian chạy giọng nói không liệt kê mô hình nào có thể tải xuống cho nó</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>Đã cập nhật {0} giọng nói đã cài đặt sang định dạng âm thanh của mô hình để chúng phát ở tốc độ phù hợp</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>Hiển thị động cơ thử nghiệm</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>Chọn động cơ tiêu chuẩn có thể nhìn thấy. Kích hoạt các công cụ thử nghiệm riêng lẻ.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>thực nghiệm</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>Đang chuẩn bị dữ liệu phát âm…</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>Không thể chuẩn bị dữ liệu phát âm. Hãy kiểm tra kết nối của bạn và thử lại.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>Tạo hoặc quản lý bản sao</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>Sao chép một giọng nói</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>Tạo giọng nói mới từ một đoạn ghi âm ngắn. Mọi thứ vẫn còn trên máy tính này.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>Giọng nói nhân bản mới</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>Nhân bản giọng nói cần một mẫu giọng nói có khả năng nhân bản. Trước tiên hãy tải xuống Qwen3-TTS local, PocketTTS hoặc ZipVoice từ tab Những giọng nói.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>Tên giọng nói</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>Mẫu giọng nói</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - sao chép giọng điệu và nhịp điệu</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>Giọng nói nhân bản nói nhanh như thế nào tùy thuộc vào kiểu máy và máy tính của bạn. PocketTTS nhanh chóng; các mẫu ZipVoice, Qwen3 và OmniVoice có thể chậm hơn đáng kể.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>Ghi tham khảo</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>Chọn bản ghi .wav</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>Duyệt…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>10 đến 30 giây lời nói rõ ràng của một người, không có nhạc hoặc tiếng ồn xung quanh.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>Bản ghi âm (chính xác những từ trong bản ghi âm)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>Tùy chọn cho mô hình này</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>Phiên âm tự động</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>Phiên âm…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>Phiên âm. Kiểm tra bản ghi với bản ghi âm.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>Không thể chép lời tự động. Nhập những từ bạn nghe được.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>Cứu</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>Lưu và cài đặt vào SAPI</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>Đã lưu {0}.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>Bản sao của tôi</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>Chưa có giọng nói nhân bản nào.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>Di dời</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>Đã xóa {0}.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>Đang xem trước…</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>Xin chào. Đây là giọng nói nhân bản của tôi.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>Thiếu mẫu giọng nói hoặc bản ghi âm cho bản sao này.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>Không có mẫu giọng nói có khả năng nhân bản nào được cài đặt.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>Không thể liệt kê các mô hình có khả năng nhân bản.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>Bản ghi âm không thể đọc được.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Đang làm việc…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>Không thể lưu được giọng nói nhân bản.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>Yêu cầu tải xuống ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>Tải xuống và sử dụng</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>Nhân bản · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>Sẵn sàng</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>Nhân bản bằng công cụ này không có sẵn trong bản dựng Windows này.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>Yêu cầu xây dựng động cơ cục bộ thử nghiệm.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>Chọn bản ghi WAV trước khi phiên âm.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>Xóa bản sao này và bản ghi đã lưu của nó? Thao tác này cũng sẽ gỡ cài đặt giọng nói khỏi Windows.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>Xóa bản sao và ghi âm</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Hủy bỏ</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>Thiết lập giọng nói</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>Ngôn ngữ nào?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>Chọn một giọng nói</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>Đang cài đặt</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>Giọng nói của bạn đã sẵn sàng</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>Bước {0} trên 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>Xong</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>Bạn muốn ứng dụng giọng nói của mình nói ngôn ngữ nào?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>Nhập để tìm ngôn ngữ</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>Chỉ những ngôn ngữ có giọng nói hoạt động ngoại tuyến</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>Đang tìm kiếm tiếng nói…</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} ngoại tuyến</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>Ngoại tuyến</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>trực tuyến miễn phí</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>Ngoài ra còn có {0}, có chìa khóa</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>Các giọng nói cần khóa (Azure, OpenAI, Google…) được thiết lập trong ứng dụng chính, trong Thông tin xác thực.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>Hiện tại, các giọng nói trực tuyến không thể được liệt kê nên chỉ những giọng nói ngoại tuyến mới được cung cấp. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>Giọng nói của {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>Chưa có giọng nói nào được cung cấp cho {0}. Cho phép giọng nói trực tuyến hoặc tìm trong ứng dụng chính.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>Nhiều giọng nói hơn cho ngôn ngữ này và các dịch vụ cần khóa đều có trong ứng dụng chính.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>Trực tuyến · miễn phí · không cần chìa khóa</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>Hoạt động ngoại tuyến · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>Hoạt động ngoại tuyến</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>Ngoại tuyến</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>Trực tuyến</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>Đã cài đặt</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>Khuyến khích</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>Chất lượng cao hơn, lớn hơn và chậm hơn</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>Nhỏ và nhanh</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>nữ giới</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>nam giới</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>Cài đặt giọng nói này</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>Đã cài đặt</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>Đang chuẩn bị…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>Đang đăng ký VoiceGarden với Windows…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>Đang cài đặt</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>Bộ điều hợp VoiceGarden chưa được cài đặt trên máy tính này nên không thể sử dụng giọng nói. Chạy setup.exe để cài đặt rồi quay lại đây.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>Không thể đăng ký VoiceGarden với Windows. Mở tab Trình độ cao để đăng ký ở đó.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>Giọng nói đó không còn được cung cấp nữa.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>giọng nói</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} đã sẵn sàng</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>Giọng nói của bạn đã sẵn sàng</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>Trong ứng dụng giọng nói của bạn, hãy chọn giọng nói “{0}”. Nếu ứng dụng đã mở, hãy đóng nó và mở lại để nó nhìn thấy giọng nói mới.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>Hãy nghe nó</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>Bạn có thể nghe thấy giọng nói hoạt động ngoại tuyến khi kiểu máy của nó có trên máy tính này: sau khi nó được cài đặt hoặc nếu bạn đã chọn nó trước đó.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>Chọn giọng nói khác</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>Hoàn thành</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>Bỏ qua bây giờ</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>Điều này chia sẻ điều gì</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>Không thể liệt kê được giọng nói: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>Thiết lập giọng nói</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>Chọn ngôn ngữ và giọng nói, VoiceGarden sẽ cài đặt ngôn ngữ đó cho bạn. Đây là thiết lập chạy lần đầu tiên; nó có thể được chạy lại bất cứ lúc nào.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>Thiết lập giọng nói</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} ngoại tuyến, chưa được xác minh</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 ngoại tuyến, chưa được xác minh</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>Chưa được xác minh: hãy thử và xem</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>Nhập nội dung nào đó vào {0} để nghe giọng nói này</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>Thời gian chạy giọng nói chưa kiểm tra giọng nói này và nó chỉ đọc tập lệnh ngôn ngữ của chính nó. Hãy nghe nó với một vài lời của bạn trước khi cài đặt nó.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>Chưa được xác minh</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>Thời gian chạy giọng nói chưa kiểm tra mô hình này. Nghe có vẻ không đúng: hãy thử và xem.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>Không có dòng mẫu trong ngôn ngữ này để chơi. Nghe giọng nói trong ứng dụng giọng nói của bạn.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>Ngoài ra còn có {0} và {1} địa chỉ khác, có khóa</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>Phát một đoạn mẫu ngắn của giọng nói này từ TTS Voice Catalog. Để nghe nó đọc những lời của riêng bạn, hãy cài đặt nó trước.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>Để nghe giọng nói này, mô hình của nó sẽ được tải xuống trước tiên: bản tải xuống tương tự như quá trình cài đặt nó thực hiện.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>Lấy giọng nói để có thể nghe được</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>Hiển thị thêm</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>Chỉ hiển thị những cái được đề xuất</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{0} trong số {1} giọng nói ngoại tuyến cho {2} được liệt kê ở đây, những giọng nói hay nhất trước tiên; phần còn lại nằm trong ứng dụng chính, trong mục Những giọng nói.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{0} trong số {1} giọng nói ngoại tuyến của {2} được liệt kê ở đây. Những mẫu còn lại là các mẫu có nhiều giọng nói, được chọn trong ứng dụng chính, trong mục Những giọng nói.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>Tất cả {0} giọng nói ngoại tuyến cho {1}, những giọng nói được đề xuất trước tiên.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>Giọng nói ngoại tuyến của {0} dành cho {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>Giọng nói ngoại tuyến duy nhất cho {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>Thời gian chạy giọng nói không thể cung cấp dữ liệu phát âm mà giọng nói này cần, vì vậy chưa thể cài đặt nó từ đây.</value>
   </data>
 </root>

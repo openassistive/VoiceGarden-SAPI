@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>仅显示已安装的语音</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>删除已取消（管理员权限被拒绝）- 语音仍然安装</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>验证 {0} 凭据</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>验证 {0} 的 Hugging Face 令牌</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>没有选定的引擎需要钥匙。下面的令牌是可选的：它解锁其引擎的更多声音。值仅保存在此计算机上。</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>速度无法改变</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>音调无法更改</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>语音运行时无法确定哪些引擎可以在没有互联网的情况下工作，因此未列出其离线引擎 - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>无法读取语音运行时的引擎列表，因此未列出其离线引擎，其云引擎来自内置列表 - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>基于法学硕士的离线演讲（10 种语言加上任何参考录音的零样本）。安装语音时会下载 GGUF 模型（~1.6 GB）。</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>通过参考剪辑克隆语音，提供 600 多种语言的离线语音。安装语音时会下载 GGUF 模型（~1.3 GB）。</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>在此设备上运行的离线语音。当您安装语音时，模型由语音引擎下载和管理。</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>在此设备上运行的离线语音。安装语音时，模型由语音引擎下载和管理；其中一些语音需要 Hugging Face 令牌（“凭据”选项卡）。</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face 令牌</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>选修的</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>可选：它可解锁 {0} 的另外 {1} 个语音。这些模型在 Hugging Face 上受限：请在相应页面接受每个模型的条款，然后输入令牌。</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>这些声音的许可：{0}。</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0}（不可用于商业用途）</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>输入 Hugging Face 令牌</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Hugging Face 用户 {0}。下载时会检查每个模型的访问权限。</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face 不接受此令牌</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face 没有回应</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>选修的</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>另有 {1} 个 {0} 语音需要 Hugging Face 令牌（“凭据”选项卡）。</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>非商业用途</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>许可证{0}：不得用于商业用途</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>许可证：{0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}：无法从语音运行时读取其声音 - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}：语音运行时未列出可下载的模型</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>将 {0} 个已安装的语音更新为其型号的音频格式，以便它们以正确的速度播放</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>展示实验发动机</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>选择可见的标准发动机。单独启用实验引擎。</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>实验性的</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>正在准备发音数据...</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>无法准备发音数据。检查您的连接并重试。</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>创建或管理克隆</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>克隆声音</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>从简短的录音中发出新的声音。所有内容都保留在这台计算机上。</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>新的克隆声音</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>语音克隆需要一个能够克隆的语音模型。首先从“语音”选项卡下载 Qwen3-TTS local、PocketTTS 或 ZipVoice。</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>声音名称</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>语音模型</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - 克隆口音和韵律</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>克隆语音的说话速度取决于其型号和您的计算机。 PocketTTS 速度很快； ZipVoice、Qwen3 和 OmniVoice 型号的速度可能明显慢一些。</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>参考录音</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>选择 .wav 录音</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>一个人 10 到 30 秒的清晰语音，没有音乐或背景噪音。</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>文字记录（录音中的原话）</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>此型号可选</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>自动转录</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>正在抄写…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>转录。对照录音检查文字记录。</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>无法自动转录。输入您听到的单词。</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>节省</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>保存并安装到 SAPI</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>已保存{0}。</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>我的克隆人</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>还没有克隆声音。</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>消除</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>删除了{0}。</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>正在预览...</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>你好。这是我的克隆声音。</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>此克隆的语音模型或录音丢失。</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>未安装支持克隆的语音模型。</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>无法列出支持克隆的模型。</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>录音无法读取。</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>在职的…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>克隆的声音无法保存。</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>需要下载 ({0})。</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>下载并使用</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>克隆 · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>准备好</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>在此 Windows 版本中无法使用此引擎进行克隆。</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>需要一个实验性的本地引擎构建。</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>转录前选择 WAV 录音。</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>删除此克隆及其保存的录音吗？这也会从 Windows 中卸载语音。</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>删除克隆和记录</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>设置声音</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>哪种语言？</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>选择声音</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>安装中</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>你的声音已准备好</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>第 {0} 步（共 3 步）</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>完毕</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>您希望您的语音应用程序使用哪种语言？</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>输入以查找语言</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>仅支持离线使用的语音语言</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>寻找声音...</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0}离线</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>免费在线</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>还有{0}，有钥匙</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>需要密钥的语音（Azure、OpenAI、Google…）在主应用程序的“凭据”下设置。</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>目前无法列出在线语音，因此仅提供离线语音。 ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>为{0}发声</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>尚未为 {0} 提供任何语音。允许在线语音，或在主应用程序中查看。</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>该语言的更多语音以及需要密钥的服务位于主应用程序中。</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>在线·免费·无钥匙</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>离线工作 · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>离线工作</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>在线的</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>受到推崇的</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>更高的质量、更大、更慢</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>小而快</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>女性</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>男性</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>安装这个声音</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>准备中……</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>正在向 Windows 注册 VoiceGarden...</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>安装中</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>此计算机上未安装 VoiceGarden 适配器，因此无法使用语音。运行 setup.exe 进行安装，然后返回此处。</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden 无法在 Windows 中注册。打开“先进的”选项卡以在那里注册。</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>不再提供那个声音。</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>声音</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0}已准备就绪</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>你的声音已准备好</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>在您的语音应用程序中，选择语音“{0}”。如果应用程序已打开，请将其关闭并再次打开，以便它看到新的语音。</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>听到它</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>一旦其型号出现在这台计算机上，就可以听到离线工作的声音：安装后，或者如果您之前选择过它。</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>选择其他声音</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>结束</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>暂时跳过</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>这分享了什么</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>无法列出声音：{0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>设置声音</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>选择一种语言和声音，VoiceGarden 会为您安装。这是第一次运行的设置；它可以随时再次运行。</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>设置声音</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} 离线，未经验证</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 离线，未验证</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>未验证：尝试一下看看</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>在 {0} 中输入一些内容即可听到此声音</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>语音运行时没有检查这个语音，它只读取自己的语言脚本。在安装之前先听听您的几句话。</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>未验证</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>语音运行时尚未检查此模型。听起来可能不对：尝试一下看看。</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>该语言没有可供播放的示例台词。在语音应用程序中听到声音。</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>还有 {0} 个和另外 {1} 个，有钥匙</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>播放 TTS Voice Catalog 中该语音的简短样本。要听到它朗读您自己的文字，请先安装它。</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>要听到这个声音，首先要下载它的模型：与安装它所进行的下载相同。</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>获取声音以便可以听到</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>显示更多</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>仅显示建议的</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>此处列出了 {2} 的 {1} 个离线语音中的 {0} 个，最好的排在前面；其余的位于主应用程序的“语音”下。</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>此处列出了 {2} 的 {1} 个离线语音中的 {0} 个。其他是带有多种声音的模型，可以在主应用程序的“语音”下选择。</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>{1} 的所有 {0} 个离线语音，首先是建议的语音。</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>{1} 的 {0} 个离线语音。</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>{0} 的唯一离线语音。</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>语音运行时无法提供该语音所需的发音数据，因此尚无法从此处安装。</value>
+  </data>
 </root>

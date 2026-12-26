@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>કેવળ સ્થાપિત અવાજો દર્શાવો</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>દૂર કરવાનું રદ કર્યું (એડમિન પરવાનગી નકારી) - અવાજ હજી પણ ઇન્સ્ટોલ કરેલો છે</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>{0} ઓળખપત્રો ચકાસો</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>{0} નું Hugging Face ટોકન ચકાસો</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>કોઈપણ પસંદ કરેલ એન્જિનને કીની જરૂર નથી. નીચે આપેલું ટોકન વૈકલ્પિક છે: તે તેના એન્જિનના વધુ અવાજોને અનલૉક કરે છે. મૂલ્યો ફક્ત આ કમ્પ્યુટર પર સાચવવામાં આવે છે.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>ઝડપ બદલી શકાતી નથી</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>પિચ બદલી શકાતી નથી</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>સ્પીચ રનટાઇમ એ કહી શકતું નથી કે કયા એન્જિન ઇન્ટરનેટ વિના કામ કરે છે, તેથી તેના ઑફલાઇન એન્જિન સૂચિબદ્ધ નથી - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>સ્પીચ રનટાઇમની એન્જિન સૂચિ વાંચી શકાતી નથી, તેથી તેના ઑફલાઇન એન્જિન સૂચિબદ્ધ નથી અને તેના ક્લાઉડ એન્જિન બિલ્ટ-ઇન સૂચિમાંથી આવે છે - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>ઑફલાઇન LLM-આધારિત ભાષણ (10 ભાષાઓ વત્તા કોઈપણ સંદર્ભ રેકોર્ડિંગમાંથી શૂન્ય-શૉટ). જ્યારે તમે વૉઇસ ઇન્સ્ટોલ કરો છો ત્યારે GGUF મોડલ્સ (~1.6 GB) ડાઉનલોડ થાય છે.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>સંદર્ભ ક્લિપમાંથી વૉઇસ ક્લોનિંગ સાથે 600+ ભાષાઓમાં ઑફલાઇન ભાષણ. જ્યારે તમે વૉઇસ ઇન્સ્ટોલ કરો છો ત્યારે GGUF મોડલ્સ (~1.3 GB) ડાઉનલોડ થાય છે.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>ઑફલાઇન ભાષણ કે જે આ ઉપકરણ પર ચાલે છે. જ્યારે તમે વૉઇસ ઇન્સ્ટોલ કરો છો ત્યારે સ્પીચ એન્જિન દ્વારા મોડલ્સ ડાઉનલોડ અને મેનેજ કરવામાં આવે છે.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>ઑફલાઇન ભાષણ કે જે આ ઉપકરણ પર ચાલે છે. જ્યારે તમે વૉઇસ ઇન્સ્ટોલ કરો છો ત્યારે સ્પીચ એન્જિન દ્વારા મોડલ્સ ડાઉનલોડ અને મેનેજ કરવામાં આવે છે; તેના કેટલાક અવાજોને Hugging Face ટોકન (પ્રમાણપત્ર ટેબ)ની જરૂર છે.</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face ટોકન</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>વૈકલ્પિક</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>વૈકલ્પિક: તે {0} ના {1} વધુ અવાજોને અનલૉક કરે છે. તેમના મૉડલ Hugging Face પર ગેટ કરેલા છે: દરેક મૉડલની શરતોને તેના પૃષ્ઠ પર સ્વીકારો, પછી ટોકન દાખલ કરો.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>તે અવાજોનું લાઇસન્સ: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (વ્યાપારી ઉપયોગ માટે નથી)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face ટોકન દાખલ કરો</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Hugging Face વપરાશકર્તા {0}. જ્યારે તે ડાઉનલોડ થાય છે ત્યારે દરેક મોડેલની ઍક્સેસ તપાસવામાં આવે છે.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face એ આ ટોકન સ્વીકાર્યું નહીં</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face એ જવાબ ન આપ્યો</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>વૈકલ્પિક</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} વધુ {0} વૉઇસને Hugging Face ટોકનની જરૂર છે (પ્રમાણપત્ર ટેબ).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>બિન-વ્યવસાયિક</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>લાઇસન્સ {0}: વ્યાપારી ઉપયોગ માટે નથી</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>લાઇસન્સ: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: તેના અવાજો સ્પીચ રનટાઈમથી વાંચી શકાયા નથી - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: સ્પીચ રનટાઈમ તેના માટે ડાઉનલોડ કરી શકાય તેવા કોઈ મોડલની યાદી આપતું નથી</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>{0} ઇન્સ્ટોલ કરેલા વૉઇસને તેમના મૉડલના ઑડિઓ ફોર્મેટમાં અપડેટ કર્યા, જેથી તેઓ યોગ્ય ઝડપે વગાડે</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>પ્રાયોગિક એન્જિન બતાવો</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>દૃશ્યમાન પ્રમાણભૂત એન્જિન પસંદ કરો. પ્રાયોગિક એન્જિનોને વ્યક્તિગત રીતે સક્ષમ કરો.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>પ્રાયોગિક</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>ઉચ્ચાર ડેટા તૈયાર કરી રહ્યાં છીએ...</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>ઉચ્ચાર ડેટા તૈયાર કરી શકાયો નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>ક્લોન્સ બનાવો અથવા મેનેજ કરો</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>અવાજને ક્લોન કરો</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>ટૂંકા રેકોર્ડિંગમાંથી નવો અવાજ બનાવો. આ કમ્પ્યુટર પર બધું જ રહે છે.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>નવો ક્લોન કરેલ અવાજ</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>વૉઇસ ક્લોનિંગ માટે ક્લોનિંગ-સક્ષમ વૉઇસ મૉડલની જરૂર છે. પહેલા સ્વરો ટેબમાંથી Qwen3-TTS local, PocketTTS અથવા ZipVoice ડાઉનલોડ કરો.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>અવાજનું નામ</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>વૉઇસ મૉડલ</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - ઉચ્ચાર અને પ્રોસોડી ક્લોન કરેલ</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>ક્લોન કરેલ અવાજ કેટલી ઝડપથી બોલે છે તે તેના મોડેલ અને તમારા કમ્પ્યુટર પર આધારિત છે. PocketTTS ઝડપી છે; ZipVoice, Qwen3 અને OmniVoice મોડલ નોંધપાત્ર રીતે ધીમું હોઈ શકે છે.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>સંદર્ભ રેકોર્ડિંગ</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>.wav રેકોર્ડિંગ પસંદ કરો</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>બ્રાઉઝ કરો...</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>10 થી 30 સેકન્ડની સ્પષ્ટ વાણી એક વ્યક્તિ દ્વારા, કોઈ સંગીત અથવા પૃષ્ઠભૂમિ અવાજ વિના.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>ટ્રાન્સક્રિપ્ટ (રેકોર્ડિંગમાં ચોક્કસ શબ્દો)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>આ મોડેલ માટે વૈકલ્પિક</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>આપમેળે લખાણ લખો</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>ટ્રાન્સક્રાઈબ કરી રહ્યું છે...</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>અનુલેખિત. રેકોર્ડિંગ સામે ટ્રાન્સક્રિપ્ટ તપાસો.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>આપમેળે ટ્રાંસ્ક્રાઇબ કરી શકાયું નથી. તમે જે શબ્દો સાંભળો છો તે લખો.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>ભાષા</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>સાચવો</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>SAPI માં સાચવો અને ઇન્સ્ટોલ કરો</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>સાચવેલ {0}.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>મારા ક્લોન્સ</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>હજી સુધી કોઈ ક્લોન કરેલા અવાજો નથી.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>દૂર કરો</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>{0} દૂર કર્યું.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>પૂર્વાવલોકન કરી રહ્યું છે...</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>હેલો. આ મારો ક્લોન કરેલ અવાજ છે.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>આ ક્લોન માટે વૉઇસ મૉડલ અથવા રેકોર્ડિંગ ખૂટે છે.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>કોઈ ક્લોનિંગ-સક્ષમ વૉઇસ મૉડલ ઇન્સ્ટોલ કરેલ નથી.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>ક્લોનિંગ-સક્ષમ મોડલ્સની સૂચિ બનાવી શકાઈ નથી.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>રેકોર્ડિંગ વાંચી શકાયું નથી.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>કામ કરી રહ્યું છે...</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>ક્લોન કરેલ અવાજ સાચવી શકાયો નથી.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>ડાઉનલોડ જરૂરી ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>ડાઉનલોડ કરો અને ઉપયોગ કરો</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>ક્લોન કરેલ · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>તૈયાર છે</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>આ Windows બિલ્ડમાં આ એન્જિન સાથે ક્લોનિંગ અનુપલબ્ધ છે.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>પ્રાયોગિક સ્થાનિક-એન્જિન બિલ્ડની જરૂર છે.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>ટ્રાન્સક્રિપ્શન કરતા પહેલા WAV રેકોર્ડિંગ પસંદ કરો.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>આ ક્લોન અને તેનું સાચવેલ રેકોર્ડિંગ કાઢી નાખીએ? આ વિન્ડોઝમાંથી અવાજને પણ અનઇન્સ્ટોલ કરે છે.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>ક્લોન અને રેકોર્ડિંગ કાઢી નાખો</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>રદ કરો</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>અવાજ સેટ કરો</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>કઈ ભાષા?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>અવાજ પસંદ કરો</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>ઇન્સ્ટોલ કરી રહ્યું છે</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>તમારો અવાજ તૈયાર છે</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>3 માંથી {0} પગલું</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>થઈ ગયું</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>તમારી સ્પીચ ઍપ કઈ ભાષા બોલે એવું તમે ઇચ્છો છો?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>ભાષા શોધવા માટે ટાઇપ કરો</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>માત્ર અવાજોવાળી ભાષાઓ જે ઑફલાઇન કાર્ય કરે છે</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>અવાજો શોધી રહ્યાં છીએ...</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} ઑફલાઇન</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>ઑફલાઇન</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>નિઃશુલ્ક ઑનલાઇન</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>કી સાથે, {0} પણ</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>કીની જરૂર હોય તેવા અવાજો (Azure, OpenAI, Google…) મુખ્ય એપમાં, પ્રમાણપત્ર હેઠળ સેટ કરવામાં આવે છે.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>ઓનલાઈન અવાજો હમણાં જ સૂચિબદ્ધ થઈ શક્યા નથી, તેથી માત્ર ઑફલાઈન જ ઑફર કરવામાં આવે છે. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>{0} માટે અવાજો</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>હજુ સુધી {0} માટે ઓફર કરવા માટે કોઈ અવાજ નથી. ઑનલાઇન વૉઇસને મંજૂરી આપો અથવા મુખ્ય ઍપમાં જુઓ.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>આ ભાષા માટે વધુ અવાજો અને સેવાઓ કે જેને ચાવીની જરૂર છે, મુખ્ય એપ્લિકેશનમાં છે.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>ઑનલાઇન · મફત · કોઈ કી નહીં</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>ઑફલાઇન કામ કરે છે · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>ઑફલાઇન કામ કરે છે</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>ઑફલાઇન</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>ઓનલાઈન</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>ઇન્સ્ટોલ કરેલ</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>ભલામણ કરેલ</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>ઉચ્ચ ગુણવત્તા, મોટી અને ધીમી</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>નાના અને ઝડપી</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>સ્ત્રી</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>પુરૂષ</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>આ વૉઇસ ઇન્સ્ટોલ કરો</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>પહેલેથી જ ઇન્સ્ટોલ કરેલું છે</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>તૈયાર થઈ રહ્યું છે...</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>વિન્ડોઝ સાથે VoiceGardenની નોંધણી કરી રહ્યાં છીએ…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>ઇન્સ્ટોલ કરી રહ્યું છે</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>આ કમ્પ્યુટર પર VoiceGarden ઍડપ્ટર ઇન્સ્ટોલ કરેલું નથી, તેથી વૉઇસનો ઉપયોગ કરી શકાતો નથી. તેને ઇન્સ્ટોલ કરવા માટે setup.exe ચલાવો, પછી અહીં પાછા આવો.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden Windows સાથે રજીસ્ટર થઈ શક્યું નથી. તેને ત્યાં રજીસ્ટર કરવા માટે ઉન્નત ટેબ ખોલો.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>તે અવાજ હવે ઓફર કરવામાં આવતો નથી.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>અવાજ</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} તૈયાર છે</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>તમારો અવાજ તૈયાર છે</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>તમારી સ્પીચ ઍપમાં, વૉઇસ “{0}” પસંદ કરો. જો એપ્લિકેશન પહેલેથી જ ખુલ્લી હતી, તો તેને બંધ કરો અને તેને ફરીથી ખોલો જેથી તે નવો અવાજ જુએ.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>તે સાંભળો</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>ઑફલાઇન કામ કરતી વૉઇસ એકવાર તેનું મૉડલ આ કમ્પ્યુટર પર હોય ત્યારે સાંભળી શકાય છે: તે ઇન્સ્ટોલ થઈ ગયા પછી, અથવા જો તમે તેને પહેલાં પસંદ કર્યું હોય.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>બીજો અવાજ પસંદ કરો</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>સમાપ્ત કરો</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>હમણાં માટે અવગણો</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>આ શું શેર કરે છે</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>અવાજો સૂચિબદ્ધ કરી શકાયા નથી: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>અવાજ સેટ કરો</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>એક ભાષા અને અવાજ પસંદ કરો અને VoiceGarden તમારા માટે તેને ઇન્સ્ટોલ કરે છે. તે સેટઅપ છે જે પ્રથમ વખત ચાલે છે; તે કોઈપણ સમયે ફરીથી ચલાવી શકાય છે.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>અવાજ સેટ કરો</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} ઑફલાઇન, ચકાસાયેલ</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 ઑફલાઇન, વણચકાસાયેલ</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>ચકાસાયેલ નથી: તેને અજમાવી જુઓ અને જુઓ</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>આ અવાજ સાંભળવા માટે {0} માં કંઈક લખો</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>સ્પીચ રનટાઈમે આ અવાજને તપાસ્યો નથી, અને તે ફક્ત તેની પોતાની ભાષાની સ્ક્રિપ્ટ વાંચે છે. તમે તેને ઇન્સ્ટોલ કરો તે પહેલાં તેને તમારા થોડા શબ્દો સાથે સાંભળો.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>ચકાસાયેલ</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>સ્પીચ રનટાઈમે આ મોડેલને ચેક કર્યું નથી. તે યોગ્ય લાગતું નથી: તેનો પ્રયાસ કરો અને જુઓ.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>રમવા માટે આ ભાષામાં કોઈ નમૂના રેખા નથી. તમારી સ્પીચ એપ્લિકેશનમાં અવાજ સાંભળો.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>કી સાથે, {0} અને {1} વધુ</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>TTS Voice Catalog માંથી આ વૉઇસનો ટૂંકો નમૂનો વગાડે છે. તેને સાંભળવા માટે તમારા પોતાના શબ્દો વાંચો, પહેલા તેને ઇન્સ્ટોલ કરો.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>આ અવાજ સાંભળવા માટે, તેનું મોડેલ પ્રથમ ડાઉનલોડ થાય છે: તે જ ડાઉનલોડ જે તેને ઇન્સ્ટોલ કરવાથી થાય છે.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>અવાજ મેળવવો જેથી તે સાંભળી શકાય</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>વધુ બતાવો</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>સૂચવેલા જ બતાવો</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{2} માટેના {1} ઑફલાઇન અવાજોમાંથી {0} અહીં સૂચિબદ્ધ છે, શ્રેષ્ઠ અવાજો પ્રથમ; બાકીના મુખ્ય એપ્લિકેશનમાં છે, સ્વરો હેઠળ.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{2} માટે {1} ઑફલાઇન વૉઇસમાંથી {0} અહીં સૂચિબદ્ધ છે. અન્ય મૉડલ છે જેમાં અનેક વૉઇસ છે, જે મુખ્ય ઍપમાં સ્વરો હેઠળ પસંદ કરવામાં આવે છે.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>{1} માટે તમામ {0} ઑફલાઇન વૉઇસ, સૂચવેલા વૉઇસ પહેલાં.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>{1} માટે {0} ઑફલાઇન વૉઇસ.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>{0} માટે એક ઑફલાઇન વૉઇસ.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>સ્પીચ રનટાઈમ આ અવાજની જરૂર હોય તેવો ઉચ્ચાર ડેટા પ્રદાન કરી શકતો નથી, તેથી તે હજી સુધી અહીંથી ઇન્સ્ટોલ કરી શકાતો નથી.</value>
+  </data>
 </root>

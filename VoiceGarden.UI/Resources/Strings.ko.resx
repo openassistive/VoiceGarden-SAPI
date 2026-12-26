@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>설치된 음성만 표시</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>제거 취소됨(관리자 권한 거부됨) - 음성은 여전히 ​​설치되어 있음</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>{0} 자격 증명 확인</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>{0}의 Hugging Face 토큰 확인</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>선택한 엔진에는 키가 필요하지 않습니다. 아래 토큰은 선택 사항입니다. 엔진의 더 많은 목소리를 잠금 해제합니다. 값은 이 컴퓨터에만 저장됩니다.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>속도는 변경할 수 없습니다.</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>피치를 변경할 수 없습니다.</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>음성 런타임은 인터넷 없이 작동하는 엔진을 말할 수 없으므로 오프라인 엔진이 나열되지 않습니다. - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>음성 런타임의 엔진 목록을 읽을 수 없으므로 오프라인 엔진이 나열되지 않고 클라우드 엔진이 기본 제공 목록에서 제공됩니다. - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>오프라인 LLM 기반 음성(10개 언어 + 참조 녹음의 제로샷). 음성을 설치하면 GGUF 모델(~1.6GB)이 다운로드됩니다.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>참조 클립에서 음성 복제를 통해 600개 이상의 언어로 오프라인 연설이 가능합니다. 음성을 설치할 때 GGUF 모델(~1.3GB)이 다운로드됩니다.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>이 장치에서 실행되는 오프라인 음성입니다. 음성을 설치할 때 음성 엔진에서 모델을 다운로드하고 관리합니다.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>이 장치에서 실행되는 오프라인 음성입니다. 음성을 설치할 때 음성 엔진에서 모델을 다운로드하고 관리합니다. 일부 목소리에는 Hugging Face 토큰(자격 증명 탭)이 필요합니다.</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face 토큰</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>선택 과목</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>선택 사항: {0}의 음성을 {1}개 더 잠금 해제합니다. 해당 모델은 Hugging Face에서 접근이 제한되어 있으므로, 각 모델의 페이지에서 이용 약관에 동의한 후 토큰을 입력하세요.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>해당 음성의 라이센스: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0}(상업적 용도가 아님)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Hugging Face 토큰을 입력하세요</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Hugging Face 사용자 {0}. 각 모델의 액세스는 다운로드 시 확인됩니다.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face가 이 토큰을 수락하지 않았습니다.</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face가 응답하지 않았습니다.</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>선택 과목</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>추가로 {1}개의 {0} 음성에 Hugging Face 토큰(자격 증명 탭)이 필요합니다.</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>비상업적</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>라이센스 {0}: 상업적인 용도가 아닙니다.</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>라이센스: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: 음성 런타임에서 음성을 읽을 수 없습니다. - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: 음성 런타임은 다운로드 가능한 모델을 나열하지 않습니다.</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>설치된 {0} 음성을 해당 모델의 오디오 형식으로 업데이트하여 올바른 속도로 재생되도록 했습니다.</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>실험적인 엔진 표시</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>눈에 보이는 표준 엔진을 선택하세요. 실험용 엔진을 개별적으로 활성화합니다.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>실험적</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>발음 데이터 준비 중…</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>발음 데이터를 준비할 수 없습니다. 연결을 확인하고 다시 시도하세요.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>클론 생성 또는 관리</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>음성 복제</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>짧은 녹음으로 새로운 목소리를 만들어보세요. 모든 것이 이 컴퓨터에 유지됩니다.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>새로 복제된 음성</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>음성 복제에는 복제 가능 음성 모델이 필요합니다. 먼저 목소리 탭에서 Qwen3-TTS local, PocketTTS 또는 ZipVoice를 다운로드하세요.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>음성 이름</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>음성 모델</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - 악센트 및 운율 복제됨</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>복제된 음성이 말하는 속도는 해당 모델과 컴퓨터에 따라 다릅니다. PocketTTS는 빠릅니다. ZipVoice, Qwen3 및 OmniVoice 모델은 눈에 띄게 느려질 수 있습니다.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>참고녹음</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>.wav 녹음을 선택하세요</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>먹다…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>음악이나 배경 소음 없이 한 사람의 명확한 음성이 10~30초 동안 제공됩니다.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>성적 증명서(녹음 내용의 정확한 단어)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>이 모델의 선택 사항</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>자동으로 스크립트 작성</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>스크립트 작성 중…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>전사되었습니다. 녹음 내용과 비교하여 성적표를 확인하세요.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>자동으로 스크립트를 작성할 수 없습니다. 들리는 단어를 입력하세요.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>구하다</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>SAPI에 저장 및 설치</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>{0}을(를) 저장했습니다.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>내 클론</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>아직 복제된 음성이 없습니다.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>제거하다</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>{0}을(를) 제거했습니다.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>미리보기 중…</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>안녕하세요. 이것은 내 복제된 목소리입니다.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>이 클론의 음성 모델 또는 녹음이 누락되었습니다.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>복제 가능한 음성 모델이 설치되어 있지 않습니다.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>복제 가능 모델을 나열할 수 없습니다.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>녹음 내용을 읽을 수 없습니다.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>일하고 있는…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>복제된 음성을 저장할 수 없습니다.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>다운로드가 필요합니다({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>다운로드 및 사용</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>복제됨 · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>준비가 된</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>이 Windows 빌드에서는 이 엔진을 사용한 복제를 사용할 수 없습니다.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>실험적인 로컬 엔진 빌드가 필요합니다.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>전사하기 전에 WAV 녹음을 선택하세요.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>이 클론과 저장된 기록을 삭제하시겠습니까? 그러면 Windows에서 음성도 제거됩니다.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>클론 및 녹화 삭제</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>음성 설정</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>어떤 언어?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>음성을 선택하세요</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>설치 중</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>당신의 목소리가 준비되었습니다</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>3단계 중 {0}단계</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>음성 앱에서 어떤 언어를 사용하시겠습니까?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>언어를 찾으려면 입력하세요.</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>오프라인에서 작동하는 음성이 있는 언어만</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>목소리를 찾는 중…</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} 오프라인</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>오프라인</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>온라인 무료</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>또한 {0}(키 포함)</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>키가 필요한 음성(Azure, OpenAI, Google…)은 기본 앱의 자격 증명 아래에 설정됩니다.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>지금은 온라인 음성을 나열할 수 없어 오프라인 음성만 제공됩니다. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>{0}의 목소리</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>아직 {0}에 대해 제공할 음성이 없습니다. 온라인 음성을 허용하거나 기본 앱을 살펴보세요.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>이 언어에 대한 더 많은 음성과 키가 필요한 서비스는 기본 앱에 있습니다.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>온라인 · 무료 · 열쇠 없음</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>오프라인으로 작동 · {0:N0}MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>오프라인으로 작동</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>오프라인</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>온라인</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>설치됨</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>추천</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>더 높은 품질, 더 크고 더 느린 속도</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>작고 빠르다</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>여성</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>남성</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>이 음성을 설치하세요</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>이미 설치됨</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>준비 중…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>Windows에 VoiceGarden을 등록하는 중…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>설치 중</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>이 컴퓨터에 VoiceGarden 어댑터가 설치되어 있지 않아 음성을 사용할 수 없습니다. setup.exe를 실행하여 설치한 다음 여기로 돌아오세요.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden을 Windows에 등록할 수 없습니다. 고급 탭을 열어 등록하세요.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>그 목소리는 더 이상 제공되지 않습니다.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>목소리</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0}이(가) 준비되었습니다</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>당신의 목소리가 준비되었습니다</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>음성 앱에서 "{0}" 음성을 선택하세요. 앱이 이미 열려 있는 경우 앱을 닫았다가 다시 열어 새 음성을 확인하세요.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>들어보세요</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>해당 모델이 이 컴퓨터에 설치되면 오프라인에서 작동하는 음성을 들을 수 있습니다. 설치한 후 또는 이전에 선택한 경우입니다.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>다른 목소리를 선택하세요</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>마치다</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>지금은 건너뛰세요</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>이것이 공유하는 것</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>음성을 나열할 수 없습니다: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>음성 설정</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>언어와 음성을 선택하면 VoiceGarden이 자동으로 설치해 드립니다. 처음으로 실행되는 설정입니다. 언제든지 다시 실행할 수 있습니다.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>음성 설정</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} 오프라인, 확인되지 않음</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>오프라인 1개, 확인되지 않음</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>확인되지 않음: 시도해 보고 확인해 보세요.</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>이 음성을 들으려면 {0}에 뭔가를 입력하세요</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>음성 런타임은 이 음성을 확인하지 않았으며 자체 언어 스크립트만 읽습니다. 설치하기 전에 몇 마디 말을 들어보세요.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>확인되지 않음</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>음성 런타임은 이 모델을 확인하지 않았습니다. 제대로 들리지 않을 수도 있습니다. 시도해 보고 확인하세요.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>이 언어에는 재생할 샘플 라인이 없습니다. 음성 앱에서 음성을 들어보세요.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>또한 키가 있는 {0} 외 {1}개</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>TTS Voice Catalog에서 이 음성의 짧은 샘플을 재생합니다. 자신의 단어를 읽어주는 것을 들으려면 먼저 설치하십시오.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>이 음성을 듣기 위해 해당 모델이 먼저 다운로드됩니다. 즉, 이를 설치하는 것과 동일한 다운로드가 이루어집니다.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>음성을 들을 수 있도록 가져오기</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>더 보기</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>추천 항목만 표시</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{2}에 대한 오프라인 음성 {1}개 중 {0}개가 여기에 나열되어 있습니다. 가장 좋은 것부터 시작됩니다. 나머지는 메인 앱의 목소리 탭 아래에 있습니다.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{2}에 대한 오프라인 음성 {1}개 중 {0}개가 여기에 나열되어 있습니다. 나머지는 여러 가지 음성이 포함된 모델로, 기본 앱의 목소리 탭 아래에서 선택됩니다.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>{1}에 대한 모든 {0} 오프라인 음성(추천 음성 먼저)</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>{1}의 {0} 오프라인 음성입니다.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>{0}님의 오프라인 음성입니다.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>음성 런타임은 이 음성에 필요한 발음 데이터를 제공할 수 없으므로 아직 여기에서 설치할 수 없습니다.</value>
+  </data>
 </root>

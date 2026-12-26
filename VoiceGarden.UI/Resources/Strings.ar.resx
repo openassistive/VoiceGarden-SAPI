@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>عرض الأصوات المثبتة فقط</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>تم إلغاء الإزالة (تم رفض إذن المشرف) - لا يزال الصوت مثبتًا</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>تحقق من بيانات اعتماد {0}.</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>تحقق من رمز Hugging Face المميز لمحرك {0}</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>لا يوجد محرك محدد يحتاج إلى مفتاح. الرمز أدناه اختياري: فهو يفتح المزيد من أصوات محركه. يتم حفظ القيم على هذا الكمبيوتر فقط.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>لا يمكن تغيير السرعة</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>لا يمكن تغيير الملعب</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>لم يتمكن وقت تشغيل الكلام من تحديد المحركات التي تعمل بدون الإنترنت، لذلك لم يتم إدراج محركاتها غير المتصلة بالإنترنت - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>تعذرت قراءة قائمة محركات وقت تشغيل الكلام، لذا لم يتم إدراج محركاتها غير المتصلة وتأتي محركاتها السحابية من قائمة مضمنة - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>الكلام المستند إلى LLM دون الاتصال بالإنترنت (10 لغات بالإضافة إلى لقطة صفرية من أي تسجيل مرجعي). يتم تنزيل نماذج GGUF (~1.6 جيجابايت) عند تثبيت الصوت.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>التحدث دون اتصال بالإنترنت بأكثر من 600 لغة مع استنساخ الصوت من مقطع مرجعي. يتم تنزيل نماذج GGUF (~1.3 جيجابايت) عند تثبيت الصوت.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>الكلام بلا إنترنت الذي يتم تشغيله على هذا الجهاز. يتم تنزيل النماذج وإدارتها بواسطة محرك الكلام عند تثبيت الصوت.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>الكلام بلا إنترنت الذي يتم تشغيله على هذا الجهاز. يتم تنزيل النماذج وإدارتها بواسطة محرك الكلام عند تثبيت الصوت؛ تحتاج بعض أصواتها إلى رمز Hugging Face (علامة التبويب المؤهلات).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>رمز Hugging Face المميز</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>خياري</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>اختياري: يفتح {1} من الأصوات الإضافية لـ {0}. نماذجها مقيّدة على Hugging Face: اقبل شروط كل نموذج في صفحته هناك، ثم أدخل رمزًا مميزًا.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>ترخيص تلك الأصوات: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (ليس للاستخدام التجاري)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>أدخل رمز Hugging Face المميز</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>مستخدم Hugging Face {0}. يتم التحقق من وصول كل نموذج عند تنزيله.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>لم يقبل Hugging Face هذا الرمز المميز</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>لم يجب Hugging Face</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>خياري</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>يحتاج {1} من أصوات {0} الأخرى إلى رمز Hugging Face المميز (علامة التبويب المؤهلات).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>غير تجاري</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>الترخيص {0}: ليس للاستخدام التجاري</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>الترخيص: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: لا يمكن قراءة أصواته من وقت تشغيل الكلام - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: لا يسرد وقت تشغيل الكلام أي نموذج قابل للتنزيل له</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>تم تحديث {0} الأصوات المثبتة إلى تنسيق الصوت الخاص بنموذجها، بحيث يتم تشغيلها بالسرعة المناسبة</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>عرض المحركات التجريبية</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>حدد المحركات القياسية المرئية. تمكين المحركات التجريبية بشكل فردي.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>تجريبي</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>جارٍ تحضير بيانات النطق…</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>تعذر إعداد بيانات النطق. تحقق من اتصالك وحاول مرة أخرى.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>إنشاء أو إدارة الحيوانات المستنسخة</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>استنساخ صوت</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>اصنع صوتًا جديدًا من تسجيل قصير. كل شيء يبقى على هذا الكمبيوتر.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>صوت مستنسخ جديد</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>يحتاج استنساخ الصوت إلى نموذج صوتي قادر على الاستنساخ. قم بتنزيل Qwen3-TTS local أو PocketTTS أو ZipVoice من علامة تبويب الأصوات أولاً.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>اسم الصوت</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>نموذج صوتي</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - استنساخ اللهجة والعروض</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>تعتمد سرعة تحدث الصوت المستنسخ على طرازه وعلى جهاز الكمبيوتر الخاص بك. PocketTTS سريع؛ يمكن أن تكون نماذج ZipVoice وQwen3 وOmniVoice أبطأ بشكل ملحوظ.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>التسجيل المرجعي</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>اختر تسجيلًا بتنسيق ‎.wav</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>تصفح…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>من 10 إلى 30 ثانية من الكلام الواضح من شخص واحد، بدون موسيقى أو ضجيج في الخلفية.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>النص (الكلمات الدقيقة في التسجيل)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>اختياري لهذا النموذج</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>نسخ تلقائيا</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>جارٍ النسخ…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>مكتوب. تحقق من النص مقابل التسجيل.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>تعذر تحويل الصوت إلى نص تلقائيًا. اكتب الكلمات التي تسمعها.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>لغة</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>يحفظ</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>حفظ وتثبيت إلى SAPI</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>تم الحفظ {0}.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>مستنسخاتي</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>لا توجد أصوات مستنسخة حتى الآن.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>يزيل</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>تمت إزالة {0}.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>جارٍ المعاينة…</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>مرحبًا. هذا هو صوتي المستنسخ.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>النموذج الصوتي أو التسجيل لهذا الاستنساخ مفقود.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>لم يتم تثبيت أي نموذج صوتي قادر على الاستنساخ.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>لا يمكن إدراج النماذج القادرة على الاستنساخ.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>لا يمكن قراءة التسجيل.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>عمل…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>لا يمكن حفظ الصوت المستنسخ.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>التنزيل مطلوب ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>تحميل واستخدام</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>مستنسخ · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>مستعد</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>الاستنساخ باستخدام هذا المحرك غير متوفر في إصدار Windows هذا.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>يتطلب بناء محرك محلي تجريبي.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>اختر تسجيل WAV قبل النسخ.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>هل تريد حذف هذا النسخ وتسجيله المحفوظ؟ يؤدي هذا أيضًا إلى إلغاء تثبيت الصوت من Windows.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>حذف النسخ والتسجيل</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>يلغي</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>إعداد صوت</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>اي لغة؟</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>اختر صوتًا</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>التثبيت</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>صوتك جاهز</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>الخطوة {0} من 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>منتهي</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>ما هي اللغة التي تريد أن يتحدث بها تطبيق الكلام الخاص بك؟</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>اكتب للعثور على لغة</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>فقط اللغات ذات الأصوات التي تعمل دون اتصال بالإنترنت</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>أبحث عن أصوات...</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} غير متصل</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>مجاني على الإنترنت</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>أيضًا {0}، بمفتاح</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>يتم إعداد الأصوات التي تحتاج إلى مفتاح (Azure، OpenAI، Google...) في التطبيق الرئيسي، ضمن المؤهلات.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>لا يمكن إدراج الأصوات عبر الإنترنت الآن، لذلك يتم عرض الأصوات غير المتصلة بالإنترنت فقط. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>أصوات لـ {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>لا يوجد صوت لتقديمه لـ {0} حتى الآن. اسمح بالأصوات عبر الإنترنت، أو ابحث في التطبيق الرئيسي.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>المزيد من الأصوات لهذه اللغة، والخدمات التي تحتاج إلى مفتاح، موجودة في التطبيق الرئيسي.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>متصل · مجاني · بدون مفتاح</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>يعمل دون اتصال · {0:N0} ميغابايت</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>يعمل حاليا</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>غير متصل</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>متصل</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>تم التثبيت</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>مُستَحسَن</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>جودة أعلى وأكبر وأبطأ</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>صغير وسريع</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>أنثى</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>ذكر</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>تثبيت هذا الصوت</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>تم تثبيته بالفعل</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>الاستعداد…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>تسجيل VoiceGarden مع Windows...</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>التثبيت</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>لم يتم تثبيت محول VoiceGarden على هذا الكمبيوتر، لذا لا يمكن استخدام الصوت. قم بتشغيل setup.exe لتثبيته، ثم عد إلى هنا.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>تعذر تسجيل VoiceGarden في Windows. افتح علامة التبويب خيارات متقدمة لتسجيله هناك.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>لم يعد يتم تقديم هذا الصوت.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>الصوت</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} جاهز</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>صوتك جاهز</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>في تطبيق الكلام، اختر الصوت "{0}". إذا كان التطبيق مفتوحًا بالفعل، فأغلقه وافتحه مرة أخرى حتى يرى الصوت الجديد.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>اسمعه</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>يمكن سماع الصوت الذي يعمل دون الاتصال بالإنترنت بمجرد وجود طرازه على هذا الكمبيوتر: بعد تثبيته، أو إذا اخترته من قبل.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>اختر صوتًا آخر</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>ينهي</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>تخطي الآن</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>ما يشارك هذا</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>لا يمكن إدراج الأصوات: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>إعداد صوت</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>اختر لغة وصوتًا، وسيقوم VoiceGarden بتثبيته لك. إنه الإعداد الذي يتم تشغيله في المرة الأولى؛ ويمكن تشغيله مرة أخرى في أي وقت.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>إعداد صوت</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} غير متصل، لم يتم التحقق منه</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 غير متصل، لم يتم التحقق منه</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>لم يتم التحقق منه: جربه وانظر</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>اكتب شيئًا في {0} لسماع هذا الصوت</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>لم يتحقق مشغّل الكلام من هذا الصوت، ويقرأ فقط حروف لغته الخاصة. استمع إليه ببعض الكلمات منك قبل تثبيته.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>لم يتم التحقق منه</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>لم يتحقق وقت تشغيل الكلام من هذا النموذج. قد لا يبدو الأمر صحيحًا: جربه وانظر.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>لا يوجد سطر عينة في هذه اللغة للعب. سماع الصوت في تطبيق الكلام الخاص بك.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>أيضًا {0} و{1} أخرى، بمفتاح</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>تشغيل عينة قصيرة من هذا الصوت من TTS Voice Catalog. لسماعها وهي تقرأ كلمات خاصة بك، قم بتثبيتها أولاً.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>لسماع هذا الصوت، يتم تنزيل النموذج الخاص به أولاً: نفس التنزيل الذي يتم إجراؤه عند تثبيته.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>الحصول على الصوت حتى يمكن سماعه</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>عرض المزيد</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>إظهار المقترحين فقط</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{0} من {1} الأصوات غير المتصلة بالإنترنت لـ {2} مدرجة هنا، الأفضل أولاً؛ الباقي موجود في التطبيق الرئيسي، ضمن الأصوات.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{0} من {1} الأصوات غير المتصلة بالإنترنت لـ {2} مدرجة هنا. أما النماذج الأخرى فهي عبارة عن نماذج تحتوي على عدة أصوات، والتي يتم اختيارها في التطبيق الرئيسي، ضمن الأصوات.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>جميع الأصوات غير المتصلة بالإنترنت البالغ عددها {0} لـ {1}، الأصوات المقترحة أولاً.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>{0} الأصوات غير المتصلة بالإنترنت لـ {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>الصوت الوحيد غير المتصل بالإنترنت لـ {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>لم يتمكن وقت تشغيل الكلام من توفير بيانات النطق التي يحتاجها هذا الصوت، لذا لا يمكن تثبيته من هنا حتى الآن.</value>
+  </data>
 </root>

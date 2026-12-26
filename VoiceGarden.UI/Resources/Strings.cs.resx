@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>Zobrazit pouze nainstalované hlasy</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>Odstranění zrušeno (oprávnění správce odepřeno) - hlas je stále nainstalován</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>Ověřte přihlašovací údaje {0}</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>Ověřte token Hugging Face pro {0}</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>Žádný vybraný motor nepotřebuje klíč. Token níže je volitelný: odemyká více hlasů svého enginu. Hodnoty jsou uloženy pouze v tomto počítači.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>Rychlost nelze změnit</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>Výšku nelze změnit</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>Řečový běhový modul nedokázal určit, které motory fungují bez internetu, takže jeho offline motory nejsou uvedeny – {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>Seznam modulů běhového modulu řeči nelze přečíst, takže jeho offline moduly nejsou uvedeny a jeho cloudové moduly pocházejí z vestavěného seznamu – {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>Offline řeč založená na LLM (10 jazyků plus nulový záznam z libovolné referenční nahrávky). Modely GGUF (~1,6 GB) se stahují při instalaci hlasu.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>Offline řeč ve více než 600 jazycích s klonováním hlasu z referenčního klipu. Modely GGUF (~1,3 GB) se stahují při instalaci hlasu.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>Offline řeč, která běží na tomto zařízení. Modely se stahují a spravují hlasovým modulem při instalaci hlasu.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>Offline řeč, která běží na tomto zařízení. Modely jsou stahovány a spravovány řečovým modulem při instalaci hlasu; některé jeho hlasy potřebují token Hugging Face (karta Přihlašovací údaje).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Token Hugging Face</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>Volitelný</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>Volitelné: odemkne {1} dalších hlasů pro {0}. Jejich modely jsou na Hugging Face uzamčeny: přijměte podmínky každého modelu na jeho stránce tam a poté zadejte token.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>Licence těchto hlasů: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (není pro komerční použití)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Zadejte token Hugging Face</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Uživatel Hugging Face {0}. Přístup každého modelu je při stahování zkontrolován.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Hugging Face tento token nepřijal</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Hugging Face neodpověděl</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>Volitelný</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>Dalších {1} {0} hlasů potřebuje token Hugging Face (karta Přihlašovací údaje).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>Nekomerční</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>Licence {0}: není pro komerční použití</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>Licence: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: jeho hlasy nelze přečíst z běhového modulu řeči – {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: běhový modul řeči pro něj neuvádí žádný model ke stažení</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>Aktualizovali {0} nainstalované hlasy na zvukový formát svého modelu, aby přehrávaly správnou rychlostí</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>Ukažte experimentální motory</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>Vyberte viditelné standardní motory. Povolit experimentální motory jednotlivě.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>Experimentální</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>Příprava dat výslovnosti…</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>Nelze připravit data výslovnosti. Zkontrolujte připojení a zkuste to znovu.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>Vytvářejte nebo spravujte klony</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>Naklonujte hlas</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>Vytvořte nový hlas z krátké nahrávky. Všechno zůstane na tomto počítači.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>Nový klonovaný hlas</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>Klonování hlasu vyžaduje hlasový model schopný klonování. Nejprve si stáhněte Qwen3-TTS local, PocketTTS nebo ZipVoice ze záložky Hlasy.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>Jméno hlasu</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>Hlasový model</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - klonování přízvuku a prozodie</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>Jak rychle klonovaný hlas mluví, závisí na jeho modelu a na vašem počítači. PocketTTS je rychlý; modely ZipVoice, Qwen3 a OmniVoice mohou být znatelně pomalejší.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>Referenční záznam</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>Vyberte záznam .wav</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>Prohlížet…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>10 až 30 sekund čisté řeči od jedné osoby, bez hudby nebo hluku na pozadí.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>Přepis (přesná slova v nahrávce)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>Volitelné pro tento model</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>Přepisujte automaticky</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>Přepis…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>Přepsáno. Zkontrolujte přepis oproti nahrávce.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>Nepodařilo se automaticky přepsat. Zadejte slova, která slyšíte.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>Uložit</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>Uložte a nainstalujte do SAPI</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>Uloženo {0}.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>Moje klony</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>Zatím žádné klonované hlasy.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>Odstranit</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>Odebráno {0}.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>Náhled…</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>Ahoj. Tohle je můj klonovaný hlas.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>Hlasový model nebo záznam pro tento klon chybí.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>Není nainstalován žádný hlasový model s možností klonování.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>Nelze uvést modely s možností klonování.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>Záznam se nepodařilo přečíst.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Pracovní…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>Naklonovaný hlas se nepodařilo zachránit.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>Je vyžadováno stažení ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>Stáhnout a používat</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>Klonováno · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>Připravený</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>Klonování pomocí tohoto modulu není v tomto sestavení Windows k dispozici.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>Vyžaduje experimentální sestavení místního motoru.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>Před přepisem vyberte záznam WAV.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>Smazat tento klon a jeho uloženou nahrávku? To také odinstaluje hlas z Windows.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>Smazat klon a záznam</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>Nastavte hlas</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>Jaký jazyk?</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>Vyberte hlas</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>Instalace</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>Váš hlas je připraven</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>Krok {0} ze 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>Kterým jazykem má vaše aplikace pro řeč mluvit?</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>Zadáním vyhledáte jazyk</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>Pouze jazyky s hlasy, které fungují offline</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>Hledání hlasů…</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} offline</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>Zdarma online</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>Také {0} s klíčem</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>Hlasy, které potřebují klíč (Azure, OpenAI, Google…), se nastavují v hlavní aplikaci v části Přihlašovací údaje.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>Online hlasy nebylo možné nyní vypsat, takže jsou nabízeny pouze offline hlasy. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>Hlasy pro {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>Pro uživatele {0} zatím není k dispozici žádný hlas. Povolte online hlasy nebo se podívejte do hlavní aplikace.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>Další hlasy pro tento jazyk a služby, které potřebují klíč, jsou v hlavní aplikaci.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>Online · zdarma · bez klíče</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>Funguje offline · {0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>Funguje offline</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>Instalováno</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>Doporučený</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>Kvalitnější, větší a pomalejší</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>Malý a rychlý</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>žena</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>samec</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>Nainstalujte tento hlas</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>Již nainstalováno</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>Příprava…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>Registrace VoiceGarden ve Windows…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>Instalace</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>Adaptér VoiceGarden není na tomto počítači nainstalován, takže hlas nelze použít. Spusťte setup.exe a nainstalujte jej a poté se vraťte sem.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>VoiceGarden se nepodařilo zaregistrovat ve Windows. Otevřete kartu Moderní a zaregistrujte jej tam.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>Ten hlas se již nenabízí.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>hlas</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>{0} je připraven</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>Váš hlas je připraven</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>V aplikaci řeči vyberte hlas „{0}“. Pokud byla aplikace již otevřena, zavřete ji a znovu otevřete, aby viděla nový hlas.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>Poslechnout</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>Hlas, který funguje offline, můžete slyšet, jakmile bude jeho model v tomto počítači: po jeho instalaci nebo pokud jste si jej vybrali dříve.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>Vyberte jiný hlas</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>Dokončit</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>Zatím přeskočte</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>Co toto sdílí</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>Nelze vypsat hlasy: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>Nastavte hlas</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>Vyberte si jazyk a hlas a VoiceGarden je nainstaluje za vás. Je to nastavení, které se spustí poprvé; lze jej kdykoli znovu spustit.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>Nastavte hlas</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} offline, neověřeno</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 offline, neověřeno</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>Neověřeno: zkuste to a uvidíte</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>Chcete-li tento hlas slyšet, zadejte něco do {0}</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>Hlasový modul tento hlas neověřil a čte pouze písmo svého vlastního jazyka. Před instalací si ho poslechněte s několika vlastními slovy.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>Neověřeno</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>Hlasový modul neověřil tento model. Možná nezní správně: zkuste to a uvidíte.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>V tomto jazyce není k přehrání žádný ukázkový řádek. Poslechněte si hlas v aplikaci řeči.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>Také {0} a {1} další s klíčem</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>Přehraje krátkou ukázku tohoto hlasu z TTS Voice Catalog. Chcete-li jej slyšet číst vlastní slova, nejprve jej nainstalujte.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>Chcete-li tento hlas slyšet, nejprve se stáhne jeho model: stejné stahování jako při instalaci.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>Dostat hlas tak, aby byl slyšet</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>Zobrazit více</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>Zobrazit pouze ty navrhované</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>Zde je uvedeno {0} z {1} offline hlasů pro {2}, nejlepší jsou první; zbytek je v hlavní aplikaci v části Hlasy.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>Zde je uvedeno {0} z {1} offline hlasů pro {2}. Ostatní jsou modely s několika hlasy, které se vybírají v hlavní aplikaci v části Hlasy.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>Všechny hlasy offline ({0}) pro {1}, navrhované jako první.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>{0} offline hlasy pro {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>Jediný offline hlas pro {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>Řečové běhové prostředí nemohlo poskytnout výslovnostní data, která tento hlas potřebuje, takže jej odtud zatím nelze nainstalovat.</value>
+  </data>
 </root>

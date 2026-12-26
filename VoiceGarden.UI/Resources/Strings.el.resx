@@ -597,4 +597,472 @@
   <data name="FilterInstalledOnly" xml:space="preserve">
     <value>Εμφάνιση μόνο των εγκατεστημένων φωνών</value>
   </data>
+  <data name="RemoveCancelled" xml:space="preserve">
+    <value>Η αφαίρεση ακυρώθηκε (δεν επιτρέπεται η άδεια διαχειριστή) - η φωνή εξακολουθεί να είναι εγκατεστημένη</value>
+  </data>
+  <data name="VerifyCredentialsOf" xml:space="preserve">
+    <value>Επαληθεύστε τα διαπιστευτήρια {0}</value>
+  </data>
+  <data name="VerifyHuggingFaceTokenOf" xml:space="preserve">
+    <value>Επαληθεύστε το διακριτικό Hugging Face για {0}</value>
+  </data>
+  <data name="CredentialsIntroOptional" xml:space="preserve">
+    <value>Κανένας επιλεγμένος κινητήρας δεν χρειάζεται κλειδί. Το παρακάτω διακριτικό είναι προαιρετικό: ξεκλειδώνει περισσότερες φωνές του κινητήρα του. Οι τιμές αποθηκεύονται μόνο σε αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="RateNotAdjustable" xml:space="preserve">
+    <value>Η ταχύτητα δεν μπορεί να αλλάξει</value>
+  </data>
+  <data name="PitchNotAdjustable" xml:space="preserve">
+    <value>Ο τόνος δεν μπορεί να αλλάξει</value>
+  </data>
+  <data name="EngineSetupsUnavailable" xml:space="preserve">
+    <value>Ο χρόνος εκτέλεσης ομιλίας δεν μπορούσε να πει ποιοι κινητήρες λειτουργούν χωρίς διαδίκτυο, επομένως οι μηχανές εκτός σύνδεσης δεν αναφέρονται - {0}</value>
+  </data>
+  <data name="EngineListUnavailable" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ανάγνωση της λίστας μηχανών του χρόνου εκτέλεσης ομιλίας, επομένως οι μηχανές εκτός σύνδεσης δεν αναφέρονται και οι μηχανές cloud προέρχονται από μια ενσωματωμένη λίστα - {0}</value>
+  </data>
+  <data name="Qwen3LocalEngineName" xml:space="preserve">
+    <value>Qwen3-TTS local</value>
+  </data>
+  <data name="Qwen3LocalEngineDesc" xml:space="preserve">
+    <value>Ομιλία που βασίζεται σε LLM εκτός σύνδεσης (10 γλώσσες συν μηδενική λήψη από οποιαδήποτε εγγραφή αναφοράς). Τα μοντέλα GGUF (~1,6 GB) λαμβάνονται κατά την εγκατάσταση μιας φωνής.</value>
+  </data>
+  <data name="OmniVoiceLocalEngineName" xml:space="preserve">
+    <value>OmniVoice local</value>
+  </data>
+  <data name="OmniVoiceLocalEngineDesc" xml:space="preserve">
+    <value>Ομιλία εκτός σύνδεσης σε 600+ γλώσσες με κλωνοποίηση φωνής από ένα κλιπ αναφοράς. Τα μοντέλα GGUF (~1,3 GB) λαμβάνονται κατά την εγκατάσταση μιας φωνής.</value>
+  </data>
+  <data name="LocalCatalogEngineDesc" xml:space="preserve">
+    <value>Ομιλία εκτός σύνδεσης που εκτελείται σε αυτήν τη συσκευή. Η λήψη και η διαχείριση των μοντέλων γίνεται από τη μηχανή ομιλίας όταν εγκαθιστάτε μια φωνή.</value>
+  </data>
+  <data name="LocalCatalogEngineDescGated" xml:space="preserve">
+    <value>Ομιλία εκτός σύνδεσης που εκτελείται σε αυτήν τη συσκευή. Η λήψη και η διαχείριση των μοντέλων γίνεται από τη μηχανή ομιλίας όταν εγκαθιστάτε μια φωνή. Μερικές από τις φωνές της χρειάζονται ένα διακριτικό Hugging Face (καρτέλα Δεδομένα Επαλήθευσης).</value>
+  </data>
+  <data name="FieldHuggingFaceToken" xml:space="preserve">
+    <value>Διακριτικό Hugging Face</value>
+  </data>
+  <data name="BadgeOptionalCreds" xml:space="preserve">
+    <value>Προαιρετικός</value>
+  </data>
+  <data name="OptionalTokenNote" xml:space="preserve">
+    <value>Προαιρετικά: ξεκλειδώνει {1} περισσότερες φωνές του {0}. Τα μοντέλα τους είναι στο Hugging Face: αποδεχτείτε τους όρους κάθε μοντέλου στη σελίδα του εκεί και, στη συνέχεια, εισαγάγετε ένα διακριτικό.</value>
+  </data>
+  <data name="GatedVoicesLicence" xml:space="preserve">
+    <value>Άδεια για αυτές τις φωνές: {0}.</value>
+  </data>
+  <data name="LicenseNonCommercialShort" xml:space="preserve">
+    <value>{0} (όχι για εμπορική χρήση)</value>
+  </data>
+  <data name="EnterHuggingFaceToken" xml:space="preserve">
+    <value>Εισαγάγετε ένα διακριτικό Hugging Face</value>
+  </data>
+  <data name="ValidHfToken" xml:space="preserve">
+    <value>Χρήστης Hugging Face {0}. Η πρόσβαση κάθε μοντέλου ελέγχεται κατά τη λήψη του.</value>
+  </data>
+  <data name="RejectedHfToken" xml:space="preserve">
+    <value>Το Hugging Face δεν δέχτηκε αυτό το διακριτικό</value>
+  </data>
+  <data name="HuggingFaceNotReachable" xml:space="preserve">
+    <value>Το Hugging Face δεν απάντησε</value>
+  </data>
+  <data name="TabCredentialsOptional" xml:space="preserve">
+    <value>Προαιρετικός</value>
+  </data>
+  <data name="VoicesGatedModelsNote" xml:space="preserve">
+    <value>{1} περισσότερες φωνές του {0} χρειάζονται ένα διακριτικό Hugging Face (καρτέλα Δεδομένα Επαλήθευσης).</value>
+  </data>
+  <data name="LicenseNonCommercial" xml:space="preserve">
+    <value>Μη εμπορική</value>
+  </data>
+  <data name="LicenseNonCommercialTip" xml:space="preserve">
+    <value>Άδεια {0}: όχι για εμπορική χρήση</value>
+  </data>
+  <data name="LicenseTip" xml:space="preserve">
+    <value>Άδεια: {0}</value>
+  </data>
+  <data name="LocalEngineCatalogueFailed" xml:space="preserve">
+    <value>{0}: οι φωνές του δεν ήταν δυνατό να διαβαστούν από το χρόνο εκτέλεσης ομιλίας - {1}</value>
+  </data>
+  <data name="LocalEngineNoModels" xml:space="preserve">
+    <value>{0}: ο χρόνος εκτέλεσης ομιλίας δεν αναφέρει κανένα μοντέλο με δυνατότητα λήψης για αυτό</value>
+  </data>
+  <data name="VoicesSampleRateFixed" xml:space="preserve">
+    <value>Ενημερώθηκαν οι {0} εγκατεστημένες φωνές στη μορφή ήχου του μοντέλου τους, ώστε να παίζουν με τη σωστή ταχύτητα</value>
+  </data>
+  <data name="QwenCloudEngineName" xml:space="preserve">
+    <value>Qwen Cloud</value>
+  </data>
+  <data name="ShowExperimentalEngines" xml:space="preserve">
+    <value>Εμφάνιση πειραματικών μηχανών</value>
+  </data>
+  <data name="SelectVisibleEngineHint" xml:space="preserve">
+    <value>Επιλέξτε ορατούς τυπικούς κινητήρες. Ενεργοποιήστε τους πειραματικούς κινητήρες ξεχωριστά.</value>
+  </data>
+  <data name="ExperimentalEngine" xml:space="preserve">
+    <value>Πειραματικός</value>
+  </data>
+  <data name="PreparingPronunciationData" xml:space="preserve">
+    <value>Προετοιμασία δεδομένων προφοράς…</value>
+  </data>
+  <data name="PronunciationDataFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η προετοιμασία των δεδομένων προφοράς. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="CloneVoiceButton" xml:space="preserve">
+    <value>Δημιουργήστε ή διαχειριστείτε κλώνους</value>
+  </data>
+  <data name="CloneWindowTitle" xml:space="preserve">
+    <value>Κλωνοποιήστε μια φωνή</value>
+  </data>
+  <data name="CloneIntro" xml:space="preserve">
+    <value>Δημιουργήστε μια νέα φωνή από μια σύντομη ηχογράφηση. Όλα παραμένουν σε αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="CloneNewTitle" xml:space="preserve">
+    <value>Νέα κλωνοποιημένη φωνή</value>
+  </data>
+  <data name="CloneNoTargetsHint" xml:space="preserve">
+    <value>Η κλωνοποίηση φωνής χρειάζεται ένα μοντέλο φωνής με δυνατότητα κλωνοποίησης. Κατεβάστε πρώτα το Qwen3-TTS local, PocketTTS ή ZipVoice από την καρτέλα Φωνές.</value>
+  </data>
+  <data name="CloneNameLabel" xml:space="preserve">
+    <value>Όνομα φωνής</value>
+  </data>
+  <data name="CloneEngineLabel" xml:space="preserve">
+    <value>Μοντέλο φωνής</value>
+  </data>
+  <data name="CloneEngineQwen3" xml:space="preserve">
+    <value>Qwen3-TTS local - κλωνοποιημένη προφορά και προσωδία</value>
+  </data>
+  <data name="ClonePerformanceHint" xml:space="preserve">
+    <value>Το πόσο γρήγορα μιλάει μια κλωνοποιημένη φωνή εξαρτάται από το μοντέλο της και από τον υπολογιστή σας. Το PocketTTS είναι γρήγορο. τα μοντέλα ZipVoice, Qwen3 και OmniVoice μπορεί να είναι αισθητά πιο αργά.</value>
+  </data>
+  <data name="CloneReferenceLabel" xml:space="preserve">
+    <value>Ηχογράφηση αναφοράς</value>
+  </data>
+  <data name="CloneReferenceWatermark" xml:space="preserve">
+    <value>Επιλέξτε μια εγγραφή .wav</value>
+  </data>
+  <data name="CloneBrowse" xml:space="preserve">
+    <value>Ξεφυλλίζω…</value>
+  </data>
+  <data name="CloneReferenceHint" xml:space="preserve">
+    <value>10 έως 30 δευτερόλεπτα καθαρής ομιλίας από ένα άτομο, χωρίς μουσική ή θόρυβο φόντου.</value>
+  </data>
+  <data name="CloneTranscriptLabel" xml:space="preserve">
+    <value>Μεταγραφή (οι ακριβείς λέξεις στην ηχογράφηση)</value>
+  </data>
+  <data name="CloneTranscriptOptional" xml:space="preserve">
+    <value>Προαιρετικό για αυτό το μοντέλο</value>
+  </data>
+  <data name="CloneTranscribe" xml:space="preserve">
+    <value>Αυτόματη μεταγραφή</value>
+  </data>
+  <data name="CloneTranscribing" xml:space="preserve">
+    <value>Μεταγραφή…</value>
+  </data>
+  <data name="CloneTranscribed" xml:space="preserve">
+    <value>Μεταγραφή. Ελέγξτε τη μεταγραφή σε σχέση με την ηχογράφηση.</value>
+  </data>
+  <data name="CloneTranscribeFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αυτόματη μεταγραφή. Πληκτρολογήστε τις λέξεις που ακούτε.</value>
+  </data>
+  <data name="CloneLanguageLabel" xml:space="preserve">
+    <value>Γλώσσα</value>
+  </data>
+  <data name="CloneSave" xml:space="preserve">
+    <value>Εκτός</value>
+  </data>
+  <data name="CloneSaveAndInstall" xml:space="preserve">
+    <value>Αποθήκευση και εγκατάσταση στο SAPI</value>
+  </data>
+  <data name="CloneSaved" xml:space="preserve">
+    <value>Αποθηκεύτηκε {0}.</value>
+  </data>
+  <data name="CloneSavedTitle" xml:space="preserve">
+    <value>Οι κλώνοι μου</value>
+  </data>
+  <data name="CloneNoClones" xml:space="preserve">
+    <value>Δεν υπάρχουν ακόμη κλωνοποιημένες φωνές.</value>
+  </data>
+  <data name="CloneRemove" xml:space="preserve">
+    <value>Αφαιρώ</value>
+  </data>
+  <data name="CloneRemoved" xml:space="preserve">
+    <value>Καταργήθηκε το {0}.</value>
+  </data>
+  <data name="ClonePreviewing" xml:space="preserve">
+    <value>Προεπισκόπηση…</value>
+  </data>
+  <data name="ClonePreviewText" xml:space="preserve">
+    <value>Γειά σου. Αυτή είναι η κλωνοποιημένη φωνή μου.</value>
+  </data>
+  <data name="CloneModelMissing" xml:space="preserve">
+    <value>Το φωνητικό μοντέλο ή η εγγραφή για αυτόν τον κλώνο λείπει.</value>
+  </data>
+  <data name="CloneNoTargets" xml:space="preserve">
+    <value>Δεν έχει εγκατασταθεί μοντέλο φωνής με δυνατότητα κλωνοποίησης.</value>
+  </data>
+  <data name="CloneTargetsFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η λίστα μοντέλων με δυνατότητα κλωνοποίησης.</value>
+  </data>
+  <data name="CloneBadRecording" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ανάγνωση της ηχογράφησης.</value>
+  </data>
+  <data name="CloneWorking" xml:space="preserve">
+    <value>Εργαζόμενος…</value>
+  </data>
+  <data name="CloneSaveFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αποθήκευση της κλωνοποιημένης φωνής.</value>
+  </data>
+  <data name="CloneNeedsDownload" xml:space="preserve">
+    <value>Απαιτείται λήψη ({0}).</value>
+  </data>
+  <data name="CloneDownload" xml:space="preserve">
+    <value>Λήψη και χρήση</value>
+  </data>
+  <data name="CloneEngineBadge" xml:space="preserve">
+    <value>Κλωνοποιημένο · {0}</value>
+  </data>
+  <data name="CloneReady" xml:space="preserve">
+    <value>Έτοιμη</value>
+  </data>
+  <data name="CloneUnavailable" xml:space="preserve">
+    <value>Η κλωνοποίηση με αυτόν τον κινητήρα δεν είναι διαθέσιμη σε αυτήν την έκδοση των Windows.</value>
+  </data>
+  <data name="CloneExperimentalOnly" xml:space="preserve">
+    <value>Απαιτεί μια πειραματική κατασκευή τοπικού κινητήρα.</value>
+  </data>
+  <data name="CloneChooseWav" xml:space="preserve">
+    <value>Επιλέξτε μια εγγραφή WAV πριν τη μεταγραφή.</value>
+  </data>
+  <data name="CloneDeleteWarning" xml:space="preserve">
+    <value>Διαγραφή αυτού του κλώνου και της αποθηκευμένης εγγραφής του; Αυτό καταργεί επίσης την εγκατάσταση της φωνής από τα Windows.</value>
+  </data>
+  <data name="CloneDeleteRecording" xml:space="preserve">
+    <value>Διαγραφή κλώνου και εγγραφής</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Ματαίωση</value>
+  </data>
+  <data name="QuickStartTitle" xml:space="preserve">
+    <value>Ρυθμίστε μια φωνή</value>
+  </data>
+  <data name="QuickStartStepLanguage" xml:space="preserve">
+    <value>Ποια γλώσσα;</value>
+  </data>
+  <data name="QuickStartStepVoice" xml:space="preserve">
+    <value>Επιλέξτε μια φωνή</value>
+  </data>
+  <data name="QuickStartStepInstall" xml:space="preserve">
+    <value>Εγκατάσταση</value>
+  </data>
+  <data name="QuickStartStepDone" xml:space="preserve">
+    <value>Η φωνή σας είναι έτοιμη</value>
+  </data>
+  <data name="QuickStartStepOf" xml:space="preserve">
+    <value>Βήμα {0} από 3</value>
+  </data>
+  <data name="QuickStartStepReady" xml:space="preserve">
+    <value>Γινώμενος</value>
+  </data>
+  <data name="QuickStartLanguageIntro" xml:space="preserve">
+    <value>Ποια γλώσσα θέλετε να μιλά η εφαρμογή ομιλίας σας;</value>
+  </data>
+  <data name="QuickStartSearchLanguage" xml:space="preserve">
+    <value>Πληκτρολογήστε για να βρείτε μια γλώσσα</value>
+  </data>
+  <data name="QuickStartOfflineOnly" xml:space="preserve">
+    <value>Μόνο γλώσσες με φωνές που λειτουργούν εκτός σύνδεσης</value>
+  </data>
+  <data name="QuickStartLoading" xml:space="preserve">
+    <value>Αναζητώντας φωνές…</value>
+  </data>
+  <data name="QuickStartBadgeOffline" xml:space="preserve">
+    <value>{0} εκτός σύνδεσης</value>
+  </data>
+  <data name="QuickStartBadgeOfflineOne" xml:space="preserve">
+    <value>Εκτός σύνδεσης</value>
+  </data>
+  <data name="QuickStartBadgeOnline" xml:space="preserve">
+    <value>Δωρεάν online</value>
+  </data>
+  <data name="QuickStartKeyNote" xml:space="preserve">
+    <value>Επίσης {0}, με κλειδί</value>
+  </data>
+  <data name="QuickStartKeyedNote" xml:space="preserve">
+    <value>Οι φωνές που χρειάζονται κλειδί (Azure, OpenAI, Google…) ρυθμίζονται στην κύρια εφαρμογή, κάτω από τα Δεδομένα Επαλήθευσης.</value>
+  </data>
+  <data name="QuickStartOnlineProblem" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η καταχώρηση των διαδικτυακών φωνών μόλις τώρα, επομένως προσφέρονται μόνο φωνές εκτός σύνδεσης. ({0})</value>
+  </data>
+  <data name="QuickStartVoicesFor" xml:space="preserve">
+    <value>Φωνές για {0}</value>
+  </data>
+  <data name="QuickStartNoVoices" xml:space="preserve">
+    <value>Δεν υπάρχει ακόμα φωνή προς προσφορά για το {0}. Επιτρέψτε τις διαδικτυακές φωνές ή ψάξτε στην κύρια εφαρμογή.</value>
+  </data>
+  <data name="QuickStartMoreVoices" xml:space="preserve">
+    <value>Περισσότερες φωνές για αυτήν τη γλώσσα και υπηρεσίες που χρειάζονται κλειδί, υπάρχουν στην κύρια εφαρμογή.</value>
+  </data>
+  <data name="QuickStartKindOnline" xml:space="preserve">
+    <value>Online · δωρεάν · χωρίς κλειδί</value>
+  </data>
+  <data name="QuickStartKindOfflineSize" xml:space="preserve">
+    <value>Λειτουργεί εκτός σύνδεσης · ​​{0:N0} MB</value>
+  </data>
+  <data name="QuickStartKindOffline" xml:space="preserve">
+    <value>Λειτουργεί εκτός σύνδεσης</value>
+  </data>
+  <data name="QuickStartOffline" xml:space="preserve">
+    <value>Εκτός σύνδεσης</value>
+  </data>
+  <data name="QuickStartOnline" xml:space="preserve">
+    <value>Διαδικτυακά</value>
+  </data>
+  <data name="QuickStartInstalled" xml:space="preserve">
+    <value>Εγκατεστημένη</value>
+  </data>
+  <data name="QuickStartNoteRecommended" xml:space="preserve">
+    <value>Συνιστάται</value>
+  </data>
+  <data name="QuickStartNoteHigherQuality" xml:space="preserve">
+    <value>Υψηλότερη ποιότητα, μεγαλύτερη και πιο αργή</value>
+  </data>
+  <data name="QuickStartNoteSmallFast" xml:space="preserve">
+    <value>Μικρή και γρήγορη</value>
+  </data>
+  <data name="QuickStartFamilyEdge" xml:space="preserve">
+    <value>Microsoft Edge</value>
+  </data>
+  <data name="QuickStartGenderFemale" xml:space="preserve">
+    <value>θηλυκός</value>
+  </data>
+  <data name="QuickStartGenderMale" xml:space="preserve">
+    <value>αρσενικός</value>
+  </data>
+  <data name="QuickStartInstall" xml:space="preserve">
+    <value>Εγκαταστήστε αυτήν τη φωνή</value>
+  </data>
+  <data name="QuickStartAlreadyInstalled" xml:space="preserve">
+    <value>Έχει ήδη εγκατασταθεί</value>
+  </data>
+  <data name="QuickStarting" xml:space="preserve">
+    <value>Προετοιμασία…</value>
+  </data>
+  <data name="QuickStartRegistering" xml:space="preserve">
+    <value>Εγγραφή VoiceGarden με Windows…</value>
+  </data>
+  <data name="QuickStartInstalling" xml:space="preserve">
+    <value>Εγκατάσταση</value>
+  </data>
+  <data name="QuickStartAdapterMissing" xml:space="preserve">
+    <value>Ο προσαρμογέας VoiceGarden δεν είναι εγκατεστημένος σε αυτόν τον υπολογιστή, επομένως δεν ήταν δυνατή η χρήση φωνής. Εκτελέστε το setup.exe για να το εγκαταστήσετε και μετά επιστρέψτε εδώ.</value>
+  </data>
+  <data name="QuickStartAdapterFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εγγραφή του VoiceGarden στα Windows. Ανοίξτε την καρτέλα Για προχωρημένους για να το καταχωρήσετε εκεί.</value>
+  </data>
+  <data name="QuickStartVoiceGone" xml:space="preserve">
+    <value>Αυτή η φωνή δεν προσφέρεται πλέον.</value>
+  </data>
+  <data name="QuickStartTheVoice" xml:space="preserve">
+    <value>η φωνή</value>
+  </data>
+  <data name="QuickStartDoneTitle" xml:space="preserve">
+    <value>Η φωνή {0} είναι έτοιμη</value>
+  </data>
+  <data name="QuickStartDoneHeading" xml:space="preserve">
+    <value>Η φωνή σας είναι έτοιμη</value>
+  </data>
+  <data name="QuickStartDoneDetail" xml:space="preserve">
+    <value>Στην εφαρμογή ομιλίας σας, επιλέξτε τη φωνή "{0}". Εάν η εφαρμογή ήταν ήδη ανοιχτή, κλείστε την και ανοίξτε την ξανά για να δει τη νέα φωνή.</value>
+  </data>
+  <data name="QuickStartHearIt" xml:space="preserve">
+    <value>Ακούστε την</value>
+  </data>
+  <data name="QuickStartHearItNote" xml:space="preserve">
+    <value>Μια φωνή που λειτουργεί εκτός σύνδεσης μπορεί να ακουστεί μόλις το μοντέλο της βρίσκεται σε αυτόν τον υπολογιστή: αφού εγκατασταθεί ή εάν το έχετε επιλέξει στο παρελθόν.</value>
+  </data>
+  <data name="QuickStartPickAnother" xml:space="preserve">
+    <value>Επιλέξτε άλλη φωνή</value>
+  </data>
+  <data name="QuickStartFinish" xml:space="preserve">
+    <value>Φινίρισμα</value>
+  </data>
+  <data name="QuickStartSkipForNow" xml:space="preserve">
+    <value>Παράλειψη προς το παρόν</value>
+  </data>
+  <data name="QuickStartWhatWeCollect" xml:space="preserve">
+    <value>Τι μοιράζεται αυτό</value>
+  </data>
+  <data name="QuickStartLoadProblem" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η καταχώρηση των φωνών: {0}</value>
+  </data>
+  <data name="QuickStartRunAgainTitle" xml:space="preserve">
+    <value>Ρυθμίστε μια φωνή</value>
+  </data>
+  <data name="QuickStartRunAgainHint" xml:space="preserve">
+    <value>Επιλέξτε μια γλώσσα και μια φωνή και το VoiceGarden το εγκαθιστά για εσάς. Είναι η εγκατάσταση που εκτελείται την πρώτη φορά. μπορεί να εκτελεστεί ξανά ανά πάσα στιγμή.</value>
+  </data>
+  <data name="QuickStartRunAgain" xml:space="preserve">
+    <value>Ρυθμίστε μια φωνή</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverified" xml:space="preserve">
+    <value>{0} εκτός σύνδεσης, μη επαληθευμένες</value>
+  </data>
+  <data name="QuickStartBadgeOfflineUnverifiedOne" xml:space="preserve">
+    <value>1 εκτός σύνδεσης, μη επαληθευμένη</value>
+  </data>
+  <data name="QuickStartUnverifiedNote" xml:space="preserve">
+    <value>Μη επαληθευμένη: δοκιμάστε την και δείτε</value>
+  </data>
+  <data name="QuickStartTypeToHear" xml:space="preserve">
+    <value>Πληκτρολογήστε κάτι στο {0} για να ακούσετε αυτήν τη φωνή</value>
+  </data>
+  <data name="QuickStartUnverifiedHint" xml:space="preserve">
+    <value>Η μηχανή σύνθεσης ομιλίας δεν έχει ελέγξει αυτή τη φωνή, και διαβάζει μόνο το γραφικό σύστημα της δικής της γλώσσας. Ακούστε την με λίγα δικά σας λόγια πριν την εγκαταστήσετε.</value>
+  </data>
+  <data name="UnverifiedVoice" xml:space="preserve">
+    <value>Μη επαληθευμένη</value>
+  </data>
+  <data name="UnverifiedVoiceToolTip" xml:space="preserve">
+    <value>Η μηχανή σύνθεσης ομιλίας δεν έχει ελέγξει αυτό το μοντέλο. Μπορεί να μην ακούγεται σωστά: δοκιμάστε το και δείτε.</value>
+  </data>
+  <data name="PreviewNoSample" xml:space="preserve">
+    <value>Δεν υπάρχει δείγμα γραμμής σε αυτήν τη γλώσσα για αναπαραγωγή. Ακούστε τη φωνή στην εφαρμογή ομιλίας σας.</value>
+  </data>
+  <data name="QuickStartKeyNoteMore" xml:space="preserve">
+    <value>Επίσης, {0} και {1} ακόμη, με κλειδί</value>
+  </data>
+  <data name="QuickStartClipNote" xml:space="preserve">
+    <value>Παίζει ένα σύντομο δείγμα αυτής της φωνής από το TTS Voice Catalog. Για να το ακούσετε να διαβάζει δικές σας λέξεις, εγκαταστήστε το πρώτα.</value>
+  </data>
+  <data name="QuickStartDownloadToHearNote" xml:space="preserve">
+    <value>Για να ακούσετε αυτήν τη φωνή, γίνεται λήψη του μοντέλου της πρώτα: η ίδια λήψη που γίνεται με την εγκατάστασή της.</value>
+  </data>
+  <data name="QuickStartFetchingToHear" xml:space="preserve">
+    <value>Να πάρει τη φωνή ώστε να μπορεί να ακουστεί</value>
+  </data>
+  <data name="QuickStartShowAll" xml:space="preserve">
+    <value>Εμφάνιση περισσότερων</value>
+  </data>
+  <data name="QuickStartShowSuggested" xml:space="preserve">
+    <value>Εμφάνιση μόνο των προτεινόμενων</value>
+  </data>
+  <data name="QuickStartShowingSomeVoices" xml:space="preserve">
+    <value>{0} από τις {1} φωνές εκτός σύνδεσης για το {2} παρατίθενται εδώ, πρώτα οι καλύτερες. τα υπόλοιπα βρίσκονται στην κύρια εφαρμογή, κάτω από τις Φωνές.</value>
+  </data>
+  <data name="QuickStartShowingTheRest" xml:space="preserve">
+    <value>{0} από τις {1} φωνές εκτός σύνδεσης για {2} παρατίθενται εδώ. Τα άλλα είναι μοντέλα με πολλές φωνές μέσα, τα οποία επιλέγονται στην κύρια εφαρμογή, κάτω από τις Φωνές.</value>
+  </data>
+  <data name="QuickStartShowingAllVoices" xml:space="preserve">
+    <value>Όλες οι {0} φωνές εκτός σύνδεσης για το {1}, πρώτα οι προτεινόμενες.</value>
+  </data>
+  <data name="QuickStartShowingFewVoices" xml:space="preserve">
+    <value>Οι {0} φωνές εκτός σύνδεσης για {1}.</value>
+  </data>
+  <data name="QuickStartOneOfflineVoice" xml:space="preserve">
+    <value>Η μοναδική φωνή εκτός σύνδεσης για τον χρήστη {0}.</value>
+  </data>
+  <data name="PronunciationDataNotGiven" xml:space="preserve">
+    <value>Ο χρόνος εκτέλεσης ομιλίας δεν μπορούσε να παρέχει τα δεδομένα προφοράς που χρειάζεται αυτή η φωνή, επομένως δεν μπορεί να εγκατασταθεί ακόμα από εδώ.</value>
+  </data>
 </root>
