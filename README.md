@@ -185,6 +185,8 @@ Models are stored in `%LOCALAPPDATA%\VoiceGardenSAPIAdapter\models\`. Download v
 ### Grid 3 compatibility
 Grid 3 (`System.Speech`) only selects voices from HKLM registry tokens. Use **Install to SAPI** to promote voices to HKLM. Word boundary events work with Grid3 (tested, no crash).
 
+Grid 3's **speed** setting reaches these voices. Its **pitch** setting does not reach any SAPI voice, Microsoft's own included: Grid 3 asks for pitch as a percentage, and .NET's System.Speech, through which Grid 3 speaks, drops a pitch given that way. A pitch asked for in SAPI's own form is honoured. Section 6 of `docs/troubleshooting-grid3-voice-activation.md` has the measurements.
+
 See `docs/troubleshooting-grid3-voice-activation.md` for detailed Grid 3 troubleshooting.
 
 ## Cloud Engine Configuration

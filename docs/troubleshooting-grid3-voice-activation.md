@@ -79,6 +79,19 @@ for ($i = 0; $i -lt $tokens.Count; $i++) {
 }
 ```
 
+### 6. Rate and Pitch in Grid 3
+
+**Grid 3's speed setting reaches these voices; its pitch setting reaches no SAPI voice, Microsoft's own included.** Grid 3 wraps every utterance as `<prosody pitch="…" rate="…">` and speaks it through .NET's System.Speech. System.Speech passes a rate given as a percentage on to the voice. A pitch it passes on only as a named level — `x-low`, `low`, `high`, `x-high` — and Grid 3 writes its pitch as a percentage, so the voice is asked for no change at all.
+
+Measured on Microsoft Hazel Desktop, in Grid 3's form of utterance, `<prosody pitch="…" rate="+000%">`:
+
+| `pitch=` | the voice |
+|---|---|
+| `+00%`, `+25%`, `+50%`, `−25%`, `−50%`, `250Hz`, `default`, `medium` | the same recording as with no pitch asked, byte for byte |
+| `x-low`, `low`, `high`, `x-high` | 147, 170, 208 and 240 Hz, against 185 Hz |
+
+The adapter's log shows the same from Grid 3 itself: every utterance arrives as `rate 3, pitch 0`. The cause is in System.Speech — its `SapiPitch` returns 0 for a pitch given as a number — and in what Grid 3 writes, and no engine can act on a value it is not given. A pitch that does reach the engine is honoured: asked with SAPI's own tag, Piper Amy low gives 387 Hz at +10 and 130 Hz at −10, against 266 Hz. `scripts\test-rate-pitch.ps1` measures it.
+
 ## Diagnostic Steps
 
 ### Step 1: Check the C++ adapter log

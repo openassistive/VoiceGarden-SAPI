@@ -1,5 +1,5 @@
 // Tests for SynthesisPipeline.h: cutting text, sizing pieces, and ordering
-// audio with events. No engine and no SAPI: built and run on its own by
+// audio with events, and for a rate and a pitch. No engine and no SAPI: built and run on its own by
 // scripts\test-synthesis-pipeline.ps1.
 //
 // Each check prints one line when it fails; the exit code is the number of
@@ -494,6 +494,68 @@ namespace
 		r.Clear();
 		Check(r.WaitAndPop(out, 0) == Queue::Pop::Timeout, "a cleared queue is open and empty again");
 	}
+	// SAPI's rate and pitch, as the runtime is asked for them.
+	void TestProsody()
+	{
+		using SynthesisPipeline::kMaxRuntimeSpeed;
+		using SynthesisPipeline::kMinRuntimeSpeed;
+		using SynthesisPipeline::PitchFactorFor;
+		using SynthesisPipeline::PieceEndWithProsody;
+		using SynthesisPipeline::Prosody;
+		using SynthesisPipeline::ProsodyAt;
+		using SynthesisPipeline::ProsodyChange;
+		using SynthesisPipeline::RuntimeRate;
+		using SynthesisPipeline::SpeedForRate;
+
+		const auto about = [](float a, float b) { return std::fabs(a - b) <= 0.01f * (std::max)(1.0f, b); };
+
+		Check(about(SpeedForRate(0), 1.0f), "no change of rate is the voice's own speed");
+		Check(about(SpeedForRate(10), 3.0f) && about(SpeedForRate(-10), 1.0f / 3.0f), "ten steps up are three times as fast, and ten down a third");
+		Check(about(SpeedForRate(5) * SpeedForRate(-5), 1.0f), "five steps up and five steps down undo one another");
+		Check(SpeedForRate(15) == SpeedForRate(10) && SpeedForRate(-15) == SpeedForRate(-10), "a rate past ten steps is held at ten");
+		Check(SpeedForRate(3) > SpeedForRate(2) && SpeedForRate(-2) > SpeedForRate(-3), "each step up is faster than the one before");
+
+		Check(about(PitchFactorFor(0), 1.0f) && about(PitchFactorFor(10), 1.5f) && about(PitchFactorFor(-10), 0.5f), "pitch is five per cent to a step");
+		Check(PitchFactorFor(12) == PitchFactorFor(10) && PitchFactorFor(-12) == PitchFactorFor(-10), "pitch past ten steps is held at ten");
+
+		Check(RuntimeRate(Prosody{ 10, 10 }, false) == SpeedForRate(10), "where the runtime is taken at its word, the rate is the speed alone, pitch and all");
+		Check(RuntimeRate(Prosody{}, true) == 1.0f, "nothing asked is the voice's own speed, made up for or not");
+
+		// What the Piper family's runtime does with a speed, as it was measured
+		// (kRuntimeSpeedExponent says when this, with the fit, can go):
+		// the time a sentence takes follows it as speed^-0.64, and a pitch
+		// shortens by its factor. Asked with the rate, that comes to the time
+		// the rate stands for — within the bounds a model is made for.
+		const auto takes = [](const Prosody& p) {
+			return std::pow(RuntimeRate(p, true), -0.64f) / PitchFactorFor(p.pitch);
+		};
+		const Prosody within[] = {
+			{ -5, 0 }, { -2, 0 }, { 0, 0 }, { 3, 0 }, { 5, 0 },
+			{ -3, 10 }, { 0, 10 }, { 3, 10 }, { 5, 10 },
+			{ -5, -10 }, { -3, -10 }, { 0, -10 } };
+		for (const Prosody& p : within) {
+			const double target = 1.0 / SpeedForRate(p.rate);
+			Check(std::fabs(takes(p) - target) <= 0.10 * target,
+				("the Piper family comes to the time the rate stands for: rate " + std::to_string(p.rate) + ", pitch " + std::to_string(p.pitch)).c_str());
+		}
+		Check(RuntimeRate(Prosody{ 10, 0 }, true) == kMaxRuntimeSpeed && RuntimeRate(Prosody{ -10, 0 }, true) == kMinRuntimeSpeed,
+			"a speed the model is not made for is held at the bounds: rate +10 and -10");
+		Check(RuntimeRate(Prosody{ 0, 10 }, true) < 1.0f && RuntimeRate(Prosody{ 0, -10 }, true) > 1.0f,
+			"higher pitch is made slower and lower faster, so that the resampling leaves the speed");
+		Check(RuntimeRate(Prosody{ 5, 10 }, true) < RuntimeRate(Prosody{ 5, 0 }, true), "and pitch and rate together are each allowed for");
+
+		const std::vector<ProsodyChange> none;
+		Check(ProsodyAt(none, 0) == Prosody{}, "with no change, the voice's own settings");
+		const std::vector<ProsodyChange> changes{ { 0, Prosody{ 5, 0 } }, { 40, Prosody{ 5, 4 } }, { 90, Prosody{ -3, 4 } } };
+		Check(ProsodyAt(changes, 0).rate == 5 && ProsodyAt(changes, 39).pitch == 0 && ProsodyAt(changes, 40).pitch == 4 && ProsodyAt(changes, 400).rate == -3,
+			"the settings in force are those of the last change at or before");
+
+		Check(PieceEndWithProsody(100, changes, 50) == 90 && PieceEndWithProsody(100, changes, 95) == 100,
+			"a piece runs to its end unless the settings change inside it");
+		Check(PieceEndWithProsody(100, changes, 40) == 90 && PieceEndWithProsody(100, changes, 90) == 100,
+			"a change where the piece begins is in force from its start, and is not an end");
+		Check(PieceEndWithProsody(30, changes, 0) == 30 && PieceEndWithProsody(40, changes, 0) == 40, "a change at or past the end is the next piece's");
+	}
 }
 
 int main()
@@ -503,6 +565,7 @@ int main()
 	TestFirstPiece();
 	TestHandedInOneGo();
 	TestKeepWithinText();
+	TestProsody();
 	TestAssembler();
 	TestQueue();
 	std::printf("%s: %d failure(s)\n", g_failures == 0 ? "PASS" : "FAIL", g_failures);

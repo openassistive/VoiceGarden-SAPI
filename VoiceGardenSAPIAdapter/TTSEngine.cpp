@@ -60,6 +60,7 @@ std::wstring CTTSEngine::ExtractSherpaPlainTextWithMap(const SPVTEXTFRAG* pTextF
 {
     std::wstring out;
     m_plainToSapiMap.clear();
+    m_prosody.clear();
     m_plainToSapiMap.reserve(256);
 
     for (auto pTextFrag = pTextFragList; pTextFrag; pTextFrag = pTextFrag->pNext)
@@ -79,6 +80,20 @@ std::wstring CTTSEngine::ExtractSherpaPlainTextWithMap(const SPVTEXTFRAG* pTextF
                 m_plainToSapiMap.push_back(
                     m_plainToSapiMap.empty() ? 0 : m_plainToSapiMap.back());
             }
+
+            // The settings SAPI has resolved for this text are in force
+            // from its first character. A rate tag is absolute, and SAPI
+            // leaves no trace of the tag itself, only its value on the
+            // words; and it keeps the application's rate setting off the
+            // text, on the site. So a rate of 0 on the words is taken as
+            // no tag in force, and the site's rate stands — which is wrong
+            // only for a tag that asks for 0 while the setting is not 0.
+            const SynthesisPipeline::Prosody here{
+                pTextFrag->State.RateAdj != 0 ? static_cast<int>(pTextFrag->State.RateAdj)
+                                              : static_cast<int>(m_siteRate),
+                static_cast<int>(pTextFrag->State.PitchAdj.MiddleAdj)};
+            if (m_prosody.empty() || !(m_prosody.back().prosody == here))
+                m_prosody.push_back({ out.size(), here });
 
             // Append text and build mapping
             ULONG sapiSrcOffset = pTextFrag->ulTextSrcOffset;
@@ -242,6 +257,13 @@ STDMETHODIMP CTTSEngine::Speak(DWORD /*dwSpeakFlags*/,
 
         // Check for PUA sentinel: \uE000\uE001 + format selector
         // \uE002 = SSML, \uE003 = Speech Markdown
+        m_prosody.clear();
+        // The application's rate setting. SAPI keeps it off the text and
+        // holds it on the site, where a rate tag is absolute (see
+        // ExtractSherpaPlainTextWithMap).
+        m_siteRate = 0;
+        if (m_pOutputSite && FAILED(m_pOutputSite->GetRate(&m_siteRate)))
+            m_siteRate = 0;
         bool sentinelDetected = false;
         if (pTextFragList && pTextFragList->pTextStart && pTextFragList->ulTextLen >= 3)
         {
@@ -374,12 +396,15 @@ STDMETHODIMP CTTSEngine::Speak(DWORD /*dwSpeakFlags*/,
         m_utteranceAudioBytes = 0;
         m_queue.Clear();
         if (logger.should_log(spdlog::level::info))
-            LogInfo("Speak: RustTts generation begin ({} chars, volume {}, {} Hz)",
+            LogInfo("Speak: RustTts generation begin ({} chars, volume {}, {} Hz, rate {}, pitch {})",
                     wideText.size(), static_cast<int>(volume * 100.0f),
-                    pWaveFormatEx ? pWaveFormatEx->nSamplesPerSec : 0);
+                    pWaveFormatEx ? pWaveFormatEx->nSamplesPerSec : 0,
+                    m_prosody.empty() ? 0 : m_prosody.front().prosody.rate,
+                    m_prosody.empty() ? 0 : m_prosody.front().prosody.pitch);
 
         bool completed = false;
-        m_worker = std::thread(&CTTSEngine::SynthesizeOnWorker, this, std::move(wideText), useSsml, volume);
+        m_worker = std::thread(&CTTSEngine::SynthesizeOnWorker, this, std::move(wideText), useSsml, volume,
+            std::move(m_prosody));
         // On every way out: stop the worker, wait for it, drop what is left.
         // Nothing may still be using the engine or the runtime once Speak
         // returns. A cancel calls the runtime's stop: its local engines check
@@ -489,11 +514,12 @@ bool CTTSEngine::SiteAborted() const noexcept
 // The worker thread of an utterance. Synthesises the text a sentence at a
 // time; the runtime's callbacks (registered in InitRustTtsVoice) add what each
 // sentence produces to m_piece, which is handed to the queue here.
-void CTTSEngine::SynthesizeOnWorker(std::wstring text, bool useSsml, float volume)
+void CTTSEngine::SynthesizeOnWorker(std::wstring text, bool useSsml, float volume,
+    std::vector<SynthesisPipeline::ProsodyChange> prosody)
 {
     try
     {
-        SynthesizeOnWorkerImpl(text, useSsml, volume);
+        SynthesizeOnWorkerImpl(text, useSsml, volume, prosody);
     }
     catch (const std::exception& ex)
     {
@@ -512,7 +538,8 @@ void CTTSEngine::SynthesizeOnWorker(std::wstring text, bool useSsml, float volum
     m_queue.Close();
 }
 
-void CTTSEngine::SynthesizeOnWorkerImpl(const std::wstring& text, bool useSsml, float volume)
+void CTTSEngine::SynthesizeOnWorkerImpl(const std::wstring& text, bool useSsml, float volume,
+    const std::vector<SynthesisPipeline::ProsodyChange>& prosody)
 {
     const size_t prebufferBytes = static_cast<size_t>(SynthesisPipeline::kPrebufferSeconds * m_bytesPerSecond);
     const size_t maxLeadBytes = static_cast<size_t>(SynthesisPipeline::kMaxLeadSeconds * m_bytesPerSecond);
@@ -532,9 +559,12 @@ void CTTSEngine::SynthesizeOnWorkerImpl(const std::wstring& text, bool useSsml, 
         // first clause end: the first sound waits for that piece alone, and
         // the rest is made while it plays. Markup goes whole: a cut could
         // fall inside a tag, and a document is one request to a provider.
-        const size_t end = useSsml ? text.size()
+        const size_t sentenceEnd = useSsml ? text.size()
             : (first && (m_holdFromStart || m_wholePieces) ? SynthesisPipeline::FindFirstPieceEnd(text, at)
                                                            : SynthesisPipeline::FindPieceEnd(text, at));
+        // A piece is made in one request, at one setting: it also ends
+        // where the rate or the pitch changes.
+        const size_t end = SynthesisPipeline::PieceEndWithProsody(sentenceEnd, prosody, at);
 
         m_piece = SynthesisPipeline::PieceAssembler();
         m_pieceStart = at;
@@ -549,6 +579,25 @@ void CTTSEngine::SynthesizeOnWorkerImpl(const std::wstring& text, bool useSsml, 
         m_flushAtBytes = (first && !m_holdFromStart) ? prebufferBytes : maxLeadBytes;
         if (first)
             m_rustTts->SetVolume(volume);
+        // A piece is made at the settings in force where it begins. The
+        // runtime keeps its settings by thread, and they outlast an
+        // utterance: the first piece of each sets them again. Markup
+        // carries its own settings, and is left alone.
+        if (!useSsml)
+        {
+            const SynthesisPipeline::Prosody inForce = SynthesisPipeline::ProsodyAt(prosody, at);
+            if (first || !(inForce == m_appliedProsody))
+            {
+                const float speed = SynthesisPipeline::RuntimeRate(inForce, m_piperFamily);
+                const float pitch = SynthesisPipeline::PitchFactorFor(inForce.pitch);
+                m_rustTts->SetRate(speed);
+                m_rustTts->SetPitch(pitch);
+                m_appliedProsody = inForce;
+                if (logger.should_log(spdlog::level::debug))
+                    LogDebug("Speak: piece {}-{} at rate {}, pitch {}: speed {:.2}, pitch factor {:.2}",
+                             at, end, inForce.rate, inForce.pitch, speed, pitch);
+            }
+        }
 
         const ULONGLONG began = GetTickCount64();
         bool spoken = false;
@@ -1106,6 +1155,10 @@ bool CTTSEngine::InitRustTtsVoice(ISpDataKey* pConfigKey)
     {
         return false;
     }
+
+    // The Piper family's runtime under-delivers a speed and raises pitch by
+    // resampling what it made; both are made up for (SynthesisPipeline::RuntimeRate).
+    m_piperFamily = (lowerType == "sherpaonnx");
 
 #if !defined(VOICEGARDEN_EXPERIMENTAL_LOCAL_ENGINES)
     // The Windows GGUF runtimes can raise an illegal-instruction exception
