@@ -13,6 +13,7 @@
 - `scripts/clean-naturalvoice-state.ps1`: clean/reset local registry + app data state (self-elevating).
 - `scripts/promote-hkcu-sherpa-tokens-to-hklm.ps1`: exports HKCU Sherpa tokens and imports them into HKLM (self-elevating).
 - `scripts/test-installer-cli.ps1`: regression smoke checks for `Installer.exe` plan/direct CLI modes.
+- `scripts/test-rate-pitch.ps1`: speaks through SAPI at several rates and pitches, with the rate set as a property and with SAPI's own tags, and measures the recordings: does the rate change the time a sentence takes, the pitch its height, and does a change inside an utterance take effect. Needs an installed VoiceGarden voice (`-Voice amy-low`); `-Keep` keeps the recordings. The exit code is the number of checks that failed.
   - Also validates sample plan fixtures from `samples/install-plans/` and `InstallPlanRunner.exe` auto-plan mode.
 
 ## Diagnostic/reference scripts (optional)

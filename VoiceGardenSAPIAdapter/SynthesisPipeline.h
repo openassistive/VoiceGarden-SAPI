@@ -260,6 +260,111 @@ namespace SynthesisPipeline
 	}
 
 	// ------------------------------------------------------------------
+	// Rate and pitch
+	// ------------------------------------------------------------------
+
+	// What SAPI asks of a stretch of text, counted as SAPI counts it: rate
+	// and pitch in steps from -10 to 10, 0 the voice's own. An application's
+	// settings reach an engine as tags in the text stream, and SAPI resolves
+	// them: every fragment of text carries the values in force over it
+	// (SPVSTATE::RateAdj and SPVSTATE::PitchAdj::MiddleAdj). There is no tag
+	// to read, then, only the numbers on the words.
+	struct Prosody
+	{
+		int rate = 0;
+		int pitch = 0;
+
+		bool operator==(const Prosody& other) const
+		{
+			return rate == other.rate && pitch == other.pitch;
+		}
+	};
+
+	// The settings that come into force at a place in the plain text. The
+	// first is at 0, with the voice's own where nothing was asked.
+	struct ProsodyChange
+	{
+		size_t at = 0;
+		Prosody prosody;
+	};
+
+	// The speed a rate stands for, 1.0 being the voice's own. Ten steps up
+	// are three times as fast and ten steps down a third as fast, the same
+	// ratio to each step, so that +5 and -5 undo one another: 1.73 and 0.58.
+	inline float SpeedForRate(int rate)
+	{
+		return std::pow(3.0f, static_cast<float>((std::clamp)(rate, -10, 10)) / 10.0f);
+	}
+
+	// The pitch asked of the runtime, 1.0 being the voice's own: five per
+	// cent to a step, so that ten steps are half as high again and ten down
+	// half as high.
+	inline float PitchFactorFor(int pitch)
+	{
+		return 1.0f + 0.05f * static_cast<float>((std::clamp)(pitch, -10, 10));
+	}
+
+	// The Piper family's runtime does not deliver a speed whole. Measured on
+	// a Piper voice over SAPI's whole scale, twice: the time a sentence takes
+	// follows the speed asked of the runtime as speed^-0.64 — asked for
+	// three times the speed, it takes a little over half the time. So for
+	// that family the speed is raised to the power that undoes this, and
+	// held between two bounds: a model is not made to be asked for more than
+	// about three times its speed, and at the ends of SAPI's scale the rate
+	// falls short of what it stands for rather than the speech give way.
+	// (+10 is 1.8 times as fast and -10 2.4 times as slow, measured.)
+	constexpr float kRuntimeSpeedExponent = 1.56f;
+	constexpr float kMinRuntimeSpeed = 0.3f;
+	constexpr float kMaxRuntimeSpeed = 3.0f;
+
+	// The rate to hand the runtime for a stretch with these settings. For the
+	// Piper family (`piperFamily`) two things it does are made up for. One is
+	// its speed (kRuntimeSpeedExponent). The other is its pitch: it raises
+	// that by resampling what it made, which makes it shorter by the same
+	// factor, so the pitch factor is divided out before the speed is worked
+	// out, and a change of pitch changes no speed. A runtime that ignores
+	// pitch must not be given that, or a change of pitch would only slow it.
+	inline float RuntimeRate(const Prosody& prosody, bool piperFamily)
+	{
+		const float speed = SpeedForRate(prosody.rate);
+		if (!piperFamily)
+			return speed;
+		const float asked = std::pow(speed / PitchFactorFor(prosody.pitch), kRuntimeSpeedExponent);
+		return (std::clamp)(asked, kMinRuntimeSpeed, kMaxRuntimeSpeed);
+	}
+
+	// The settings in force at `at`: those of the last change at or before
+	// it, the voice's own where there is none. An utterance has a handful
+	// of changes at most, so a walk is shorter than a search.
+	inline Prosody ProsodyAt(const std::vector<ProsodyChange>& changes, size_t at)
+	{
+		Prosody prosody;
+		for (const ProsodyChange& change : changes)
+		{
+			if (change.at > at)
+				break;
+			prosody = change.prosody;
+		}
+		return prosody;
+	}
+
+	// Where the piece that starts at `at` may end: at `end`, unless the
+	// settings change inside it — there, then, since a piece is made in
+	// one request, at one setting.
+	inline size_t PieceEndWithProsody(size_t end, const std::vector<ProsodyChange>& changes, size_t at)
+	{
+		for (const ProsodyChange& change : changes)
+		{
+			if (change.at <= at)
+				continue;   // in force from the start of the piece
+			if (change.at >= end)
+				break;      // a later piece's
+			return change.at;
+		}
+		return end;
+	}
+
+	// ------------------------------------------------------------------
 	// Audio and events, in order
 	// ------------------------------------------------------------------
 

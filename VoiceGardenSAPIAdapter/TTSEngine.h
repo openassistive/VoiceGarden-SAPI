@@ -174,6 +174,22 @@ private: // Member variables
 	std::wstring m_plainSpeakText;
 	size_t m_boundarySearchPos = 0;
 
+	// The rate and pitch in force over the plain text, and where they change
+	// (ExtractSherpaPlainTextWithMap). A piece is made in one request, at
+	// one setting, so it also ends where the setting changes.
+	std::vector<SynthesisPipeline::ProsodyChange> m_prosody;
+	// The rate SAPI's site holds for this utterance, the application's rate
+	// setting. SAPI keeps it out of the text: a rate tag is absolute, and
+	// where none is in force this is the rate.
+	long m_siteRate = 0;
+	// Whether this voice belongs to the Piper family, whose runtime under-
+	// delivers a speed and raises pitch by resampling: both are made up for
+	// (SynthesisPipeline::RuntimeRate).
+	bool m_piperFamily = false;
+	// The settings the worker last handed the runtime (worker thread only):
+	// the runtime keeps them by thread, and they outlast an utterance.
+	SynthesisPipeline::Prosody m_appliedProsody;
+
 	ErrorMode m_errorMode = ErrorMode::ProbeForError;
 	bool m_isEdgeVoice = false;
 	bool m_onlineDelayOptimization = false;
@@ -208,11 +224,13 @@ private: // Private methods
 	void InitVoice();
 	bool InitRustTtsVoice(ISpDataKey* pConfigKey);
 
-	// The worker thread: synthesises the utterance a sentence at a time.
-	// Catches whatever the synthesis throws, and always tells the queue it
-	// has finished.
-	void SynthesizeOnWorker(std::wstring text, bool useSsml, float volume);
-	void SynthesizeOnWorkerImpl(const std::wstring& text, bool useSsml, float volume);
+	// The worker thread: synthesises the utterance a sentence at a time, at
+	// the rate and pitch in force where each sentence begins. Catches what
+	// the synthesis throws, and always tells the queue it has finished.
+	void SynthesizeOnWorker(std::wstring text, bool useSsml, float volume,
+		std::vector<SynthesisPipeline::ProsodyChange> prosody);
+	void SynthesizeOnWorkerImpl(const std::wstring& text, bool useSsml, float volume,
+		const std::vector<SynthesisPipeline::ProsodyChange>& prosody);
 	// Hands what the piece in hand has produced to the queue.
 	void EmitPiece(bool complete);
 	// Whether SAPI has asked for the utterance to be dropped.

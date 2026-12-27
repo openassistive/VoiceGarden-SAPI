@@ -1,5 +1,15 @@
 # Release Notes
 
+## What's New in v0.9.5
+
+### Speed and Pitch
+- **The rate and the pitch set in Windows or in an app now apply to VoiceGarden's offline voices.** Before, the adapter dropped them both — only the volume was passed on — so in Grid 3 a Piper voice spoke at the same speed whatever the rate, and as high whatever the pitch. Each sentence is now made at the rate and pitch in force where it begins, whether they come from the app's settings or from tags around the words, and a change inside an utterance takes effect at that point
+- **Ten steps up are about three times as fast, and ten down about a third.** SAPI's rate is a step from -10 to 10; the runtime's is a speed. The Piper family's runtime does not deliver a speed whole — measured over the whole scale, the time a sentence takes follows the speed asked of it as speed^-0.64 — so the adapter asks for the speed that gets the time the rate stands for. Checked through SAPI on Piper Amy low: rate +5 takes 1.38 s where the sentence's own 2.40 s, rate -5 4.38 s, and a rate tag gives the same as the setting. The speed asked of the model is held between a third and three times, so at the ends of the scale the rate falls short of what it stands for: +10 is 1.8 times as fast and -10 2.4 times as slow
+- **Pitch is five per cent to a step**, so +10 is half as high again. The Piper family raises pitch by resampling, which would also quicken the voice; the speed is set to make up for that, and the sentence keeps its length: 387 Hz against 266 Hz at +10, in 2.47 s against 2.40 s; 130 Hz at -10, in 2.67 s. It is a resampling, so the voice's formants shift with it: right for small changes. The newer local engines (Qwen3-TTS, OmniVoice) ignore pitch
+- **One limit is SAPI's.** A rate tag that asks for exactly 0 leaves the words at 0, which is also what no tag leaves, so with the app's rate set to something else such a tag counts as no tag. And SAPI parses the tags of an utterance only when it opens with one: a tag that follows plain words is read aloud as words — by every engine, not only this one
+
+`scripts\test-rate-pitch.ps1` made these measurements against an installed voice and keeps them made.
+
 ## What's New in v0.9.4
 
 The speech runtime is 1.22.3. Two Chinese voices that were not right in v0.9.3 are mended: one speaks that said nothing, and one reads numbers written as figures. It contains everything in v0.9.3 as well.
