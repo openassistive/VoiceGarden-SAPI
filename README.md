@@ -277,7 +277,7 @@ python scripts\generate-icons.py     # app.ico, setup.ico, logo PNGs (needs Pill
 GitHub Actions workflow at `.github/workflows/msbuild.yml` builds all components on every push:
 - C++ adapter DLL (x64 + x86), after the synthesis pipeline tests
 - VoiceGarden.UI (Avalonia app with RustTtsWrapper.Bindings)
-- SherpaOnnxConfig + EngineConfig CLI tools
+- the sherpa-onnx model catalog (`models.json`), shipped for every platform
 - .NET adapter
 - MSI setup package (auto-registers DLL on install)
 

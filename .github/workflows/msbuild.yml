@@ -12,32 +12,6 @@ env:
   BUILD_CONFIGURATION: Release
 
 jobs:
-  build-sherpa-config:
-    name: Build SherpaOnnxConfig
-    runs-on: windows-2022
-    permissions:
-      contents: read
-    steps:
-    - uses: actions/checkout@v4
-
-    - name: Build SherpaOnnxConfig (self-contained, x64)
-      run: dotnet publish SherpaOnnxConfig\SherpaOnnxConfig.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o ${{github.workspace}}\sherpa-config
-
-    - name: Copy models.json (single-file publish drops it)
-      shell: pwsh
-      run: Copy-Item SherpaOnnxConfig\models.json sherpa-config\ -Force
-
-    - name: Verify Sherpa integration checks
-      shell: pwsh
-      run: .\scripts\verify-sherpa-integration.ps1 -SkipBuild
-
-    - uses: actions/upload-artifact@v4
-      with:
-        name: sherpa-onnx-config
-        path: |
-          sherpa-config/SherpaOnnxConfig.exe
-          sherpa-config/models.json
-
   build-voice-garden-ui:
     name: Build VoiceGarden.UI
     runs-on: windows-2022
@@ -81,7 +55,6 @@ jobs:
   build-utilities:
     name: Build submodules
     runs-on: windows-2022
-    needs: [build-sherpa-config]
     permissions:
       contents: read
     strategy:
@@ -109,23 +82,12 @@ jobs:
         nuget restore Arm64XForwarder -SolutionDirectory .
         msbuild /m /p:Configuration=${{env.BUILD_CONFIGURATION}} /p:Platform=ARM64EC /p:OutDir=${{github.workspace}}\out\ Arm64XForwarder
 
-    - name: Download SherpaOnnxConfig and copy to utilities output
-      if: matrix.platform == 'x86' || matrix.platform == 'x64'
-      uses: actions/download-artifact@v4
-      with:
-        name: sherpa-onnx-config
-        path: ${{github.workspace}}\out\
-
-    - name: Download Sherpa model metadata for ARM64 utilities
-      if: matrix.platform == 'ARM64'
-      uses: actions/download-artifact@v4
-      with:
-        name: sherpa-onnx-config
-        path: ${{github.workspace}}\out\
-
-    - name: Keep only models.json in utilities (drop the superseded SherpaOnnxConfig.exe)
+    # The sherpa-onnx model catalog, shipped with the utilities for every platform.
+    - name: Copy the model catalog to utilities output
       shell: pwsh
-      run: Remove-Item out\SherpaOnnxConfig.exe -ErrorAction SilentlyContinue
+      run: |
+        New-Item -ItemType Directory -Force -Path out | Out-Null
+        Copy-Item VoiceGarden.UI\models.json out\
 
     - name: Copy to output
       if: matrix.platform == 'x86'
@@ -206,7 +168,7 @@ jobs:
   build-setup:
     name: Build MSI setup
     runs-on: windows-2022
-    needs: [build-sherpa-config, build-voice-garden-ui, build-utilities, build-main]
+    needs: [build-voice-garden-ui, build-utilities, build-main]
     permissions:
       contents: read
     steps:

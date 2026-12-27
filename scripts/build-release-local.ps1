@@ -6,7 +6,6 @@
 .DESCRIPTION
     Mirrors .github/workflows/msbuild.yml locally:
     - Sherpa deps
-    - SherpaOnnxConfig publish
     - Utilities (TtsApplication, Arm64XForwarder, Installer)
     - Main adapter per platform
     - DLL trimming and ucrtbase copy
@@ -192,7 +191,7 @@ if ($nugetExe) {
 # taken out; the step stays for the day there are again, and so that the
 # step numbering and -SkipSubmodules mean what they did.
 if (!$SkipSubmodules) {
-    Write-Host "[Step 1/8] Initializing submodules..." -ForegroundColor Cyan
+    Write-Host "[Step 1/7] Initializing submodules..." -ForegroundColor Cyan
     if (Test-Path (Join-Path $PSScriptRoot '..\.gitmodules')) {
         git submodule update --init --recursive
         Write-Host "  Submodules initialized" -ForegroundColor Green
@@ -200,13 +199,13 @@ if (!$SkipSubmodules) {
         Write-Host "  No submodules" -ForegroundColor DarkGray
     }
 } else {
-    Write-Host "[Step 1/8] Skipping submodules (SkipSubmodules specified)" -ForegroundColor DarkGray
+    Write-Host "[Step 1/7] Skipping submodules (SkipSubmodules specified)" -ForegroundColor DarkGray
 }
 Write-Host ""
 
 # Step 2: Download SherpaOnnx dependencies
 if (!$SkipSherpaDeps) {
-    Write-Host "[Step 2/8] Downloading SherpaOnnx dependencies..." -ForegroundColor Cyan
+    Write-Host "[Step 2/7] Downloading SherpaOnnx dependencies..." -ForegroundColor Cyan
     $depsScript = Join-Path $RepoRoot "download-sherpa-deps.ps1"
     if (!(Test-Path $depsScript)) {
         throw "download-sherpa-deps.ps1 not found!"
@@ -221,38 +220,12 @@ if (!$SkipSherpaDeps) {
     }
     Write-Host "  SherpaOnnx dependencies downloaded" -ForegroundColor Green
 } else {
-    Write-Host "[Step 2/8] Skipping SherpaOnnx dependencies (SkipSherpaDeps specified)" -ForegroundColor DarkGray
+    Write-Host "[Step 2/7] Skipping SherpaOnnx dependencies (SkipSherpaDeps specified)" -ForegroundColor DarkGray
 }
 Write-Host ""
 
-# Step 3: Build SherpaOnnxConfig (self-contained x64)
-Write-Host "[Step 3/8] Building SherpaOnnxConfig (Model Manager)..." -ForegroundColor Cyan
-$sherpaConfigOutput = Join-Path $RepoRoot "sherpa-config"
-Ensure-Dir $sherpaConfigOutput
-dotnet publish (Join-Path $RepoRoot "SherpaOnnxConfig\SherpaOnnxConfig.csproj") `
-    -c $Configuration `
-    -r win-x64 `
-    --self-contained `
-    -p:PublishSingleFile=true `
-    -p:PublishReadyToRun=false `
-    -o $sherpaConfigOutput `
-    /nologo /v:q
-if ($LASTEXITCODE -ne 0) {
-    throw "dotnet publish failed with exit code $LASTEXITCODE"
-}
-
-# Single-file publish drops content files; copy models.json manually.
-$catalogSrc = Join-Path $RepoRoot "SherpaOnnxConfig\models.json"
-if (Test-Path $catalogSrc) {
-    Copy-Item -Path $catalogSrc -Destination $sherpaConfigOutput -Force
-    Write-Host "  models.json copied to publish output" -ForegroundColor DarkGray
-}
-
-Write-Host "  SherpaOnnxConfig built successfully" -ForegroundColor Green
-Write-Host ""
-
-# Step 3.5: Build VoiceGarden.UI (Avalonia configuration app)
-Write-Host "[Step 3.5/9] Building VoiceGarden.UI (Avalonia Config App)..." -ForegroundColor Cyan
+# Step 3: Build VoiceGarden.UI (Avalonia configuration app)
+Write-Host "[Step 3/7] Building VoiceGarden.UI (Avalonia Config App)..." -ForegroundColor Cyan
 $voiceGardenUiOutput = Join-Path $RepoRoot "voicegarden-ui"
 Ensure-Dir $voiceGardenUiOutput
 dotnet publish (Join-Path $RepoRoot "VoiceGarden.UI\VoiceGarden.UI.csproj") `
@@ -268,7 +241,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # Copy models.json
-$catalogSrc = Join-Path $RepoRoot "SherpaOnnxConfig\models.json"
+$catalogSrc = Join-Path $RepoRoot "VoiceGarden.UI\models.json"
 if (Test-Path $catalogSrc) {
     Copy-Item -Path $catalogSrc -Destination $voiceGardenUiOutput -Force
 }
@@ -277,7 +250,7 @@ Write-Host "  VoiceGarden.UI built successfully" -ForegroundColor Green
 Write-Host ""
 
 # Step 4: Build Utilities per platform
-Write-Host "[Step 4/8] Building utilities..." -ForegroundColor Cyan
+Write-Host "[Step 4/7] Building utilities..." -ForegroundColor Cyan
 Ensure-Dir $StageRoot
 if (Test-Path $StageRoot) {
     Remove-Item -Path $StageRoot -Recurse -Force
@@ -325,21 +298,17 @@ foreach ($Platform in $Platforms) {
         # Installer.exe removed — VoiceGarden.UI.exe is the main app
     }
 
-        # Stage the model catalog for x86/x64 utilities (matches CI).
-        # SherpaOnnxConfig.exe itself is NOT shipped — VoiceGarden.UI.exe
-        # replaced all of its functionality and nothing launches it.
-        if ($Platform -eq "x86" -or $Platform -eq "x64") {
-            $models = Join-Path $sherpaConfigOutput "models.json"
-            if (Test-Path $models) {
-                Copy-Item -Path $models -Destination $utilOut -Force
-            }
+        # Stage the model catalog for the utilities, for every platform (matches CI).
+        $models = Join-Path $RepoRoot "VoiceGarden.UI\models.json"
+        if (Test-Path $models) {
+            Copy-Item -Path $models -Destination $utilOut -Force
         }
 }
 Write-Host "  Utilities built successfully" -ForegroundColor Green
 Write-Host ""
 
 # Step 4.5: Synthesis pipeline tests (no engine, no SAPI; mirrors CI)
-Write-Host "[Step 4.5/8] Synthesis pipeline tests..." -ForegroundColor Cyan
+Write-Host "[Step 4.5/7] Synthesis pipeline tests..." -ForegroundColor Cyan
 & pwsh -NoProfile -File (Join-Path $RepoRoot "scripts\test-synthesis-pipeline.ps1")
 if ($LASTEXITCODE -ne 0) {
     throw "Synthesis pipeline tests failed"
@@ -348,7 +317,7 @@ Write-Host "  Passed" -ForegroundColor Green
 Write-Host ""
 
 # Step 5: Build main adapter per platform
-Write-Host "[Step 5/8] Building VoiceGardenSAPIAdapter per platform..." -ForegroundColor Cyan
+Write-Host "[Step 5/7] Building VoiceGardenSAPIAdapter per platform..." -ForegroundColor Cyan
 foreach ($Platform in $Platforms) {
     $mainOut = Join-Path $StageRoot "main-$Platform"
     Ensure-Dir $mainOut
@@ -393,27 +362,8 @@ foreach ($Platform in $Platforms) {
 Write-Host "  Main adapter built successfully" -ForegroundColor Green
 Write-Host ""
 
-# Step 6: Sherpa verification
-if (!$SkipVerify) {
-    Write-Host "[Step 6/8] Running Sherpa integration verification..." -ForegroundColor Cyan
-    & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $RepoRoot "scripts\verify-sherpa-integration.ps1") -SkipBuild
-    if ($LASTEXITCODE -ne 0) { throw "Sherpa integration verification failed" }
-    $smokeTest = Join-Path $RepoRoot "scripts\run-sherpa-smoke-test.ps1"
-    if (Test-Path $smokeTest) {
-        & powershell -NoProfile -ExecutionPolicy Bypass -File $smokeTest -CompileOnly
-        if ($LASTEXITCODE -ne 0) { throw "Sherpa smoke test compile failed" }
-    } else {
-        Write-Host "  run-sherpa-smoke-test.ps1 not present; skipping (CI does not run it)" -ForegroundColor DarkGray
-    }
-    Write-Host "  Verification passed" -ForegroundColor Green
-    Write-Host ""
-} else {
-    Write-Host "[Step 6/8] Skipping verification (SkipVerify specified)" -ForegroundColor DarkGray
-    Write-Host ""
-}
-
-# Step 7: Compose payload
-Write-Host "[Step 7/8] Composing payload..." -ForegroundColor Cyan
+# Step 6: Compose payload
+Write-Host "[Step 6/7] Composing payload..." -ForegroundColor Cyan
 if (Test-Path $PayloadDir) {
     Remove-Item -Path $PayloadDir -Recurse -Force
 }
@@ -485,9 +435,9 @@ if (Test-Path $defaultPlanSource) {
 Write-Host "  Payload ready at $PayloadDir" -ForegroundColor Green
 Write-Host ""
 
-# Step 8: Build MSI + setup.exe (optional)
+# Step 7: Build MSI + setup.exe (optional)
 if ($BuildSetup) {
-    Write-Host "[Step 8/8] Building MSI and setup.exe..." -ForegroundColor Cyan
+    Write-Host "[Step 7/7] Building MSI and setup.exe..." -ForegroundColor Cyan
     # Version the MSI so Windows Installer actually replaces files on
     # upgrade: a repeated version is treated as a no-op. Default is
     # date-based, with room for more than one build in a day: 0.<yy>.<mmdd><n>,
@@ -523,7 +473,7 @@ if ($BuildSetup) {
     if ($LASTEXITCODE -ne 0) { throw "Bootstrapper build failed" }
     Write-Host "  MSI + setup.exe built in $InstallerOutputDir" -ForegroundColor Green
 } else {
-    Write-Host "[Step 8/8] Skipping MSI/bootstrapper (BuildSetup not specified)" -ForegroundColor DarkGray
+    Write-Host "[Step 7/7] Skipping MSI/bootstrapper (BuildSetup not specified)" -ForegroundColor DarkGray
 }
 
 Write-Host ""
