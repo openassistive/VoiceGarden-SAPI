@@ -313,6 +313,13 @@ namespace SynthesisPipeline
 	// about three times its speed, and at the ends of SAPI's scale the rate
 	// falls short of what it stands for rather than the speech give way.
 	// (+10 is 1.8 times as fast and -10 2.4 times as slow, measured.)
+	//
+	// This makes up for the runtime (1.22.3), and its authors have the
+	// cause in hand (AACTools/rust-tts-wrapper#235). Once a runtime
+	// delivers a speed whole it is to go — the exponent, the bounds and
+	// the law the unit test holds it to, together. test-rate-pitch.ps1
+	// tells: it measures the time a sentence takes at each rate, on an
+	// installed voice.
 	constexpr float kRuntimeSpeedExponent = 1.56f;
 	constexpr float kMinRuntimeSpeed = 0.3f;
 	constexpr float kMaxRuntimeSpeed = 3.0f;

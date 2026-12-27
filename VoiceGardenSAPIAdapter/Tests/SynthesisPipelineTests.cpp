@@ -521,7 +521,8 @@ namespace
 		Check(RuntimeRate(Prosody{ 10, 10 }, false) == SpeedForRate(10), "where the runtime is taken at its word, the rate is the speed alone, pitch and all");
 		Check(RuntimeRate(Prosody{}, true) == 1.0f, "nothing asked is the voice's own speed, made up for or not");
 
-		// What the Piper family's runtime does with a speed, as it was measured:
+		// What the Piper family's runtime does with a speed, as it was measured
+		// (kRuntimeSpeedExponent says when this, with the fit, can go):
 		// the time a sentence takes follows it as speed^-0.64, and a pitch
 		// shortens by its factor. Asked with the rate, that comes to the time
 		// the rate stands for — within the bounds a model is made for.
