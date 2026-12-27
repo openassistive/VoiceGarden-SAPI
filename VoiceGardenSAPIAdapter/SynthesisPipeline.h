@@ -314,8 +314,8 @@ namespace SynthesisPipeline
 	// falls short of what it stands for rather than the speech give way.
 	// (+10 is 1.8 times as fast and -10 2.4 times as slow, measured.)
 	//
-	// This makes up for the runtime (1.22.3), and its authors have the
-	// cause in hand (AACTools/rust-tts-wrapper#235). Once a runtime
+	// This makes up for the runtime as it stands at 1.22.4, and its authors
+	// have the cause in hand (AACTools/rust-tts-wrapper#235). Once a runtime
 	// delivers a speed whole it is to go — the exponent, the bounds and
 	// the law the unit test holds it to, together. test-rate-pitch.ps1
 	// tells: it measures the time a sentence takes at each rate, on an
@@ -325,18 +325,18 @@ namespace SynthesisPipeline
 	constexpr float kMaxRuntimeSpeed = 3.0f;
 
 	// The rate to hand the runtime for a stretch with these settings. For the
-	// Piper family (`piperFamily`) two things it does are made up for. One is
-	// its speed (kRuntimeSpeedExponent). The other is its pitch: it raises
-	// that by resampling what it made, which makes it shorter by the same
-	// factor, so the pitch factor is divided out before the speed is worked
-	// out, and a change of pitch changes no speed. A runtime that ignores
-	// pitch must not be given that, or a change of pitch would only slow it.
+	// Piper family (`piperFamily`) its speed is made up for
+	// (kRuntimeSpeedExponent). Pitch asks nothing of it: since runtime 1.22.4
+	// a pitch shift keeps the length of the speech (it resamples, then
+	// stretches back by the same factor), so a change of pitch changes no
+	// speed. Up to 1.22.3 the runtime raised pitch by resampling alone,
+	// shorter by the pitch factor, and that factor was divided out here.
 	inline float RuntimeRate(const Prosody& prosody, bool piperFamily)
 	{
 		const float speed = SpeedForRate(prosody.rate);
 		if (!piperFamily)
 			return speed;
-		const float asked = std::pow(speed / PitchFactorFor(prosody.pitch), kRuntimeSpeedExponent);
+		const float asked = std::pow(speed, kRuntimeSpeedExponent);
 		return (std::clamp)(asked, kMinRuntimeSpeed, kMaxRuntimeSpeed);
 	}
 

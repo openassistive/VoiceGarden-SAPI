@@ -523,11 +523,12 @@ namespace
 
 		// What the Piper family's runtime does with a speed, as it was measured
 		// (kRuntimeSpeedExponent says when this, with the fit, can go):
-		// the time a sentence takes follows it as speed^-0.64, and a pitch
-		// shortens by its factor. Asked with the rate, that comes to the time
-		// the rate stands for — within the bounds a model is made for.
+		// the time a sentence takes follows it as speed^-0.64. The pitch
+		// shift keeps the length of the speech, so pitch asks nothing of it.
+		// Asked with the rate, that comes to the time the rate stands for —
+		// within the bounds a model is made for.
 		const auto takes = [](const Prosody& p) {
-			return std::pow(RuntimeRate(p, true), -0.64f) / PitchFactorFor(p.pitch);
+			return std::pow(RuntimeRate(p, true), -0.64f);
 		};
 		const Prosody within[] = {
 			{ -5, 0 }, { -2, 0 }, { 0, 0 }, { 3, 0 }, { 5, 0 },
@@ -540,9 +541,9 @@ namespace
 		}
 		Check(RuntimeRate(Prosody{ 10, 0 }, true) == kMaxRuntimeSpeed && RuntimeRate(Prosody{ -10, 0 }, true) == kMinRuntimeSpeed,
 			"a speed the model is not made for is held at the bounds: rate +10 and -10");
-		Check(RuntimeRate(Prosody{ 0, 10 }, true) < 1.0f && RuntimeRate(Prosody{ 0, -10 }, true) > 1.0f,
-			"higher pitch is made slower and lower faster, so that the resampling leaves the speed");
-		Check(RuntimeRate(Prosody{ 5, 10 }, true) < RuntimeRate(Prosody{ 5, 0 }, true), "and pitch and rate together are each allowed for");
+		Check(RuntimeRate(Prosody{ 0, 10 }, true) == RuntimeRate(Prosody{ 0, 0 }, true) && RuntimeRate(Prosody{ 0, -10 }, true) == RuntimeRate(Prosody{ 0, 0 }, true),
+			"pitch asks nothing of the speed: the runtime's pitch shift keeps the length of the speech");
+		Check(RuntimeRate(Prosody{ 5, 10 }, true) == RuntimeRate(Prosody{ 5, 0 }, true), "and rate with pitch changes the speed only by the rate");
 
 		const std::vector<ProsodyChange> none;
 		Check(ProsodyAt(none, 0) == Prosody{}, "with no change, the voice's own settings");

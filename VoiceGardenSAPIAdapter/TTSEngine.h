@@ -183,8 +183,8 @@ private: // Member variables
 	// where none is in force this is the rate.
 	long m_siteRate = 0;
 	// Whether this voice belongs to the Piper family, whose runtime under-
-	// delivers a speed and raises pitch by resampling: both are made up for
-	// (SynthesisPipeline::RuntimeRate).
+	// delivers a speed: the speed is made up for (SynthesisPipeline::RuntimeRate).
+	// Its pitch shift keeps the length of the speech, so pitch asks no speed.
 	bool m_piperFamily = false;
 	// The settings the worker last handed the runtime (worker thread only):
 	// the runtime keeps them by thread, and they outlast an utterance.
