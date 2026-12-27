@@ -93,7 +93,7 @@ The transcript can be filled in automatically (Windows speech recognition) and e
 ## System Requirements
 
 - **OS:** Windows 7 SP1 or later (64-bit recommended; 32-bit supported with limitations)
-- **Runtime:** .NET 8.0 desktop runtime (for VoiceGarden.UI)
+- **Runtime:** .NET 10.0 desktop runtime (for VoiceGarden.UI)
 - **For cloud voices:** Internet access + valid API key for the respective service
 
 ## Architecture
@@ -124,7 +124,7 @@ The transcript can be filled in automatically (Windows speech recognition) and e
 │  └────────────────────────────────────────────────────┘  │
 │                                                           │
 │  ┌─────────────────────────────────────────────────────┐ │
-│  │  VoiceGarden.UI.exe (Avalonia .NET 8 app)           │ │
+│  │  VoiceGarden.UI.exe (Avalonia .NET 10 app)          │ │
 │  │  • Download/promote SherpaOnnx models               │ │
 │  │  • Configure cloud engine credentials               │ │
 │  │  • Register/unregister 32-bit + 64-bit DLLs         │ │
@@ -254,7 +254,7 @@ $s.Speak("Hello, this is a test.")
 
 ### Prerequisites
 - Visual Studio 2022 with C++ (MSVC v143)
-- .NET 8.0 SDK
+- .NET 10.0 SDK
 - [WiX Toolset v4](https://wixtoolset.org/) (for MSI)
 
 ### Local build
