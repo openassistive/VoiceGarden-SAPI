@@ -10,8 +10,6 @@
 - `scripts/sapi-probe.ps1`: SAPI probe for token visibility, module load paths, and `Speak` success.
   - Add `-Audible` for synchronous audible playback.
 - `scripts/verify-sapi-registration.ps1`: checks COM/TokenEnums registration health.
-- `scripts/verify-sherpa-integration.ps1`: quick Sherpa integration check used by local/CI flows.
-- `scripts/run-sherpa-smoke-test.ps1`: compiles/runs native Sherpa smoke test.
 - `scripts/clean-naturalvoice-state.ps1`: clean/reset local registry + app data state (self-elevating).
 - `scripts/promote-hkcu-sherpa-tokens-to-hklm.ps1`: exports HKCU Sherpa tokens and imports them into HKLM (self-elevating).
 - `scripts/test-installer-cli.ps1`: regression smoke checks for `Installer.exe` plan/direct CLI modes.
@@ -37,8 +35,8 @@ These are useful for engine parity/debugging, but not required for normal instal
 # 3) Register adapter (elevated shell)
 & "$env:WINDIR\System32\regsvr32.exe" /s "C:\github\VoiceGardenSAPIAdapter\out\VoiceGardenSAPIAdapter.dll"
 
-# 4) Sync model tokens
-C:\github\VoiceGardenSAPIAdapter\out\SherpaOnnxConfig.exe rescan
+# 4) Sync model tokens, through the command line of the app
+& .\voicegarden-ui\voicegarden.cmd models rescan
 
 # 5) Probe
 .\scripts\sapi-probe.ps1 -VoiceId piper-en-alan-low -TimeoutSeconds 20

@@ -6,7 +6,6 @@ out/
 installer-output/
 installer-output-clean/
 payload/
-sherpa-config/
 engine-config/
 voicegarden-ui/
 nuget.exe

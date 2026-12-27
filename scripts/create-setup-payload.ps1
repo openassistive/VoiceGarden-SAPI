@@ -51,8 +51,9 @@ function Copy-ArchTree([string]$archDirPath, [string]$archName) {
     # Include runtime-oriented files only.
     $includeExt = @("*.dll", "*.exe", "*.json", "*.txt")
     # Exclude debug/development tools from installer payload.
-    # SherpaOnnxConfig.exe is superseded by VoiceGarden.UI.exe — it must
-    # never ship again (146 MB of dead weight; nothing launches it).
+    # SherpaOnnxConfig.exe is gone from the repository, superseded by VoiceGarden.UI.exe;
+    # a copy left in a build folder from before must never ship (146 MB, and nothing
+    # launches it). The name stays in the list for that reason.
     $excludeNames = @("TtsApplication.exe", "SherpaOnnxConfig.exe")
     # The Azure Speech SDK runtime chain is not shipped: the local Narrator
     # voice feature it served was dropped (TOS concerns), EnumLocalVoices has
