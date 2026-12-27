@@ -2,6 +2,13 @@
 
 ## What's New in v0.9.5
 
+### Accessibility and languages
+- In the Voices list, press **Space** to check or uncheck the focused voice. Keyboard and screen-reader naming tests now cover the configuration UI.
+- Translations across 36 languages now include previously missing interface text. The setup walkthrough is among the areas updated.
+
+### Windows app
+- The configuration app and setup launcher now use .NET 10. The installer includes the runtime, so you do not need to install .NET separately.
+
 ### Speed and Pitch
 - **The rate and the pitch set in Windows or in an app now apply to VoiceGarden's offline voices.** Before, the adapter dropped them both — only the volume was passed on — so in Grid 3 a Piper voice spoke at the same speed whatever the rate. Each sentence is now made at the rate and pitch in force where it begins, whether they come from the app's settings or from tags around the words, and a change inside an utterance takes effect at that point
 - **Ten steps up are about three times as fast, and ten down about a third.** SAPI's rate is a step from -10 to 10; the runtime's is a speed. The Piper family's runtime does not deliver a speed whole — measured over the whole scale, the time a sentence takes follows the speed asked of it as speed^-0.64 — so the adapter asks for the speed that gets the time the rate stands for. Checked through SAPI on Piper Amy low: rate +5 takes 1.38 s where the sentence's own 2.40 s, rate -5 4.38 s, and a rate tag gives the same as the setting. The speed asked of the model is held between a third and three times, so at the ends of the scale the rate falls short of what it stands for: +10 is 1.8 times as fast and -10 2.4 times as slow
