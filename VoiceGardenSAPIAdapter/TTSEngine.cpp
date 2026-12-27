@@ -1156,8 +1156,9 @@ bool CTTSEngine::InitRustTtsVoice(ISpDataKey* pConfigKey)
         return false;
     }
 
-    // The Piper family's runtime under-delivers a speed and raises pitch by
-    // resampling what it made; both are made up for (SynthesisPipeline::RuntimeRate).
+    // The Piper family's runtime under-delivers a speed; that is made up for
+    // (SynthesisPipeline::RuntimeRate). Its pitch shift keeps the length of
+    // the speech, so a change of pitch asks nothing of the speed.
     m_piperFamily = (lowerType == "sherpaonnx");
 
 #if !defined(VOICEGARDEN_EXPERIMENTAL_LOCAL_ENGINES)
