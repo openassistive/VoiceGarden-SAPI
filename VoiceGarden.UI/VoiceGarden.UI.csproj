@@ -28,7 +28,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="..\SherpaOnnxConfig\models.json" CopyToOutputDirectory="PreserveNewest" Link="models.json" />
+    <!-- The sherpa-onnx model catalog, read at run time from beside the exe: a straight copy of
+         rust-tts-wrapper's src/models.json (v0.3.20, 1,760 models), renewed by hand from it. -->
+    <None Include="models.json" CopyToOutputDirectory="PreserveNewest" />
     <!-- The command-line front door: runs the CLI in this exe and waits for it
          (PowerShell does not wait for a windowed-subsystem program). -->
     <None Include="voicegarden.cmd" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

@@ -25,7 +25,7 @@ jobs:
 
     - name: Copy models.json (single-file publish drops it)
       shell: pwsh
-      run: Copy-Item SherpaOnnxConfig\models.json sherpa-config\ -Force
+      run: Copy-Item VoiceGarden.UI\models.json sherpa-config\ -Force
 
     - name: Verify Sherpa integration checks
       shell: pwsh

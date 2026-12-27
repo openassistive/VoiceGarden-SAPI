@@ -242,7 +242,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # Single-file publish drops content files; copy models.json manually.
-$catalogSrc = Join-Path $RepoRoot "SherpaOnnxConfig\models.json"
+$catalogSrc = Join-Path $RepoRoot "VoiceGarden.UI\models.json"
 if (Test-Path $catalogSrc) {
     Copy-Item -Path $catalogSrc -Destination $sherpaConfigOutput -Force
     Write-Host "  models.json copied to publish output" -ForegroundColor DarkGray
@@ -268,7 +268,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # Copy models.json
-$catalogSrc = Join-Path $RepoRoot "SherpaOnnxConfig\models.json"
+$catalogSrc = Join-Path $RepoRoot "VoiceGarden.UI\models.json"
 if (Test-Path $catalogSrc) {
     Copy-Item -Path $catalogSrc -Destination $voiceGardenUiOutput -Force
 }
