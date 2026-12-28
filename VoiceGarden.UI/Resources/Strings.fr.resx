@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Le moteur de synthèse vocale n'a pas pu fournir les données de prononciation dont cette voix a besoin ; elle ne peut donc pas encore être installée d'ici.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Enregistrer au micro</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Arrêter l’enregistrement</value></data>
 </root>

@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>স্পিচ রানটাইম এই ভয়েসের প্রয়োজনীয় উচ্চারণ ডেটা প্রদান করতে পারেনি, তাই এটি এখনও এখান থেকে ইনস্টল করা যাবে না।</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>রেকর্ড করুন</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>রেকর্ডিং বন্ধ করুন</value></data>
 </root>

@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Talkörningstiden kunde inte tillhandahålla uttalsdata som denna röst behöver, så den kan inte installeras härifrån än.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Spela in</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Stoppa inspelningen</value></data>
 </root>

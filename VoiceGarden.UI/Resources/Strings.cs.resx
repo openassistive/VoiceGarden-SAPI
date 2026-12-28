@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Řečové běhové prostředí nemohlo poskytnout výslovnostní data, která tento hlas potřebuje, takže jej odtud zatím nelze nainstalovat.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Nahrát</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Zastavit nahrávání</value></data>
 </root>

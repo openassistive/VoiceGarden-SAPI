@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>语音运行时无法提供该语音所需的发音数据，因此尚无法从此处安装。</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>录音</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>停止录音</value></data>
 </root>

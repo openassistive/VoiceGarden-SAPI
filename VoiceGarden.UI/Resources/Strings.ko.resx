@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>음성 런타임은 이 음성에 필요한 발음 데이터를 제공할 수 없으므로 아직 여기에서 설치할 수 없습니다.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>녹음</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>녹음 중지</value></data>
 </root>

@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Hindi maibigay ng speech runtime ang data ng pagbigkas na kailangan ng boses na ito, kaya hindi pa ito mai-install mula rito.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Magrekord</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Ihinto ang pagrekord</value></data>
 </root>

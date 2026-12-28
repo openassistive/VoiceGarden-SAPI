@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Среда выполнения речи не может предоставить данные о произношении, необходимые этому голосу, поэтому ее пока нельзя установить отсюда.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Записать</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Остановить запись</value></data>
 </root>

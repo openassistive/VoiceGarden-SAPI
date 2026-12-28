@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>સ્પીચ રનટાઈમ આ અવાજની જરૂર હોય તેવો ઉચ્ચાર ડેટા પ્રદાન કરી શકતો નથી, તેથી તે હજી સુધી અહીંથી ઇન્સ્ટોલ કરી શકાતો નથી.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>રેકોર્ડ કરો</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>રેકોર્ડિંગ બંધ કરો</value></data>
 </root>

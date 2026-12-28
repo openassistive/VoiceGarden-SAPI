@@ -89,13 +89,16 @@
                     <!-- Reference recording -->
                     <StackPanel Spacing="4">
                         <TextBlock Text="{lang:Localize CloneReferenceLabel}" Classes="SectionLabel"/>
-                        <Grid ColumnDefinitions="*, Auto">
+                        <Grid ColumnDefinitions="*, Auto, Auto" IsEnabled="{Binding CanChooseReference}">
                             <TextBox Grid.Column="0" Text="{Binding ReferencePath}" IsReadOnly="True"
                                      Watermark="{lang:Localize CloneReferenceWatermark}"
                                      AutomationProperties.Name="{lang:Localize CloneReferenceLabel}"/>
                             <Button Grid.Column="1" Content="{lang:Localize CloneBrowse}" Classes="Secondary"
                                     Margin="8,0,0,0" Command="{Binding BrowseCommand}"
                                     AutomationProperties.Name="{lang:Localize CloneBrowse}"/>
+                            <Button Grid.Column="2" Content="{lang:Localize CloneRecord}" Classes="Secondary"
+                                    Margin="8,0,0,0" Click="RecordReference"
+                                    AutomationProperties.Name="{lang:Localize CloneRecord}"/>
                         </Grid>
                         <TextBlock Text="{lang:Localize CloneReferenceHint}"
                                    TextWrapping="Wrap" FontSize="12"

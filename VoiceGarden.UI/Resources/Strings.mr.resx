@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>स्पीच रनटाइम या व्हॉइसला आवश्यक असलेला उच्चार डेटा प्रदान करू शकत नाही, त्यामुळे ते अद्याप येथून इंस्टॉल केले जाऊ शकत नाही.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>रेकॉर्ड करा</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>रेकॉर्डिंग थांबवा</value></data>
 </root>

@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Ο χρόνος εκτέλεσης ομιλίας δεν μπορούσε να παρέχει τα δεδομένα προφοράς που χρειάζεται αυτή η φωνή, επομένως δεν μπορεί να εγκατασταθεί ακόμα από εδώ.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Εγγραφή</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Διακοπή εγγραφής</value></data>
 </root>

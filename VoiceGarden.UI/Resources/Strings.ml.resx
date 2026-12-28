@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>ഈ ശബ്ദത്തിന് ആവശ്യമായ ഉച്ചാരണം ഡാറ്റ നൽകാൻ സംഭാഷണ റൺടൈമിന് കഴിഞ്ഞില്ല, അതിനാൽ ഇത് ഇതുവരെ ഇവിടെ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയില്ല.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>റെക്കോർഡ് ചെയ്യുക</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>റെക്കോർഡിംഗ് നിർത്തുക</value></data>
 </root>

@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>O tempo de execução de fala não conseguiu fornecer os dados de pronúncia que essa voz precisa, portanto ainda não pode ser instalado aqui.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Gravar</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Parar a gravação</value></data>
 </root>

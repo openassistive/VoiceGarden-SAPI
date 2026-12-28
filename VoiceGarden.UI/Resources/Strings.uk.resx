@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Середовище виконання мовлення не може надати дані про вимову, які потрібні цьому голосу, тому його ще не можна встановити звідси.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Записати</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Зупинити запис</value></data>
 </root>

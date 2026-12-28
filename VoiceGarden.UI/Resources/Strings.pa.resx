@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>ਸਪੀਚ ਰਨਟਾਈਮ ਇਸ ਅਵਾਜ਼ ਨੂੰ ਲੋੜੀਂਦਾ ਉਚਾਰਨ ਡਾਟਾ ਪ੍ਰਦਾਨ ਨਹੀਂ ਕਰ ਸਕਿਆ, ਇਸਲਈ ਇਸਨੂੰ ਹਾਲੇ ਇੱਥੋਂ ਸਥਾਪਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>ਰਿਕਾਰਡ ਕਰੋ</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>ਰਿਕਾਰਡਿੰਗ ਰੋਕੋ</value></data>
 </root>

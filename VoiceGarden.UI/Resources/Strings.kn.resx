@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>ಧ್ವನಿ ರನ್‌ಟೈಮ್ ಈ ಧ್ವನಿಗೆ ಅಗತ್ಯವಿರುವ ಉಚ್ಚಾರಣೆ ಡೇಟಾವನ್ನು ಒದಗಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಇದನ್ನು ಇನ್ನೂ ಇಲ್ಲಿಂದ ಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>ರೆಕಾರ್ಡ್ ಮಾಡಿ</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲಿಸಿ</value></data>
 </root>

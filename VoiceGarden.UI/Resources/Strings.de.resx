@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Die Sprach-Runtime konnte die für diese Stimme erforderlichen Aussprachedaten nicht bereitstellen, daher kann sie noch nicht von hier aus installiert werden.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Aufnehmen</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Aufnahme beenden</value></data>
 </root>

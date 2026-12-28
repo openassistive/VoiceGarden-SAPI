@@ -2,6 +2,10 @@
 
 **VoiceGarden-SAPI** is an open-source, non-profit project.
 
+## Reference recordings
+
+Choosing a WAV file or recording from the microphone for a local clone does not upload audio. Recording starts when you press **Record**. Stop to use the take or cancel to discard it. A stopped take is kept in a temporary WAV while you work; saving the clone copies the normalized reference into `%LOCALAPPDATA%\VoiceGardenSAPIAdapter\clones`. Closing the dialog removes its temporary recording, not the file you chose with Browse.
+
 ## Hugging Face (optional)
 
 Some offline voice models — Phonon's further languages — are "gated": Hugging Face lets them be downloaded only by an account that has accepted the model's terms.
