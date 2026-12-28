@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>زمان اجرای گفتار نمی تواند داده های تلفظ مورد نیاز این صدا را فراهم کند، بنابراین هنوز نمی توان آن را از اینجا نصب کرد.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>ضبط</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>توقف ضبط</value></data>
 </root>

@@ -1,162 +1,34 @@
-# Grid3 Voice Activation Troubleshooting
+# A voice appears in Windows but does not speak in Grid 3
 
-## Summary
+1. In VoiceGarden, find the voice under **Voices** and choose **Install to SAPI**. A downloaded Sherpa model may already appear in Balabolka because the adapter enumerates its model folder. Grid 3 uses `System.Speech` and needs a registry-backed voice it can select by name.
+2. Close and reopen Grid 3. Select the voice again by its display name, for example **Piper Amy low (English)**. Voices installed before 0.9.2 may have been saved in Grid 3 under their old model IDs.
+3. Try the same voice in Balabolka. If native SAPI speaks but Grid 3 does not, check the names and registrations below. If neither speaks, open `%LOCALAPPDATA%\VoiceGardenSAPIAdapter\log.txt` immediately after a test. Look for voice initialization, the model being opened and the start of synthesis.
 
-Grid3 (a SAPI-based AAC app by Smartbox) could see SherpaOnnx voices in its voice list but produced no audio when selecting them. Microsoft built-in voices (David, Zira) worked fine. This document covers the root causes found during v0.2.0 development and how to diagnose similar issues.
+## Check what System.Speech can select
 
-## Root Causes
-
-### 1. DLL Version Mismatch (v0.13.2 vs v1.12.23)
-
-**Symptom:** SherpaOnnx engine creation crashes with access violation (0xC0000005) or "resource deadlock would occur".
-
-**Cause:** The .NET adapter (via DotNetTtsWrapper NuGet) bundles SherpaOnnx native DLLs v1.13.2 (`sherpa-onnx-c-api.dll`, `onnxruntime.dll`). The build script copied these to the payload, overwriting the C++ adapter's v1.12.23 DLLs. The struct layout between versions differs, causing a crash when the C++ adapter (compiled against v1.12.23 headers) calls into v1.13.2 DLLs.
-
-**Fix:** `build-release-local.ps1` and CI workflow now exclude native SherpaOnnx DLLs from the .NET adapter output, preserving the C++ adapter's matched v1.12.23 versions.
-
-**Diagnosis:** Check `sherpa_loader.log` — if it shows successful DLL loading but the adapter crashes during `SherpaOnnxCreateOfflineTts`, compare DLL hashes between the build output and the install directory.
-
-### 2. Missing onnxruntime.dll
-
-**Symptom:** SherpaOnnx engine creation fails with error 0x7E (`ERROR_MOD_NOT_FOUND`).
-
-**Cause:** The MSI installer didn't replace `onnxruntime.dll` if the file was locked by a running process. The clean uninstall/reinstall cycle should fix this, but manual DLL deployment may be needed.
-
-**Diagnosis:** Check the C++ adapter log for:
-```
-Failed to preload onnxruntime.dll from C:\...\onnxruntime.dll (error 0x7e).
-```
-
-### 3. Duplicate Voice Tokens
-
-**Symptom:** Grid3 can see voices but `SelectVoice` fails silently. No "TTS init: begin" entry in the C++ adapter log. No audio produced.
-
-**Cause:** Two sources create SherpaOnnx voice tokens:
-
-1. **C++ VoiceTokenEnumerator** — scans the local models directory and creates **in-memory** COM tokens. These appear in `GetInstalledVoices()` but CANNOT be used with `System.Speech.Synthesis.SpeechSynthesizer.SelectVoice()`.
-
-2. **SherpaOnnxConfig "promote-hklm"** — registers voices as **HKLM registry tokens** at `HKLM\SOFTWARE\Microsoft\Speech\Voices\Tokens\Sherpa-<modelId>`. These work with ALL SAPI apps including System.Speech.
-
-When both sources exist, duplicate voices with the same ID but different names confuse `System.Speech.SelectVoice()`, which fails silently.
-
-**Fix:** The C++ VoiceTokenEnumerator now checks if a SherpaOnnx voice is already registered in HKLM before adding it. If the HKLM token exists, the enumerator skips it. This prevents duplicates.
-
-### 4. System.Speech Requires Registry-Backed Tokens
-
-**Symptom:** Native SAPI apps (Balabolka) work fine. Managed apps using `System.Speech` (Grid3) cannot select the voice.
-
-**Cause:** `System.Speech.Synthesis.SpeechSynthesizer.SelectVoice()` internally creates the TTS engine COM object from the voice token. For in-memory tokens (created by the VoiceTokenEnumerator), the COM activation fails because System.Speech requires registry-backed token paths.
-
-Registry-backed tokens (HKLM or HKCU) work correctly because System.Speech can resolve the token path to a real registry key and read the CLSID for COM activation.
-
-**Key insight:** Always promote SherpaOnnx voices to HKLM (via SherpaOnnxConfig's "Install for Admin Apps" or `promote-hklm` CLI) for System.Speech compatibility.
-
-### 5. What a Voice Is Called, and Where
-
-**A voice token has two names**, and an application shows whichever of them it reads:
-
-| | Sherpa voice installed by the app | Local or cloned voice |
-|---|---|---|
-| its *description* — the token's default value, what SAPI's `GetDescription` returns | `Piper Thorsten medium int8 (German)` | `Phonon 31m (English)` |
-| its `Attributes\Name` | `Piper Thorsten medium int8 (German)` — the model's id before v0.9.2 | `Phonon 31m (English)` |
-
-- **`System.Speech` (Grid3)** lists a voice by, and selects it by, `Attributes\Name`: `VoiceInfo.Name`, the argument of `SelectVoice`.
-- An application that asks SAPI for a token's **description** shows the first.
-- Since v0.9.2 both are the voice's name, as they always were for a local or cloned voice. An application that had chosen a Sherpa voice by its model id does not find it under that name once the voice is installed again, and needs it chosen again. A voice not installed again keeps the name it had.
-
-The description is made by `VoiceGarden.UI/Services/VoiceNames.cs` from the catalogue as a whole, so that no two voices share a name. The app also leaves every catalogue name in `%LOCALAPPDATA%\VoiceGardenSAPIAdapter\voice-names.json`. The C++ VoiceTokenEnumerator reads a voice's name from that file — again when the file has been written since — so a voice that is only downloaded, and listed by the enumerator, goes by the same name as the same voice installed. A model the file does not have is named from its folder, as before: `Sherpa VITS En-US coqui bg cv`.
-
-Before v0.9.2 a Sherpa voice's description was `Sherpa <model id>`. A voice installed by an earlier release keeps that until it is installed again.
-
-To see both names of every voice SAPI serves, read-only:
-
-```powershell
-$voice = New-Object -ComObject SAPI.SpVoice
-$tokens = $voice.GetVoices()
-for ($i = 0; $i -lt $tokens.Count; $i++) {
-    $t = $tokens.Item($i)
-    "{0}  description '{1}'  Attributes\Name '{2}'" -f ($t.Id -replace '^.*\\Tokens\\', ''), $t.GetDescription(), $t.GetAttribute("Name")
-}
-```
-
-### 6. Rate and Pitch in Grid 3
-
-**Grid 3's speed setting reaches these voices; its pitch setting reaches no SAPI voice, Microsoft's own included.** Grid 3 wraps every utterance as `<prosody pitch="…" rate="…">` and speaks it through .NET's System.Speech. System.Speech passes a rate given as a percentage on to the voice. A pitch it passes on only as a named level — `x-low`, `low`, `high`, `x-high` — and Grid 3 writes its pitch as a percentage, so the voice is asked for no change at all.
-
-Measured on Microsoft Hazel Desktop, in Grid 3's form of utterance, `<prosody pitch="…" rate="+000%">`:
-
-| `pitch=` | the voice |
-|---|---|
-| `+00%`, `+25%`, `+50%`, `−25%`, `−50%`, `250Hz`, `default`, `medium` | the same recording as with no pitch asked, byte for byte |
-| `x-low`, `low`, `high`, `x-high` | 147, 170, 208 and 240 Hz, against 185 Hz |
-
-The adapter's log shows the same from Grid 3 itself: every utterance arrives as `rate 3, pitch 0`. The cause is in System.Speech — its `SapiPitch` returns 0 for a pitch given as a number — and in what Grid 3 writes, and no engine can act on a value it is not given. A pitch that does reach the engine is honoured: asked with SAPI's own tag, Piper Amy low gives 387 Hz at +10 and 130 Hz at −10, against 266 Hz. `scripts\test-rate-pitch.ps1` measures it.
-
-## Diagnostic Steps
-
-### Step 1: Check the C++ adapter log
-
-```
-%LOCALAPPDATA%\VoiceGardenSAPIAdapter\log.txt
-```
-
-- **Voice enumeration only, no "TTS init: begin"** → SelectVoice is failing. Check for duplicate voice tokens.
-- **"TTS init: begin" + "Sherpa init" + crash** → DLL version mismatch or missing onnxruntime.dll.
-- **"TTS init: begin" + "Sherpa init" + "Sherpa engine instance created" + "Speak" + audio samples** → Adapter is working. Issue is in the app's audio output path.
-
-### Step 2: Test with PowerShell
+Run this in Windows PowerShell with the same bitness as the speech app:
 
 ```powershell
 Add-Type -AssemblyName System.Speech
 $synth = New-Object System.Speech.Synthesis.SpeechSynthesizer
-$synth.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Id -match "Sherpa" } | ForEach-Object {
-    Write-Host "Name='$($_.VoiceInfo.Name)' Id=$($_.VoiceInfo.Id)"
-    try {
-        $synth.SelectVoice($_.VoiceInfo.Name)
-        Write-Host "  SelectVoice OK"
-    } catch {
-        Write-Host "  SelectVoice FAILED: $($_.Exception.Message)"
-    }
+try {
+    $voices = $synth.GetInstalledVoices() | ForEach-Object { $_.VoiceInfo }
+    $voices | Select-Object Name, Id
+    $voices | Group-Object Name | Where-Object Count -gt 1
+    # Substitute a name from the list:
+    $synth.SelectVoice('Piper Amy low (English)')
+    $synth.Speak('Voice selection test.')
+} finally {
+    $synth.Dispose()
 }
 ```
 
-If SelectVoice fails here, the issue is with voice registration (duplicates or non-registry-backed tokens).
+Two entries with the same **name** can make selection ambiguous even if their IDs differ. Compare the IDs before changing any registrations. VoiceGarden checks for a machine-wide Sherpa token before adding a dynamic voice. Downloaded models left under `%LOCALAPPDATA%\VoiceGardenSAPIAdapter\models` can reappear after reinstall.
 
-### Step 3: Test with a native SAPI app
+If initialization fails with `0x7E` (module not found), close speech apps and repair or reinstall the matching release. `onnxruntime.dll`, `sherpa-onnx-c-api.dll`, the Rust runtime and the adapter must be from the appropriate build and architecture. Older releases had a packaging issue where DLLs from a different build overwrote the expected versions.
 
-Use **Balabolka** or **SherpaOnnxConfig.exe sapi-probe** to test native SAPI activation. If native SAPI works but System.Speech doesn't, the issue is specifically with in-memory vs registry-backed tokens.
+## Rate and pitch
 
-### Step 4: Check for duplicate voices
+Grid 3’s speed setting reached the tested Piper voice. Its pitch slider used a percentage such as `+50%`; the adapter logged `pitch 0`. The result depends on the speech path: Microsoft Hazel responded to percentages with .NET Framework 4.8, whereas its .NET 10 recordings with `+50%`, `-50%` and neutral pitch were identical.
 
-```powershell
-Add-Type -AssemblyName System.Speech
-$synth = New-Object System.Speech.Synthesis.SpeechSynthesizer
-$ids = $synth.GetInstalledVoices() | ForEach-Object { $_.VoiceInfo.Id }
-$dupes = $ids | Group-Object | Where-Object { $_.Count -gt 1 }
-if ($dupes) { Write-Host "Duplicate IDs found!" }
-```
-
-## Solution Summary
-
-| Issue | Fix |
-|-------|-----|
-| DLL version mismatch | Build script preserves C++ adapter's native DLLs |
-| Missing onnxruntime.dll | Ensure clean reinstall or manual DLL copy |
-| Duplicate voice tokens | VoiceTokenEnumerator skips voices already in HKLM |
-| System.Speech can't select in-memory tokens | Always promote SherpaOnnx voices to HKLM via SherpaOnnxConfig |
-
-## Affected Apps
-
-- **Grid3** (Smartbox) — uses `System.Speech` → requires HKLM tokens
-- **Balabolka** — uses native SAPI COM → works with both in-memory and HKLM tokens
-- **Narrator** (Windows) — uses native SAPI → works with both
-- **PowerShell System.Speech** — same as Grid3
-
-## Related Files
-
-- `VoiceGardenSAPIAdapter/VoiceTokenEnumerator.cpp` — SherpaOnnx voice enumeration + HKLM dedup check
-- `SherpaOnnx/SherpaOnnxModels.cpp` — finds a voice's name in `voice-names.json` (`TryGetSpokenName`)
-- `VoiceGarden.UI/Services/VoiceNames.cs` — the name a speech application shows for an offline voice, and the names file
-- `SherpaOnnxConfig/MainForm.cs` — `PromoteModelTokenToHklm()` writes HKLM tokens
-- `scripts/build-release-local.ps1` — Prevents .NET adapter DLL overwrite
-- `.github/workflows/msbuild.yml` — CI equivalent of the build script fix
+To check the adapter independently, run `.\scripts\test-rate-pitch.ps1 -Voice amy-low` from the repository root with Amy low installed. Through native SAPI on 0.9.5, neutral measured 262 Hz, +10 measured 387 Hz and −10 measured 133 Hz, with less than 0.06 seconds’ difference in duration.

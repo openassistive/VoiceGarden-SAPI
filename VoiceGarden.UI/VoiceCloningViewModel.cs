@@ -51,13 +51,14 @@ public partial class VoiceCloningViewModel : ObservableObject
     [ObservableProperty] private string language = "en";
     [ObservableProperty] private string statusText = "";
     [ObservableProperty] private string? errorText;
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(CanSave))] private bool isBusy;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(CanSave)), NotifyPropertyChangedFor(nameof(CanChooseReference))] private bool isBusy;
     [ObservableProperty] private string transcriptionStatus = "";
     [ObservableProperty] private string downloadStatus = "";
-    [ObservableProperty] private bool isTranscribing;
+    [ObservableProperty, NotifyPropertyChangedFor(nameof(CanChooseReference))] private bool isTranscribing;
     [ObservableProperty] private bool noTargets;
 
     public bool HasTargets => Targets.Count > 0;
+    public bool CanChooseReference => !IsBusy && !IsTranscribing;
     public bool TranscriptRequired => SelectedTarget?.RequiresTranscript ?? true;
     public bool CanSave => SelectedTarget?.IsReady == true && !IsBusy && !IsTranscribing;
     public bool CanDownload => SelectedTarget?.Download != null;

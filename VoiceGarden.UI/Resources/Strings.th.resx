@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>รันไทม์คำพูดไม่สามารถให้ข้อมูลการออกเสียงที่เสียงนี้ต้องการได้ ดังนั้นจึงยังไม่สามารถติดตั้งจากที่นี่</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>บันทึกเสียง</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>หยุดบันทึกเสียง</value></data>
 </root>

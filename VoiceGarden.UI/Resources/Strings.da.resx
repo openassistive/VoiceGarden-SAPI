@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Talens runtime kunne ikke levere de udtaledata, som denne stemme har brug for, så den kan ikke installeres herfra endnu.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Optag</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Stop optagelse</value></data>
 </root>

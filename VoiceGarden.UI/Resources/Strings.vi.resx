@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Thời gian chạy giọng nói không thể cung cấp dữ liệu phát âm mà giọng nói này cần, vì vậy chưa thể cài đặt nó từ đây.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Ghi âm</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Dừng ghi âm</value></data>
 </root>

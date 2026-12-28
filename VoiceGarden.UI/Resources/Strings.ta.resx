@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>இந்த குரலுக்குத் தேவையான உச்சரிப்புத் தரவை பேச்சு இயக்க நேரத்தால் வழங்க முடியவில்லை, எனவே அதை இன்னும் இங்கிருந்து நிறுவ முடியாது.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>பதிவு செய்</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>பதிவை நிறுத்து</value></data>
 </root>

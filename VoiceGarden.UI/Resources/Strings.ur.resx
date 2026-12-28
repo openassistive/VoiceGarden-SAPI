@@ -1065,4 +1065,6 @@ API کیز یا اسناد
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>اسپیچ رن ٹائم تلفظ کا ڈیٹا فراہم نہیں کر سکا جس کی اس آواز کی ضرورت ہے، اس لیے اسے ابھی یہاں سے انسٹال نہیں کیا جا سکتا۔</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>ریکارڈ کریں</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>ریکارڈنگ روکیں</value></data>
 </root>

@@ -4,7 +4,7 @@
     Download SherpaOnnx dependencies for VoiceGardenSAPIAdapter
 
 .DESCRIPTION
-    Downloads the required SherpaOnnx static libraries for building
+    Downloads the required SherpaOnnx shared libraries for building
     VoiceGardenSAPIAdapter. Supports x86 (32-bit), x64 (64-bit), and ARM64 builds.
     Supports both Debug and Release configurations.
 

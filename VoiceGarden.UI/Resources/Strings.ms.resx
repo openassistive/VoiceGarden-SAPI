@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Masa jalan pertuturan tidak dapat menyediakan data sebutan yang diperlukan oleh suara ini, jadi ia tidak boleh dipasang dari sini lagi.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Rakam</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Hentikan rakaman</value></data>
 </root>

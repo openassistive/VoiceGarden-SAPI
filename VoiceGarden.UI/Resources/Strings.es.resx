@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>El motor de síntesis de voz no pudo proporcionar los datos de pronunciación que esta voz necesita, así que aún no se puede instalar desde aquí.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Grabar</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Detener grabación</value></data>
 </root>

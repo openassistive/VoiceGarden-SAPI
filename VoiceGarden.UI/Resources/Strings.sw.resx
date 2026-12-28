@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Muda wa utekelezaji wa hotuba haukuweza kutoa data ya matamshi ambayo sauti hii inahitaji, kwa hivyo haiwezi kusakinishwa kutoka hapa bado.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Rekodi</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Acha kurekodi</value></data>
 </root>

@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Waktu proses ucapan tidak dapat menyediakan data pengucapan yang dibutuhkan suara ini, sehingga belum dapat diinstal dari sini.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Rekam</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Hentikan perekaman</value></data>
 </root>

@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>זמן הריצה של הדיבור לא יכול היה לספק את נתוני ההגייה שהקול הזה צריך, ולכן לא ניתן להתקין אותו מכאן עדיין.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>הקלטה</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>עצירת ההקלטה</value></data>
 </root>

@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>音声ランタイムはこの音声に必要な発音データを提供できなかったため、ここからはまだインストールできません。</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>録音</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>録音を停止</value></data>
 </root>

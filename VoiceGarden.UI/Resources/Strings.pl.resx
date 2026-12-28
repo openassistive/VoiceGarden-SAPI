@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>Środowisko wykonawcze mowy nie mogło dostarczyć danych wymowy potrzebnych temu głosowi, więc nie można go jeszcze zainstalować stąd.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Nagraj</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Zatrzymaj nagrywanie</value></data>
 </root>

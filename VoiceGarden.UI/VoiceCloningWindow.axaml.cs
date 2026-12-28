@@ -2,18 +2,22 @@ using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform.Storage;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using VoiceGarden.UI.Services;
+using VoiceGarden.UI.Localization;
 
 namespace VoiceGarden.UI;
 
 /// <summary>
-/// Voice-cloning dialog. The view model owns all behaviour; this class only
-/// bridges the two things that need a TopLevel — the file picker and
-/// closing the window — and announces changes for screen readers.
+/// Hosts the reference file picker and microphone dialog. Only WAV files
+/// created by this window are temporary; a browsed file belongs to the user.
 /// </summary>
 public partial class VoiceCloningWindow : Window
 {
     private readonly VoiceCloningViewModel _vm;
     private readonly Action _browseHandler;
+    private string? _recordedPath;
 
     public VoiceCloningWindow()
     {
@@ -52,17 +56,90 @@ public partial class VoiceCloningWindow : Window
 
             var file = files.FirstOrDefault();
             if (file?.TryGetLocalPath() is string path)
+            {
+                DeleteRecording();
                 _vm.SetReferencePath(path);
+            }
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // Picker unavailable (no desktop platform, dialog dismissed) — nothing to do.
+            _vm.ErrorText = $"{Loc.GetString("CloneReferenceLabel")}: {ex.Message}";
         }
     }
 
     private void Announce(string message)
     {
         PageAnnouncer.Text = message;
+    }
+
+    private async void RecordReference(object? sender, RoutedEventArgs e)
+    {
+        string path = Path.Combine(Path.GetTempPath(), $"VoiceGarden-{Guid.NewGuid():N}.wav");
+        try
+        {
+            var stop = new Button { Content = Loc.GetString("CloneStopRecording") };
+            var cancel = new Button { Content = Loc.GetString("Cancel") };
+            var dialog = new Window
+            {
+                Title = Loc.GetString("CloneReferenceLabel"),
+                SizeToContent = SizeToContent.WidthAndHeight,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                ShowInTaskbar = false,
+                CanResize = false,
+                FlowDirection = FlowDirection,
+                Content = new StackPanel
+                {
+                    Margin = new Avalonia.Thickness(20), Spacing = 12,
+                    Orientation = Orientation.Horizontal, Children = { stop, cancel }
+                }
+            };
+            stop.Click += (_, _) => dialog.Close(true);
+            cancel.Click += (_, _) => dialog.Close(false);
+            dialog.Opened += (_, _) => stop.Focus();
+            using var microphone = new ReferenceMicrophone();
+            if (!await dialog.ShowDialog<bool>(this)) return;
+            microphone.Save(path);
+            if (new FileInfo(path).Length <= 44) throw new InvalidDataException(Loc.GetString("CloneBadRecording"));
+            DeleteRecording();
+            _recordedPath = path;
+            _vm.SetReferencePath(path);
+        }
+        catch (Exception ex)
+        {
+            _vm.ErrorText = $"{Loc.GetString("CloneReferenceLabel")}: {ex.Message}";
+        }
+        finally
+        {
+            if (_recordedPath != path && File.Exists(path))
+            {
+                try { File.Delete(path); }
+                catch (Exception ex) { _vm.ErrorText = $"{path}: {ex.Message}"; }
+            }
+        }
+    }
+
+    private void DeleteRecording()
+    {
+        if (_recordedPath is null) return;
+        File.Delete(_recordedPath);
+        _recordedPath = null;
+    }
+
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        base.OnClosing(e);
+        if (e.Cancel || _recordedPath == null) return;
+        if (!_vm.CanChooseReference)
+        {
+            e.Cancel = true;
+            return;
+        }
+        try { DeleteRecording(); }
+        catch (Exception ex)
+        {
+            e.Cancel = true;
+            _vm.ErrorText = $"{Loc.GetString("CloneReferenceLabel")}: {ex.Message}";
+        }
     }
 
     protected override void OnClosed(EventArgs e)

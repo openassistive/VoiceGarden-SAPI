@@ -5,7 +5,7 @@ Source of truth: assets/VoiceGarden-icon.svg - the full homepage artwork
 (orange flower surrounded by speech bubbles on a teal tile) that
 VoiceGarden-AVSynth also ships as its app icon. The pre-rendered PNG
 masters in assets/ come from that SVG; everything else is derived here
-so app, installer and docs share one icon.
+so the app and installer share one icon.
 
 Usage:  python scripts\\generate-icons.py        (needs Pillow)
 """
@@ -75,9 +75,8 @@ def main() -> int:
     save_png(load(512), ROOT / "VoiceGarden.UI" / "Assets" / "logo.png")
     save_png(load(256), ROOT / "VoiceGarden.UI" / "Assets" / "logo-small.png")
 
-    # README / docs hero
+    # Repository artwork
     save_png(load(1024), ROOT / "VoiceGarden.png")
-    save_png(load(1024), ROOT / "docs" / "assets" / "logo.png")
 
     print("icons regenerated from", ASSETS)
     return 0

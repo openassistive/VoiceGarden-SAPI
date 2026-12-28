@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>لم يتمكن وقت تشغيل الكلام من توفير بيانات النطق التي يحتاجها هذا الصوت، لذا لا يمكن تثبيته من هنا حتى الآن.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>تسجيل</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>إيقاف التسجيل</value></data>
 </root>

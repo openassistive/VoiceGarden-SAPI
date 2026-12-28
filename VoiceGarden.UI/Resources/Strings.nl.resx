@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>De spraakruntime kon niet de uitspraakgegevens leveren die deze stem nodig heeft, dus deze kan vanaf hier nog niet worden geïnstalleerd.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>Opnemen</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Opname stoppen</value></data>
 </root>

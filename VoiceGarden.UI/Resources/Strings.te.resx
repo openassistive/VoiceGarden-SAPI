@@ -1065,4 +1065,6 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve">
     <value>ఈ వాయిస్‌కి అవసరమైన ఉచ్చారణ డేటాను స్పీచ్ రన్‌టైమ్ అందించలేదు, కనుక ఇది ఇంకా ఇక్కడ నుండి ఇన్‌స్టాల్ చేయబడదు.</value>
   </data>
+  <data name="CloneRecord" xml:space="preserve"><value>రికార్డ్ చేయండి</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>రికార్డింగ్ ఆపండి</value></data>
 </root>

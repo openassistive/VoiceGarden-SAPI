@@ -900,4 +900,6 @@
   <data name="QuickStartShowingFewVoices" xml:space="preserve"><value>The {0} offline voices for {1}.</value></data>
   <data name="QuickStartOneOfflineVoice" xml:space="preserve"><value>The one offline voice for {0}.</value></data>
   <data name="PronunciationDataNotGiven" xml:space="preserve"><value>The speech runtime could not provide the pronunciation data this voice needs, so it cannot be installed from here yet.</value></data>
+  <data name="CloneRecord" xml:space="preserve"><value>Record</value></data>
+  <data name="CloneStopRecording" xml:space="preserve"><value>Stop recording</value></data>
 </root>
