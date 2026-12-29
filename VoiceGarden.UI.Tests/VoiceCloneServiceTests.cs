@@ -322,6 +322,33 @@ public sealed class VoiceCloneServiceTests : IDisposable
         Assert.Equal(expected, VoiceCloneService.DefaultLocaleFor(input));
     }
 
+    // ----- languages -----------------------------------------------------------
+
+    [Fact]
+    public void Qwen3CloneLanguagesListEveryLanguageOnce()
+    {
+        // The dropdown offers one language per supported language; the
+        // "default" timbre is not a language and stays out of it.
+        var languages = LocalEngineService.Qwen3CloneLanguages();
+        Assert.Equal(10, languages.Count);
+        Assert.Equal("en", languages[0]);
+        Assert.Contains("zh-CN", languages);
+        Assert.DoesNotContain("default", languages);
+        Assert.Equal(languages.Distinct().Count(), languages.Count);
+    }
+
+    [Fact]
+    public void CloneTargetLanguagesSurviveASetupHintWith()
+    {
+        var target = new VoiceCloneService.CloneTarget("sherpaonnx", "zipvoice-zh_en-emilia", "ZipVoice", true)
+            { Languages = new[] { "zh", "en" } };
+        // A target given a setup hint (the download-pending copy) keeps its languages.
+        var downloading = target with { SetupHint = "Download required (605 MB)." };
+        Assert.Equal(new[] { "zh", "en" }, downloading.Languages);
+        // And a target without any carries none.
+        Assert.Empty(new VoiceCloneService.CloneTarget("sherpaonnx", "x", "X", false).Languages);
+    }
+
     [Fact]
     public void ClonedTokensUseTheClonePrefixAndType()
     {

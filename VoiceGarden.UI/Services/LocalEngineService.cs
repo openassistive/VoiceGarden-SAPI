@@ -178,6 +178,13 @@ public static partial class LocalEngineService
         new("pt", "pt", "Portuguese"),
     };
 
+    /// <summary>
+    /// The languages a qwen3 clone can be labelled with, one per supported
+    /// language ("default" is a timbre, not a language, and is left out).
+    /// </summary>
+    public static IReadOnlyList<string> Qwen3CloneLanguages() =>
+        Qwen3Voices.Where(v => v.Id != "default").Select(v => v.Bcp47).Distinct().ToArray();
+
     // OmniVoice's voice id IS the language (the wrapper passes it as the
     // ov_synthesize language). Table mirrors the wrapper's
     // omnivoice_language_codes(), minus locales the ENGINE rejects: the

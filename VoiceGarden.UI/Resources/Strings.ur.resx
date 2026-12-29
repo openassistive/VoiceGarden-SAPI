@@ -1067,4 +1067,7 @@ API کیز یا اسناد
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>ریکارڈ کریں</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>ریکارڈنگ روکیں</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>اسپیچ رن ٹائم ابھی تک ونڈوز انٹرفیس کے ذریعے {0} کے ساتھ کلوننگ فراہم نہیں کرتا۔</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>{0} کے ساتھ کلوننگ ابھی سپیچ رن ٹائم کے ذریعے پیش نہیں کی جاتی۔</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>یہ ماڈل اپنی آواز نمونے سے چنتا ہے: ایک ہی ریکارڈنگ ایک پیش نظارے سے دوسرے میں مختلف سنائی دے سکتی ہے۔</value></data>
 </root>

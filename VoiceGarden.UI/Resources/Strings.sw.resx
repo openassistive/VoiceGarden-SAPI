@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Rekodi</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Acha kurekodi</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>Runtime ya usemi bado haiwekeshi kunakili kwa {0} kupitia kiolesura cha Windows.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Kunakili kwa {0} bado haitolewi kupitia runtime ya usemi.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Mfano huu unachagua sauti yake kwa nasampuli: rekodi ile ile inaweza kusikika tofauti kutoka onyo moja hadi lingine.</value></data>
 </root>

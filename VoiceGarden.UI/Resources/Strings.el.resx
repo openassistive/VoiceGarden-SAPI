@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Εγγραφή</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Διακοπή εγγραφής</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>Το περιβάλλον εκτέλεσης ομιλίας δεν εκθέτει ακόμα την κλωνοποίηση με {0} μέσω της διεπαφής των Windows.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Η κλωνοποίηση με {0} δεν προσφέρεται ακόμα μέσω του περιβάλλοντος εκτέλεσης ομιλίας.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Αυτό το μοντέλο κάνει δειγματοληψία της φωνής του: το ίδιο ηχογράφημα μπορεί να ακούγεται διαφορετικά σε κάθε προεπισκόπηση.</value></data>
 </root>

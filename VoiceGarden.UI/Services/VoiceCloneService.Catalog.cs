@@ -24,7 +24,8 @@ public static partial class VoiceCloneService
         var qwen = LocalEngineService.Find(Qwen3Engine);
         if (qwen != null)
         {
-            var target = new CloneTarget(Qwen3Engine, "", "Qwen3-TTS local", RequiresTranscript: true);
+            var target = new CloneTarget(Qwen3Engine, "", "Qwen3-TTS local", RequiresTranscript: true)
+                { Languages = LocalEngineService.Qwen3CloneLanguages() };
             if (LocalEngineService.IsInstalled(qwen)) targets.Add(target);
             else if (includeSetup) targets.Add(target with {
                 SetupHint = Localization.Loc.GetString("CloneNeedsDownload", qwen.ApproxSizeText),
@@ -47,7 +48,8 @@ public static partial class VoiceCloneService
             foreach (var cat in zeroShot.Values)
             {
                 var family = cat.ModelType.Equals("zipvoice", StringComparison.OrdinalIgnoreCase) ? "ZipVoice" : "PocketTTS";
-                var target = new CloneTarget(SherpaEngine, cat.Id, $"{family} — {cat.Id}", RequiresTranscript(SherpaEngine, cat.Id));
+                var target = new CloneTarget(SherpaEngine, cat.Id, $"{family} — {cat.Id}", RequiresTranscript(SherpaEngine, cat.Id))
+                    { Languages = CloneLanguages(cat) };
                 if (installedIds.Contains(cat.Id)) targets.Add(target);
                 else if (includeSetup && cat.CanDownloadForClone) targets.Add(target with {
                     SetupHint = Localization.Loc.GetString("CloneNeedsDownload", cat.FileSizeMb > 0 ? $"{cat.FileSizeMb:F0} MB" : "? MB"),
@@ -62,12 +64,33 @@ public static partial class VoiceCloneService
         }
         if (includeSetup)
         {
-            foreach (var (id, name) in new[] { ("omnivoice-local", "OmniVoice local"), ("qwen", "Qwen cloud"),
-                         ("elevenlabs", "ElevenLabs"), ("google", "Google Instant Custom Voice"), ("azure", "Azure Personal Voice") })
-                targets.Add(new CloneTarget(id, "", name, false) { SetupHint = Localization.Loc.GetString("CloneUnavailable") });
+            // Why each of these cannot be picked today, in its own words:
+            // OmniVoice's cloning is not reachable through the runtime's C
+            // ABI (its reference clip is a Rust-only setter); the cloud
+            // services' cloning is not offered through the runtime at all.
+            foreach (var (id, name, hintKey) in new[] {
+                         ("omnivoice-local", "OmniVoice local", "CloneNoAbiCloning"),
+                         ("qwen", "Qwen cloud", "CloneCloudNotOffered"),
+                         ("elevenlabs", "ElevenLabs", "CloneCloudNotOffered"),
+                         ("google", "Google Instant Custom Voice", "CloneCloudNotOffered"),
+                         ("azure", "Azure Personal Voice", "CloneCloudNotOffered") })
+                targets.Add(new CloneTarget(id, "", name, false)
+                    { SetupHint = Localization.Loc.GetString(hintKey, name) });
         }
         return targets.OrderByDescending(t => t.IsReady).ThenByDescending(t => t.Download != null).ToList();
     }
+
+    /// <summary>
+    /// The language codes a zero-shot model can speak, from its catalogue
+    /// entry, in the catalogue's own order (its first language first).
+    /// </summary>
+    internal static IReadOnlyList<string> CloneLanguages(SherpaModelService.CatalogModel model) =>
+        model.Language?
+            .Select(l => l.LangCode)
+            .Where(code => !string.IsNullOrEmpty(code))
+            .Distinct()
+            .ToArray()
+        ?? Array.Empty<string>();
 
     /// <summary>
     /// The engine model location a clone token needs: qwen3's models

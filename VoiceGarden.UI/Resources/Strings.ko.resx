@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>녹음</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>녹음 중지</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>음성 런타임이 아직 Windows 인터페이스를 통해 {0} 클로닝을 제공하지 않습니다.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>{0} 클로닝은 아직 음성 런타임을 통해 제공되지 않습니다.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>이 모델은 음성을 샘플링합니다. 같은 녹음도 미리듣기마다 다르게 들릴 수 있습니다.</value></data>
 </root>

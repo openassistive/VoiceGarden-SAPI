@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Rakam</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Hentikan rakaman</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>Runtime pertuturan belum menawarkan pengklonan dengan {0} melalui antara muka Windows.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Pengklonan dengan {0} belum ditawarkan melalui runtime pertuturan.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Model ini mengambil sampel suaranya: rakaman yang sama mungkin berbunyi berbeza dari satu pratonton ke pratonton seterusnya.</value></data>
 </root>

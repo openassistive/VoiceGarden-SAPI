@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>ضبط</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>توقف ضبط</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>زمان اجرای گفتار هنوز شبیه‌سازی صدا با {0} را از طریق رابط ویندوز ارائه نمی‌کند.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>شبیه‌سازی صدا با {0} هنوز از طریق زمان اجرای گفتار ارائه نمی‌شود.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>این مدل صدای خود را نمونه‌برداری می‌کند: ممکن است همان ضبط در هر پیش‌نمایش متفاوت شنیده شود.</value></data>
 </root>

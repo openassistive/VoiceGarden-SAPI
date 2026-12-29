@@ -66,7 +66,8 @@ public static class CliCloneCommands
         foreach (var t in targets)
         {
             var key = t.Engine == VoiceCloneService.Qwen3Engine ? t.Engine : t.ModelId;
-            Console.WriteLine($"  {key,-36} {t.DisplayName}{(t.RequiresTranscript ? "  [transcript required]" : "")}");
+            var languages = t.Languages.Count > 0 ? $"  [languages: {string.Join(", ", t.Languages)}]" : "";
+            Console.WriteLine($"  {key,-36} {t.DisplayName}{(t.RequiresTranscript ? "  [transcript required]" : "")}{languages}");
         }
         return 0;
     }

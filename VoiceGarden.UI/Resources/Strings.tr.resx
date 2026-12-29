@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Kaydet</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Ses kaydını durdur</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>Konuşma çalışma zamanı henüz Windows arayüzü üzerinden {0} ile klonlamayı sunmuyor.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>{0} ile klonlama henüz konuşma çalışma zamanı üzerinden sunulmuyor.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Bu model sesini örnekleyerek seçer: aynı kayıt bir ön izlemeden diğerine farklı duyulabilir.</value></data>
 </root>

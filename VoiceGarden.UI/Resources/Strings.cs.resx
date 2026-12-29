@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Nahrát</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Zastavit nahrávání</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>Řečový modul runtime ještě nezveřejňuje klonování s {0} přes rozhraní Windows.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Klonování s {0} přes řečový modul runtime zatím není nabízeno.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Tento model hlas vzorkuje: stejná nahrávka může znít v každém náhledu jinak.</value></data>
 </root>

@@ -71,6 +71,11 @@ public static partial class VoiceCloneService
     /// <summary>A cloning-capable engine/model the user can pick.</summary>
     public sealed record CloneTarget(string Engine, string ModelId, string DisplayName, bool RequiresTranscript)
     {
+        /// <summary>
+        /// The language codes this target can speak, from the model's own
+        /// catalogue entry (empty: the field stays free-form).
+        /// </summary>
+        public IReadOnlyList<string> Languages { get; init; } = Array.Empty<string>();
         public string SetupHint { get; init; } = "";
         public Func<IProgress<(int, string)>, Task>? Download { get; init; }
         public bool IsReady => SetupHint.Length == 0;

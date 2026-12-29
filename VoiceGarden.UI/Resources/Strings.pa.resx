@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>ਰਿਕਾਰਡ ਕਰੋ</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>ਰਿਕਾਰਡਿੰਗ ਰੋਕੋ</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>ਸਪੀਚ ਰਨਟਾਈਮ ਹਾਲੇ Windows ਇੰਟਰਫੇਸ ਰਾਹੀਂ {0} ਨਾਲ ਕਲੋਨਿੰਗ ਉਪਲਬਧ ਨਹੀਂ ਕਰਾਉਂਦਾ।</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>{0} ਨਾਲ ਕਲੋਨਿੰਗ ਹਾਲੇ ਸਪੀਚ ਰਨਟਾਈਮ ਰਾਹੀਂ ਨਹੀਂ ਦਿੱਤੀ ਜਾਂਦੀ।</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>ਇਹ ਮਾਡਲ ਆਪਣੀ ਆਵਾਜ਼ ਦੀ ਨਮੂਨਾ ਚੋਣ ਕਰਦਾ ਹੈ: ਉਹੀ ਰਿਕਾਰਡਿੰਗ ਇੱਕ ਝਲਕ ਤੋਂ ਦੂਜੀ ਵਿੱਚ ਵੱਖਰੀ ਸੁਣਾਈ ਦੇ ਸਕਦੀ ਹੈ।</value></data>
 </root>

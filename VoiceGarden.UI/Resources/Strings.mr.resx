@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>रेकॉर्ड करा</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>रेकॉर्डिंग थांबवा</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>स्पीच रनटाइम अजून Windows इंटरफेसद्वारे {0} सह क्लोनिंग उपलब्ध करत नाही.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>{0} सह क्लोनिंग अजून स्पीच रनटाइममार्फत दिली जात नाही.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>हे मॉडेल त्याचा आवाज नमुना घेते: तीच रेकॉर्डिंग एका पूर्वावलोकनातून दुसऱ्यात वेगळी वाटू शकते.</value></data>
 </root>

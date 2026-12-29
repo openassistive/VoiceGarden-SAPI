@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>రికార్డ్ చేయండి</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>రికార్డింగ్ ఆపండి</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>స్పీచ్ రన్‌టైమ్ ఇంకా Windows ఇంటర్‌ఫేస్ ద్వారా {0} తో క్లోనింగ్‌ను అందించడం లేదు.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>{0} తో క్లోనింగ్ ఇంకా స్పీచ్ రన్‌టైమ్ ద్వారా అందించబడడం లేదు.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>ఈ మోడల్ దాని స్వరాన్ని నమూనా చేస్తుంది: ఒకే రికార్డింగ్ ఒక ప్రివ్యూ నుండి మరొకటానికి విభిన్నంగా వినిపించవచ్చు.</value></data>
 </root>

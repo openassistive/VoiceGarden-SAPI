@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Enregistrer au micro</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Arrêter l’enregistrement</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>Le moteur d'exécution vocale ne propose pas encore le clonage avec {0} via l'interface Windows.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Le clonage avec {0} n'est pas encore proposé via le moteur d'exécution vocale.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Ce modèle échantillonne sa voix : le même enregistrement peut sonner différemment d'un aperçu à l'autre.</value></data>
 </root>

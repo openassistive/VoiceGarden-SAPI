@@ -902,4 +902,7 @@
   <data name="PronunciationDataNotGiven" xml:space="preserve"><value>The speech runtime could not provide the pronunciation data this voice needs, so it cannot be installed from here yet.</value></data>
   <data name="CloneRecord" xml:space="preserve"><value>Record</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Stop recording</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>The speech runtime does not yet expose cloning with {0} through its Windows interface.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Cloning with {0} is not offered through the speech runtime yet.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>This model samples its voice: the same recording can sound different from one preview to the next.</value></data>
 </root>

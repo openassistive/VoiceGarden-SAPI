@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>রেকর্ড করুন</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>রেকর্ডিং বন্ধ করুন</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>স্পিচ রানটাইম এখনও Windows ইন্টারফেসের মাধ্যমে {0}-এর সাথে ক্লোনিং প্রকাশ করে না।</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>স্পিচ রানটাইমের মাধ্যমে এখনও {0}-এর সাথে ক্লোনিং দেওয়া হয় না।</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>এই মডেলটি তার কণ্ঠ নমুনায়ন করে: একই রেকর্ডিং এক প্রিভিউ থেকে অন্য প্রিভিউতে ভিন্ন শোনাতে পারে।</value></data>
 </root>

@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>הקלטה</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>עצירת ההקלטה</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>זמן הריצה של הדיבור עדיין לא חושף שיבוט עם {0} דרך ממשק Windows.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>שיבוט עם {0} עדיין לא מוצע דרך זמן הריצה של הדיבור.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>מודל זה דוגם את הקול שלו: אותה הקלטה עשויה להישמע שונה מהאזנה אחת לאחרת.</value></data>
 </root>
