@@ -109,6 +109,12 @@ void Engine::SetVolume(float volume) {
     Loader::Instance().setVolume(m_ctx, volume);
 }
 
+std::optional<bool> Engine::Streams(float rate, float pitch) const {
+    auto& loader = Loader::Instance();
+    if (!m_ctx || !loader.engineStreams) return std::nullopt;
+    return loader.engineStreams(m_ctx, rate, pitch) != 0;
+}
+
 void Engine::SetOnAudio(AudioCallback cb) {
     m_onAudio = std::move(cb);
 }

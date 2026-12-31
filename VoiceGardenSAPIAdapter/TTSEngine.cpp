@@ -559,9 +559,33 @@ void CTTSEngine::SynthesizeOnWorkerImpl(const std::wstring& text, bool useSsml, 
         // first clause end: the first sound waits for that piece alone, and
         // the rest is made while it plays. Markup goes whole: a cut could
         // fall inside a tag, and a document is one request to a provider.
+        // Whether a piece is cut short also depends on its settings (a
+        // runtime that answers tts_engine_streams is asked below), so the
+        // settings in force are found first.
+        const SynthesisPipeline::Prosody inForce = SynthesisPipeline::ProsodyAt(prosody, at);
+        bool wholePiece = m_wholePieces;
+        if (first && !wholePiece && !useSsml)
+        {
+            // The runtime knows before the first utterance what the voice
+            // would otherwise show by its first piece: that it hands a
+            // piece over only once it has made it. It is asked for the
+            // piece's own settings, since pitch makes some voices buffer.
+            const auto streams = m_rustTts->Streams(
+                SynthesisPipeline::RuntimeRate(inForce, m_piperFamily),
+                SynthesisPipeline::PitchFactorFor(inForce.pitch));
+            if (streams == false)
+            {
+                wholePiece = true;
+                if (!m_runtimeSaidWhole)
+                {
+                    m_runtimeSaidWhole = true;
+                    LogInfo("Speak: the runtime says this voice hands a piece over only once it has made it; its first piece is cut short");
+                }
+            }
+        }
         const size_t sentenceEnd = useSsml ? text.size()
-            : (first && (m_holdFromStart || m_wholePieces) ? SynthesisPipeline::FindFirstPieceEnd(text, at)
-                                                           : SynthesisPipeline::FindPieceEnd(text, at));
+            : (first && (m_holdFromStart || wholePiece) ? SynthesisPipeline::FindFirstPieceEnd(text, at)
+                                                        : SynthesisPipeline::FindPieceEnd(text, at));
         // A piece is made in one request, at one setting: it also ends
         // where the rate or the pitch changes.
         const size_t end = SynthesisPipeline::PieceEndWithProsody(sentenceEnd, prosody, at);
@@ -585,7 +609,6 @@ void CTTSEngine::SynthesizeOnWorkerImpl(const std::wstring& text, bool useSsml, 
         // carries its own settings, and is left alone.
         if (!useSsml)
         {
-            const SynthesisPipeline::Prosody inForce = SynthesisPipeline::ProsodyAt(prosody, at);
             if (first || !(inForce == m_appliedProsody))
             {
                 const float speed = SynthesisPipeline::RuntimeRate(inForce, m_piperFamily);
