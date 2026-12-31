@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Opnemen</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Opname stoppen</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>De spraak-runtime biedt klonen met {0} via de Windows-interface nog niet aan.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Klonen met {0} wordt via de spraak-runtime nog niet aangeboden.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Dit model neemt steekproeven van zijn stem: dezelfde opname kan van de ene vooruitblik naar de andere anders klinken.</value></data>
 </root>

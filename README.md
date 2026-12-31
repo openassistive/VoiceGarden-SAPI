@@ -21,9 +21,13 @@ Grid 3 users: choose **Install to SAPI** for the voice. If it appears but won’
 
 ### Clone a voice
 
-Open **Voices → Clone a voice**, name the voice and select a model. Use **Browse** to choose a WAV file with 10–30 seconds of clear speech from one person. In the development version you can also choose **Record**, speak into your default microphone, then choose **Stop recording**. **Cancel** discards the take and keeps the previous selection. Neither option uploads the audio.
+Open **Voices → Clone a voice**, name the voice and select a model. Use **Browse** to choose a WAV file with 10–30 seconds of clear speech from one person, or **Record** to speak into your default microphone and choose **Stop recording**. **Cancel** discards the take and keeps the previous selection. Neither option uploads the audio.
 
-Pocket TTS needs only the recording. ZipVoice also needs the exact words spoken; you can use Windows transcription and correct the result. Qwen3 local cloning is available in experimental builds. Save the clone, or save and install it for use in a SAPI app.
+The model list offers what can clone today. **PocketTTS** (English) and **ZipVoice** (Chinese + English) can be downloaded from the dialog; Qwen3-TTS local cloning is available in experimental builds. OmniVoice and the cloud services are listed with the reason they cannot be picked: the speech runtime does not yet expose their cloning to VoiceGarden.
+
+The **Language** dropdown lists the model's own languages and feeds Windows transcription and the voice's SAPI locale. Pocket TTS needs only the recording. ZipVoice also needs the exact words spoken; you can use Windows transcription and correct the result.
+
+These models pick their voice by sampling, so the same recording can sound different from one preview to the next ([rust-tts-wrapper#239](https://github.com/AACTools/rust-tts-wrapper/issues/239)). Save the clone, or save and install it for use in a SAPI app.
 
 ### Where voices are kept
 

@@ -37,6 +37,8 @@ public partial class VoiceCloningViewModel : ObservableObject
 
     public ObservableCollection<VoiceCloneService.CloneTarget> Targets { get; } = new();
     public ObservableCollection<CloneRow> Clones { get; } = new();
+    /// <summary>The languages the selected model speaks; empty = free-form.</summary>
+    public ObservableCollection<string> Languages { get; } = new();
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TranscriptRequired))]
@@ -62,7 +64,20 @@ public partial class VoiceCloningViewModel : ObservableObject
     public bool TranscriptRequired => SelectedTarget?.RequiresTranscript ?? true;
     public bool CanSave => SelectedTarget?.IsReady == true && !IsBusy && !IsTranscribing;
     public bool CanDownload => SelectedTarget?.Download != null;
+    /// <summary>Offer a dropdown of the model's languages; a target with none keeps the free-form field.</summary>
+    public bool HasLanguageChoices => Languages.Count > 0;
+    /// <summary>Zero-shot models sample their voice, so a preview can differ from the one before.</summary>
+    public bool ShowSamplingHint => SelectedTarget?.Engine == VoiceCloneService.SherpaEngine;
     partial void OnIsTranscribingChanged(bool value) => OnPropertyChanged(nameof(CanSave));
+
+    partial void OnSelectedTargetChanged(VoiceCloneService.CloneTarget? value)
+    {
+        Languages.Clear();
+        foreach (var lang in value?.Languages ?? Array.Empty<string>()) Languages.Add(lang);
+        if (Languages.Count > 0 && !Languages.Contains(Language)) Language = Languages[0];
+        OnPropertyChanged(nameof(HasLanguageChoices));
+        OnPropertyChanged(nameof(ShowSamplingHint));
+    }
 
     /// <summary>The view picks the file (StorageProvider needs a TopLevel).</summary>
     public event Action? RequestBrowse;

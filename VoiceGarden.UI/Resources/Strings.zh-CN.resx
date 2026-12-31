@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>录音</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>停止录音</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>语音运行时尚未通过 Windows 界面提供使用 {0} 的克隆功能。</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>尚无法通过语音运行时提供使用 {0} 的克隆功能。</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>此模型会对声音进行采样：同一段录音在每次试听时听起来可能不同。</value></data>
 </root>

@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Записать</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Остановить запись</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>Среда выполнения речи пока не предоставляет клонирование с {0} через интерфейс Windows.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Клонирование с {0} пока не предлагается через среду выполнения речи.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Эта модель выбирает голос случайным образом: одна и та же запись может звучать по-разному от одного прослушивания к другому.</value></data>
 </root>

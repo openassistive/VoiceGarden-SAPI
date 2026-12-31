@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Nagraj</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Zatrzymaj nagrywanie</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>Środowisko uruchomieniowe mowy nie udostępnia jeszcze klonowania z {0} przez interfejs Windows.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Klonowanie z {0} nie jest jeszcze oferowane przez środowisko uruchomieniowe mowy.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Ten model próbuje swój głos: to samo nagranie może brzmieć inaczej od jednego odsłuchu do drugiego.</value></data>
 </root>

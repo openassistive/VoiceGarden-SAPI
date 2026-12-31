@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Ghi âm</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Dừng ghi âm</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>Trình thời gian chạy giọng nói chưa cung cấp nhân bản bằng {0} qua giao diện Windows.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Nhân bản bằng {0} vẫn chưa được cung cấp qua trình thời gian chạy giọng nói.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Mô hình này lấy mẫu giọng nói của nó: cùng một bản ghi âm có thể nghe khác nhau từ lần xem trước này sang lần khác.</value></data>
 </root>

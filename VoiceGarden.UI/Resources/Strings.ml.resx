@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>റെക്കോർഡ് ചെയ്യുക</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>റെക്കോർഡിംഗ് നിർത്തുക</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>സ്പീച്ച് റൺടൈം ഇതുവരെ Windows ഇന്റർഫേസ് വഴി {0} ഉപയോഗിച്ചുള്ള ക്ലോണിംഗ് ലഭ്യമാക്കുന്നില്ല.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>{0} ഉപയോഗിച്ചുള്ള ക്ലോണിംഗ് ഇതുവരെ സ്പീച്ച് റൺടൈം വഴി വാഗ്ദാനം ചെയ്യുന്നില്ല.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>ഈ മോഡൽ ശബ്ദം സാമ്പിൾ ചെയ്യുന്നു: അതേ റെക്കോർഡിംഗ് ഒരു പ്രിവ്യൂവിൽ നിന്ന് അടുത്തതിലേക്ക് വ്യത്യസ്തമായി കേൾക്കാം.</value></data>
 </root>

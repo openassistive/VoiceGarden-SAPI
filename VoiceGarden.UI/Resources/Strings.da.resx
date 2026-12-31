@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Optag</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Stop optagelse</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>Tale-runtime'et giver endnu ikke adgang til kloning med {0} via Windows-grænsefladen.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Kloning med {0} tilbydes endnu ikke gennem tale-runtime'et.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Denne model sampler sin stemme: den samme optagelse kan lyde forskelligt fra den ene forhåndsvisning til den næste.</value></data>
 </root>

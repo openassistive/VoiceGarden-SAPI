@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Grabar</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Detener grabación</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>El runtime de voz todavía no permite la clonación con {0} a través de la interfaz de Windows.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>La clonación con {0} todavía no se ofrece a través del runtime de voz.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Este modelo muestrea su voz: la misma grabación puede sonar distinta de una escucha previa a otra.</value></data>
 </root>

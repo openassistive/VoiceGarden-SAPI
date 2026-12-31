@@ -3,6 +3,9 @@
 ## Unreleased
 
 - **Added:** Record a reference clip with the default microphone in **Voices → Clone a voice**. Choosing an existing WAV still works.
+- **Changed:** The clone dialog's language field is a dropdown of the model's own languages (PocketTTS: English; ZipVoice: Chinese and English; Qwen3-TTS: its ten languages), instead of a free-text field defaulting to `en`.
+- **Changed:** Engines that cannot clone say why instead of a generic "unavailable": the speech runtime does not yet expose OmniVoice cloning through its Windows interface, and cloud cloning is not offered through the runtime. `voicegarden clones targets` lists each model's languages.
+- **Known limitation:** PocketTTS and ZipVoice clones pick their voice by sampling, so the same recording can sound different from one preview to the next ([AACTools/rust-tts-wrapper#239](https://github.com/AACTools/rust-tts-wrapper/issues/239)). The dialog says so beside the model.
 
 ## 0.9.5 — 2026-12-27
 

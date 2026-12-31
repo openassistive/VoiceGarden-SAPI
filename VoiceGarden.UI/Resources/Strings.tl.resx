@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>Magrekord</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>Ihinto ang pagrekord</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>Hindi pa inilalantad ng speech runtime ang pag-clone gamit ang {0} sa pamamagitan ng interface ng Windows.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>Hindi pa inaalok ang pag-clone gamit ang {0} sa pamamagitan ng speech runtime.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>Sinasa-sample ng modelong ito ang tinig nito: maaaring maging iba ang tunog ng parehong recording mula isang preview patungo sa susunod.</value></data>
 </root>

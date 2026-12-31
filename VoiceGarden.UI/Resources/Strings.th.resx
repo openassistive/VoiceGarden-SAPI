@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>บันทึกเสียง</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>หยุดบันทึกเสียง</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>รันไทม์การพูดยังไม่เปิดใช้งานการโคลนด้วย {0} ผ่านอินเทอร์เฟซของ Windows</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>ยังไม่มีการเสนอการโคลนด้วย {0} ผ่านรันไทม์การพูด</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>โมเดลนี้สุ่มเลือกเสียง: การบันทึกเดียวกันอาจฟังต่างกันจากครั้งหนึ่งไปอีกครั้งหนึ่ง</value></data>
 </root>

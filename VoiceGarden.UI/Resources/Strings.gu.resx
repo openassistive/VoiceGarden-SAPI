@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>રેકોર્ડ કરો</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>રેકોર્ડિંગ બંધ કરો</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>સ્પીચ રનટાઇમ હજી સુધી Windows ઇન્ટરફેસ દ્વારા {0} સાથે ક્લોનિંગ પ્રદાન કરતું નથી.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>સ્પીચ રનટાઇમ દ્વારા હજી સુધી {0} સાથે ક્લોનિંગ ઑફર કરવામાં આવતી નથી.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>આ મોડેલ તેનો અવાજ નમૂના રૂપે પસંદ કરે છે: એ જ રેકોર્ડિંગ દરેક પ્રીવ્યૂમાં અલગ સંભળાઈ શકે છે.</value></data>
 </root>

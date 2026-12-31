@@ -1067,4 +1067,7 @@
   </data>
   <data name="CloneRecord" xml:space="preserve"><value>تسجيل</value></data>
   <data name="CloneStopRecording" xml:space="preserve"><value>إيقاف التسجيل</value></data>
+  <data name="CloneNoAbiCloning" xml:space="preserve"><value>لم يعرض وقت تشغيل الصوت الاستنساخ مع {0} من خلال واجهة Windows بعد.</value></data>
+  <data name="CloneCloudNotOffered" xml:space="preserve"><value>لم يُعرض الاستنساخ مع {0} من خلال وقت تشغيل الصوت بعد.</value></data>
+  <data name="CloneSamplingHint" xml:space="preserve"><value>ينتقي هذا الطراز صوته عشوائيًا: قد يبدو التسجيل نفسه مختلفًا من معاينة إلى أخرى.</value></data>
 </root>
