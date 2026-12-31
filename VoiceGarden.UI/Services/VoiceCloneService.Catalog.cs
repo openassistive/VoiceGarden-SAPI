@@ -116,6 +116,8 @@ public static partial class VoiceCloneService
         };
         if (!string.IsNullOrWhiteSpace(clone.ReferenceText))
             creds["referenceText"] = clone.ReferenceText;
+        if (SeedFor(clone) is { } seed)
+            creds["seed"] = seed.ToString();
         return creds;
     }
 

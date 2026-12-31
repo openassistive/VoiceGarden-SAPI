@@ -1373,6 +1373,16 @@ bool CTTSEngine::InitRustTtsVoice(ISpDataKey* pConfigKey)
                     sherpaCreds["referenceAudio"] = refAudio;
                     if (!CheckHrNotFound(pConfigKey->GetStringValue(L"ReferenceText", &pszRefText)) && pszRefText.m_psz)
                         sherpaCreds["referenceText"] = WStringToUTF8(std::wstring(pszRefText.m_psz));
+                    // PocketTTS samples its noise from a seed: without a fixed
+                    // one the same reference is a slightly different voice each
+                    // time it is played. The token carries the clone's own seed
+                    // (rust-tts-wrapper 1.23+; it ignores the key for ZipVoice).
+                    CSpDynamicString pszSeed;
+                    if (!CheckHrNotFound(pConfigKey->GetStringValue(L"Seed", &pszSeed)) && pszSeed.m_psz)
+                    {
+                        try { sherpaCreds["seed"] = std::stoi(WStringToUTF8(std::wstring(pszSeed.m_psz))); }
+                        catch (const std::exception&) { LogInfo("RustTts: ignored a malformed clone seed"); }
+                    }
                 }
                 credsJson = sherpaCreds.dump();
                 LogInfo("RustTts: SherpaOnnx credentials: {}", credsJson);
