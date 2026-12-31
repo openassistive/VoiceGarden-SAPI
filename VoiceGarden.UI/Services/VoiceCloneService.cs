@@ -68,6 +68,34 @@ public static partial class VoiceCloneService
         engine == Qwen3Engine
         || modelId.Contains("zipvoice", StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>
+    /// The sampling seed that keeps a zero-shot clone's voice the same from
+    /// one play to the next. PocketTTS draws its sampling noise from a seed:
+    /// left to sample afresh each call, the same reference comes out as a
+    /// slightly different voice every time it is played. ZipVoice has no
+    /// seed hook in sherpa-onnx (its noise is drawn inside the ONNX graph),
+    /// so a seed would be a false promise there and none is given.
+    /// </summary>
+    /// <remarks>
+    /// The seed is derived from the clone's id, so it is stable for the life
+    /// of the clone and survives reinstalling, and two clones made from one
+    /// recording are not forced to be the same voice. It is positive and well
+    /// inside int32: the wrapper reads <c>-1</c> as "sample afresh each call".
+    /// </remarks>
+    public static int? SeedFor(SavedClone clone)
+    {
+        if (clone.Engine != SherpaEngine || IsZipvoice(clone.ModelId)) return null;
+        // FNV-1a over the id; kept positive and clear of int32's edge.
+        uint hash = 2166136261;
+        foreach (var b in System.Text.Encoding.UTF8.GetBytes(clone.Id))
+            hash = (hash ^ b) * 16777619;
+        return (int)(hash % 1_000_000_000) + 1;
+    }
+
+    /// <summary>Whether a sherpa zero-shot model id is ZipVoice (as opposed to PocketTTS).</summary>
+    public static bool IsZipvoice(string modelId) =>
+        modelId.Contains("zipvoice", StringComparison.OrdinalIgnoreCase);
+
     /// <summary>A cloning-capable engine/model the user can pick.</summary>
     public sealed record CloneTarget(string Engine, string ModelId, string DisplayName, bool RequiresTranscript)
     {
@@ -239,6 +267,9 @@ public static partial class VoiceCloneService
             config["ReferenceAudio"] = ForwardSlash(clone.ReferenceAudio);
             if (!string.IsNullOrWhiteSpace(clone.ReferenceText))
                 config["ReferenceText"] = clone.ReferenceText;
+            // The adapter adds this to the engine credentials as its "seed".
+            if (SeedFor(clone) is { } seed)
+                config["Seed"] = seed.ToString();
             vendor = "K2FSA";
             engineLabel = "Sherpa zero-shot";
         }

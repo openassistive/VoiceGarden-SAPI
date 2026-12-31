@@ -13,9 +13,13 @@
  * flips values wholesale — consumers pin switches and tests against
  * it. History: 1 = pre-wave-3 (through 1.13.x); 2 = wave-3 flips
  * (1.14.0, 78 models `blocked:bundle-not-validated` →
- * `needs_bundle`).
+ * `needs_bundle`); 3 = registry-audit batch: ku/bg/tn published
+ * bundles join the set (their voices report
+ * `blocked:bundle-not-validated` instead of `blocked:no-bundle`);
+ * 4 = grapheme-ready carve-out (#209: five coqui grapheme voices
+ * report `ready`; vi joins the published set).
  */
-#define CATALOG_VERSION 2
+#define CATALOG_VERSION 4
 
 /**
  * Opaque engine context returned by [`tts_create`] and consumed by
@@ -273,6 +277,32 @@ void tts_set_voice(struct tts_ctx *ctx, const char *voice_id);
  * `ctx` must be valid.
  */
 void tts_set_rate(struct tts_ctx *ctx, float rate);
+
+/**
+ * Whether the engine will hand audio to this context's `on_audio`
+ * callback during a request at `rate`/`pitch` (#237), i.e. before the
+ * whole utterance is finished.
+ *
+ * Returns `1` when audio is delivered as it is synthesised, `0` when
+ * the engine must finish (or buffer) the whole utterance first —
+ * because it applies rate or pitch to the finished audio, delivers
+ * one buffer at the end, answers with a single JSON document, or (the
+ * OS-playback engines: system, SAPI, AVSpeech) never invokes
+ * `on_audio` at all. Register `on_audio` (and any boundary callback)
+ * before asking: engines track what is registered. A host with a
+ * no-audio watchdog (macOS kills a speech request that has produced
+ * no audio for ten seconds) can split its text when the answer is `0`
+ * without knowing each engine's rule. The request's text is not
+ * visible here: shapes an engine batches anyway (qwen3-local SSML
+ * with `<break>`) are not reflected.
+ *
+ * A null `ctx` returns `0` and sets the global error message.
+ *
+ * # Safety
+ *
+ * `ctx` must be valid.
+ */
+int32_t tts_engine_streams(struct tts_ctx *ctx, float rate, float pitch);
 
 /**
  * Set the speech pitch (1.0 = normal).
@@ -533,12 +563,64 @@ char *tts_get_sherpa_models_json(void);
  * true when the bundle is present in the cache afterwards.
  *
  * Requires the `sherpa-g2p` feature (false with an EngineNotAvailable
- * detail otherwise) and a model whose language has a validated
- * allowlist row (false with a ModelNotFound detail otherwise). The
- * cache honors `VOICEGARDEN_LEXICON_DIR`; a cache miss downloads
- * 13–19 MB and verifies the manifest sha256.
+ * detail otherwise) and a model whose language has an allowlist row
+ * — validated or published-but-unvalidated (false with a
+ * ModelNotFound detail, plus a log line, otherwise). Unvalidated
+ * rows provision on request (#206): the caller decides how to label
+ * the voice; the download-offer gate (`g2pEnabled` in the catalogue)
+ * stays validation-based. The cache honors
+ * `VOICEGARDEN_LEXICON_DIR`; a cache miss downloads the bundle and
+ * verifies the manifest sha256.
  */
 bool tts_provision_sherpa_g2p_bundle(const char *model_id);
+
+/**
+ * Read-only query (#215): can [`tts_provision_sherpa_g2p_bundle`]
+ * provision a bundle for this model? True when the model's language
+ * has a provisionable allowlist row (validated or
+ * published-but-unvalidated). No network, no state change — lets
+ * installers tell provisionable locales (ku/tn/vi) from rowless
+ * ones (et/ga/…) before offering a download.
+ *
+ * # Safety
+ *
+ * `model_id` must be a valid null-terminated C string or null.
+ */
+bool tts_can_provision_sherpa_g2p_bundle(const char *model_id);
+
+/**
+ * Provision the upstream eSpeak NG base data (voice dictionaries
+ * and phoneme tables) into the lexicon cache, verified against the
+ * release SHA256SUMS. The data is GPL-3.0-or-later and loaded
+ * separately — never embedded in the binary. After this returns
+ * true, the native `espeak-ng` engine works without a `dataPath`
+ * credential. Idempotent: a stamp-verified copy is reused.
+ *
+ * # Safety
+ * No pointers; safe to call from any thread (network + disk I/O).
+ */
+bool tts_provision_espeak_data(void);
+
+/**
+ * Is eSpeak base data with a provision stamp already present in
+ * the lexicon cache? No network, no state change. (Hand-placed
+ * data without a stamp is usable by the engine but does not count
+ * as provisioned.)
+ */
+bool tts_espeak_data_provisioned(void);
+
+/**
+ * Provision a voicegarden-lexicons bundle by its exact bundle key
+ * (`"en"`, `"gu"`, `"eng-US"`, …), trying the base manifest then
+ * the expanded one. For consumers (e.g. the native eSpeak engine's
+ * lexicon-dict overlay) that need a bundle without a sherpa model
+ * to key off. Downloads and sha256-verifies on a cache miss.
+ *
+ * # Safety
+ *
+ * `key` must be a valid null-terminated C string or null.
+ */
+bool tts_provision_lexicon_bundle(const char *key);
 
 /**
  * The local-model catalogue as a JSON array (entries carry install

@@ -95,6 +95,9 @@ bool Loader::Initialize() {
     ok &= GetFunc("tts_create", create);
     // Optional: only in v1.21+ — used for catalogued local models (phonon, pocket, etc.)
     GetFunc("tts_create_for_model", createForModel);
+    // Optional: only in v1.23+ — lets the worker know before the first
+    // utterance whether a piece will arrive as it is made or only whole.
+    GetFunc("tts_engine_streams", engineStreams);
     ok &= GetFunc("tts_destroy", destroy);
     ok &= GetFunc("tts_speak", speak);
     ok &= GetFunc("tts_speak_ssml", speakSsml);

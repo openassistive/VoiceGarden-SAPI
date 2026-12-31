@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
+#include <optional>
 #include "RustTtsLoader.h"
 
 namespace RustTts {
@@ -64,6 +65,12 @@ public:
     void SetRate(float rate);
     void SetPitch(float pitch);
     void SetVolume(float volume);
+
+    // Whether the engine will hand audio over during a request at `rate` /
+    // `pitch`, or only once the whole utterance is made. Empty when this
+    // runtime has no tts_engine_streams (rust-tts-wrapper before 1.23), so
+    // the caller keeps to what it has measured for the voice.
+    std::optional<bool> Streams(float rate, float pitch) const;
 
     // Register callbacks. The engine stores these and calls them during Speak().
     void SetOnAudio(AudioCallback cb);

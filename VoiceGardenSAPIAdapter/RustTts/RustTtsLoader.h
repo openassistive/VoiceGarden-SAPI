@@ -33,6 +33,7 @@ public:
     // Function pointers — resolved by GetProcAddress in Initialize()
     tts_ctx*      (*create)(const char*, const char*) = nullptr;
     tts_ctx*      (*createForModel)(const char*, const char*) = nullptr; // v1.21+: engine_id, model_id
+    int32_t       (*engineStreams)(tts_ctx*, float rate, float pitch) = nullptr; // v1.23+: 1 = audio arrives as it is made
     void          (*destroy)(tts_ctx*) = nullptr;
     int32_t       (*speak)(tts_ctx*, const char*) = nullptr;
     int32_t       (*speakSsml)(tts_ctx*, const char*) = nullptr;

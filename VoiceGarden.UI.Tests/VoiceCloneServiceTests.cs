@@ -271,6 +271,7 @@ public sealed class VoiceCloneServiceTests : IDisposable
         Assert.EndsWith("model.onnx", config["SherpaOnnxModelPath"]);
         Assert.Equal("C:/data/clones/bob/reference.wav", config["ReferenceAudio"]);
         Assert.Equal("the words", config["ReferenceText"]);
+        Assert.False(config.ContainsKey("Seed")); // ZipVoice has no seed hook: none is promised
         Assert.Equal("K2FSA", attributes["Vendor"]);
         Assert.Equal("zh-CN", attributes["Locale"]); // bare subtag mapped to its default locale
 
@@ -278,6 +279,38 @@ public sealed class VoiceCloneServiceTests : IDisposable
         var pocket = clone with { ModelId = "kyutai-en-pocket-tts", ReferenceText = "" };
         var (_, pc, _) = VoiceCloneService.BuildTokenValues(pocket, @"C:\models\pocket\model.onnx");
         Assert.False(pc.ContainsKey("ReferenceText"));
+        Assert.True(int.Parse(pc["Seed"]) > 0, "a pocket clone carries a positive seed");
+    }
+
+    [Fact]
+    public void PocketCloneSeedIsStableAndOwnToTheClone()
+    {
+        static SavedClone Make(string id) => new()
+        {
+            Id = id, Name = id, Engine = "sherpaonnx", ModelId = "kyutai-en-pocket-tts",
+            ReferenceAudio = @"C:\data\clones\x\reference.wav", Language = "en",
+        };
+
+        // The same clone gives the same seed every time: the voice does not
+        // change from one play to the next, nor on reinstalling the voice.
+        var a = Make("mum");
+        Assert.Equal(VoiceCloneService.SeedFor(a), VoiceCloneService.SeedFor(a));
+        Assert.Equal(VoiceCloneService.SeedFor(a), VoiceCloneService.SeedFor(a with { Name = "renamed" }));
+
+        // Another clone is not forced to be the same voice, and -1 (which the
+        // wrapper reads as "sample afresh each call") is never produced.
+        var b = VoiceCloneService.SeedFor(Make("dad"));
+        Assert.NotEqual(VoiceCloneService.SeedFor(a), b);
+        foreach (var id in new[] { "a", "zz", "mum-2", "voice-clone-with-a-long-name" })
+        {
+            var seed = VoiceCloneService.SeedFor(Make(id));
+            Assert.NotNull(seed);
+            Assert.InRange(seed.Value, 1, int.MaxValue);
+        }
+
+        // The same rule decides for every route: ZipVoice is never given one.
+        Assert.Null(VoiceCloneService.SeedFor(a with { ModelId = "zipvoice-zh_en-emilia" }));
+        Assert.Null(VoiceCloneService.SeedFor(a with { Engine = "qwen3-local" }));
     }
 
     [Fact]

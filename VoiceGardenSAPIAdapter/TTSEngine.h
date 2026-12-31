@@ -146,6 +146,10 @@ private: // Member variables
 	// utterance on. Learned from that piece; a voice that hands audio over
 	// as it makes it keeps its whole first sentence.
 	bool m_wholePieces = false;
+	// The runtime said so too (tts_engine_streams, rust-tts-wrapper 1.23+),
+	// before the voice had shown it by a piece: a first piece is cut short
+	// from the first utterance on. Logged once, when it first applies.
+	bool m_runtimeSaidWhole = false;
 	// When the piece in hand first and last handed audio over.
 	ULONGLONG m_firstAudioTick = 0, m_lastAudioTick = 0;
 
